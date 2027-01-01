@@ -146,10 +146,14 @@
 
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex items-center justify-between">
         <div>
-          <div class="text-xs text-slate-500 dark:text-slate-400">মোট হিসাব এন্ট্রি</div>
-          <div id="kpiCount" class="text-2xl font-bold mt-1">০ টি</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">এই মাসের লেনদেন</div>
+          <div id="kpiCount" class="text-2xl font-bold text-[#3730a3] dark:text-indigo-400 mt-1">০ টি</div>
         </div>
-        <div class="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-300 flex items-center justify-center font-bold">〰</div>
+        <div class="w-11 h-11 rounded-xl bg-[#eef2ff] dark:bg-indigo-500/15 text-[#3730a3] dark:text-indigo-300 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2.5-6 5 12 2.5-6H21" />
+          </svg>
+        </div>
       </div>
     </section>
 
@@ -387,32 +391,36 @@
     </section>
   </div>
 
-  <!-- Accounts Balance Modal -->
-  <div id="accountsModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xl space-y-5 my-8">
-      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+  <!-- Accounts Balance Modal (Fixed Header + Close Button Always Visible at 100% Zoom) -->
+  <div id="accountsModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-3 sm:p-5">
+    <div class="w-full max-w-3xl max-h-[90vh] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-5 py-3.5 shrink-0 bg-white dark:bg-slate-900">
         <div>
           <h3 class="font-bold text-lg">অ্যাকাউন্ট ব্যালেন্স ও হিসাব নং ম্যানেজার</h3>
           <p class="text-xs text-slate-500">ক্যাশ, একাধিক ব্যাংক, বিকাশ, নগদ ও রকেটের শুরুর ব্যালেন্স ও হিসাব নং একবারেই আপডেট করুন</p>
         </div>
-        <button id="closeAccountsBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm">✕</button>
+        <button id="closeAccountsBtn" type="button" aria-label="বন্ধ করুন"
+          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 dark:bg-slate-800 text-base font-bold flex items-center justify-center shrink-0">✕</button>
       </div>
 
-      <div id="accountCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+      <div class="p-5 space-y-5 overflow-y-auto flex-1">
+        <div id="accountCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
 
-      <div class="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">অ্যাকাউন্ট তালিকা (হিসাব নং ও শুরুর ব্যালেন্স)</span>
-          <button id="addAccountRowBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 font-semibold">
-            + নতুন ব্যাংক / ওয়ালেট যোগ করুন
-          </button>
+        <div class="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">অ্যাকাউন্ট তালিকা (হিসাব নং ও শুরুর ব্যালেন্স)</span>
+            <button id="addAccountRowBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 font-semibold">
+              + নতুন ব্যাংক / ওয়ালেট যোগ করুন
+            </button>
+          </div>
+          <div id="accountEditorsList" class="space-y-2.5"></div>
         </div>
-        <div id="accountEditorsList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button id="saveAccountsBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#0d8a63] hover:bg-[#0b7554] text-white text-sm font-semibold">
-            সব অ্যাকাউন্ট ব্যালেন্স সেভ করুন
-          </button>
-        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 shrink-0">
+        <button id="saveAccountsBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#0d8a63] hover:bg-[#0b7554] text-white text-sm font-semibold">
+          সব অ্যাকাউন্ট ব্যালেন্স সেভ করুন
+        </button>
       </div>
     </div>
   </div>
@@ -736,9 +744,13 @@
       renderAccountsModal();
       accountsModal.classList.remove("hidden");
     };
+    const closeAccounts = () => accountsModal.classList.add("hidden");
     document.getElementById("balanceCardBtn").addEventListener("click", openAccounts);
     document.getElementById("openAccountsBtn").addEventListener("click", openAccounts);
-    document.getElementById("closeAccountsBtn").addEventListener("click", () => accountsModal.classList.add("hidden"));
+    document.getElementById("closeAccountsBtn").addEventListener("click", closeAccounts);
+    accountsModal.addEventListener("click", (e) => {
+      if (e.target === accountsModal) closeAccounts();
+    });
 
     document.getElementById("addAccountRowBtn").addEventListener("click", () => {
       draftAccounts.push({
@@ -879,10 +891,12 @@
       const openingSum = selectedUser === "all"
         ? accounts.reduce((s, a) => s + Number(a.opening || 0), 0)
         : 0;
+      const currentYM = toISO(new Date()).slice(0, 7);
+      const monthCount = base.filter((e) => (e.date || "").startsWith(currentYM)).length;
       document.getElementById("kpiCredit").textContent = formatBDT(credit);
       document.getElementById("kpiDebit").textContent = formatBDT(debit);
       document.getElementById("kpiBalance").textContent = formatBDT(openingSum + credit - debit);
-      document.getElementById("kpiCount").textContent = `${toBnDigits(base.length)} টি`;
+      document.getElementById("kpiCount").textContent = `${toBnDigits(monthCount)} টি`;
       document.getElementById("customNamesList").innerHTML = [...new Set(base.map((e) => e.title).filter(Boolean))].map((n) => `<option value="${n}">`).join("");
     }
 
