@@ -33,11 +33,26 @@
         </div>
         <div>
           <label class="block text-sm font-medium mb-1">Password</label>
-          <input id="loginPassword" type="password" required autocomplete="current-password"
-            placeholder="••••••••"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-emerald-500" />
+          <div class="relative">
+            <input id="loginPassword" type="password" required autocomplete="current-password"
+              placeholder="••••••••"
+              class="w-full pr-11 pl-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-emerald-500" />
+            <button id="togglePassBtn" type="button" aria-label="পাসওয়ার্ড দেখুন বা লুকান"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/60 dark:hover:bg-slate-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-xs">
+          <button id="resetPassBtn" type="button" class="text-[#0d8a63] hover:underline font-medium">
+            পাসওয়ার্ড ভুলে গেছেন? (রিসেট লিংক)
+          </button>
         </div>
         <p id="loginError" class="text-sm text-rose-600 dark:text-rose-400 hidden"></p>
+        <p id="loginInfo" class="text-sm text-emerald-600 dark:text-emerald-400 hidden"></p>
         <button type="submit"
           class="w-full py-2.5 rounded-xl bg-[#0d8a63] hover:bg-[#0b7554] text-white font-semibold transition">
           লগইন করুন
@@ -404,7 +419,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, setDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -514,15 +529,41 @@
     const loginScreen = document.getElementById("loginScreen");
     const appScreen = document.getElementById("appScreen");
     const loginError = document.getElementById("loginError");
+    const loginInfo = document.getElementById("loginInfo");
     const syncBadge = document.getElementById("syncBadge");
+    const passInput = document.getElementById("loginPassword");
+
+    document.getElementById("togglePassBtn").addEventListener("click", () => {
+      passInput.type = passInput.type === "password" ? "text" : "password";
+    });
+
+    document.getElementById("resetPassBtn").addEventListener("click", async () => {
+      loginError.classList.add("hidden");
+      loginInfo.classList.add("hidden");
+      const email = document.getElementById("loginEmail").value.trim();
+      if (!email) {
+        loginError.textContent = "আগে Email বক্সে আপনার ইমেইল লিখুন।";
+        loginError.classList.remove("hidden");
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        loginInfo.textContent = `${email}-এ পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে। Inbox/Spam চেক করুন।`;
+        loginInfo.classList.remove("hidden");
+      } catch {
+        loginError.textContent = "রিসেট লিংক পাঠানো যায়নি। ইমেইলটি Firebase Users-এ আছে কি না দেখুন।";
+        loginError.classList.remove("hidden");
+      }
+    });
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       loginError.classList.add("hidden");
+      loginInfo.classList.add("hidden");
       try {
-        await signInWithEmailAndPassword(auth, document.getElementById("loginEmail").value.trim(), document.getElementById("loginPassword").value);
+        await signInWithEmailAndPassword(auth, document.getElementById("loginEmail").value.trim(), passInput.value);
       } catch {
-        loginError.textContent = "ইমেইল বা পাসওয়ার্ড সঠিক নয়।";
+        loginError.textContent = "ইমেইল বা পাসওয়ার্ড সঠিক নয়। আই বাটন চেপে পাসওয়ার্ড মিলিয়ে নিন।";
         loginError.classList.remove("hidden");
       }
     });
