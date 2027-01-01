@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>দৈনিক আয়-ব্যয় ও হিসাব ট্র্যাকার</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <!-- Login Screen -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+      <div class="flex items-center justify-between mb-4">
+        <h1 class="text-xl font-bold text-white">হিসাব ট্র্যাকার লগইন</h1>
+        <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          Firebase Auth
+        </span>
+      </div>
+      <p class="text-sm text-slate-400 mb-5">
+        আপনার User ID ও Password দিয়ে লগইন করুন।
+      </p>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-sm text-slate-300 mb-1">User ID</label>
+          <input id="loginUserId" type="text" required placeholder="যেমন: Sharukh2027 বা Ruma2027"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-400" />
+        </div>
+        <div>
+          <label class="block text-sm text-slate-300 mb-1">Password</label>
+          <input id="loginPassword" type="password" required placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-400" />
+        </div>
+        <p id="loginError" class="text-sm text-rose-400 hidden"></p>
+        <button type="submit"
+          class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold transition">
+          লগইন করুন
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- App Screen -->
+  <div id="appScreen" class="hidden max-w-6xl mx-auto p-4 md:p-6 space-y-6">
+    <header class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-2xl p-4">
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold text-white">দৈনিক আয়-ব্যয় ও হিসাব ট্র্যাকার</h1>
+        <div class="flex items-center gap-2 mt-1">
+          <span id="syncBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            কানেক্ট হচ্ছে...
+          </span>
+          <span id="currentUserLabel" class="text-xs text-slate-400"></span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="exportCsvBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm border border-slate-700">
+          CSV এক্সপোর্ট
+        </button>
+        <button id="logoutBtn" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-sm border border-rose-500/30">
+          লগআউট
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <div class="text-xs text-slate-400">মোট ক্রেডিট (আয়)</div>
+        <div id="kpiCredit" class="text-2xl font-bold text-emerald-400 mt-1">৳0</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <div class="text-xs text-slate-400">মোট খরচ (ব্যয়)</div>
+        <div id="kpiDebit" class="text-2xl font-bold text-rose-400 mt-1">৳0</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <div class="text-xs text-slate-400">বর্তমান ব্যালেন্স</div>
+        <div id="kpiBalance" class="text-2xl font-bold text-sky-400 mt-1">৳0</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <div class="text-xs text-slate-400">মোট এন্ট্রি</div>
+        <div id="kpiCount" class="text-2xl font-bold text-white mt-1">0</div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="flex gap-2 bg-slate-900 border border-slate-800 p-1.5 rounded-2xl w-fit">
+      <button data-tab="daily" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium bg-emerald-500 text-slate-950">দৈনিক এন্ট্রি</button>
+      <button data-tab="monthly" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800">মাসিক সামারি</button>
+      <button data-tab="yearly" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800">বার্ষিক সামারি</button>
+    </nav>
+
+    <!-- Daily Tab -->
+    <section id="tab-daily" class="space-y-6">
+      <form id="entryForm" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">ধরণ</label>
+          <select id="typeInput" class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm">
+            <option value="credit">ক্রেডিট (আয়)</option>
+            <option value="debit">খরচ (ব্যয়)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">তারিখ</label>
+          <div class="flex gap-1.5">
+            <input id="dateInput" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm" />
+          </div>
+          <div class="flex gap-2 mt-1.5">
+            <button type="button" id="todayBtn" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">আজ</button>
+            <button type="button" id="yesterdayBtn" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">গতকাল</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">কাস্টম নাম / বিবরণ</label>
+          <input id="titleInput" list="customNamesList" type="text" required placeholder="যেমন: বেতন, বাজার, ঘের..."
+            class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm" />
+          <datalist id="customNamesList"></datalist>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">টাকার পরিমাণ (৳)</label>
+          <input id="amountInput" type="number" min="1" step="any" required placeholder="0"
+            class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm" />
+        </div>
+        <div class="flex items-end">
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm">
+            সেভ করুন
+          </button>
+        </div>
+      </form>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+        <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-semibold text-white">এন্ট্রি তালিকা</h2>
+          <input id="searchInput" type="text" placeholder="নাম বা তারিখ দিয়ে খুঁজুন..."
+            class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-sm w-full sm:w-64" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-800/60 text-slate-300">
+              <tr>
+                <th class="p-3">তারিখ</th>
+                <th class="p-3">কাস্টম নাম</th>
+                <th class="p-3">ধরণ</th>
+                <th class="p-3">এন্ট্রিদাতা</th>
+                <th class="p-3 text-right">পরিমাণ</th>
+                <th class="p-3 text-center">অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="entriesBody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Monthly Tab -->
+    <section id="tab-monthly" class="hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <h2 class="font-semibold text-white mb-4">মাসিক সামারি</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-800/60 text-slate-300">
+              <tr>
+                <th class="p-3">মাস</th>
+                <th class="p-3 text-right">ক্রেডিট</th>
+                <th class="p-3 text-right">খরচ</th>
+                <th class="p-3 text-right">নেট ব্যালেন্স</th>
+              </tr>
+            </thead>
+            <tbody id="monthlyBody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <canvas id="monthlyChart" height="110"></canvas>
+      </div>
+    </section>
+
+    <!-- Yearly Tab -->
+    <section id="tab-yearly" class="hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <h2 class="font-semibold text-white mb-4">বার্ষিক সামারি</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-800/60 text-slate-300">
+              <tr>
+                <th class="p-3">বছর</th>
+                <th class="p-3 text-right">ক্রেডিট</th>
+                <th class="p-3 text-right">খরচ</th>
+                <th class="p-3 text-right">নেট ব্যালেন্স</th>
+              </tr>
+            </thead>
+            <tbody id="yearlyBody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <canvas id="yearlyChart" height="110"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAHH4IbXtOVPS65HiYHU1m2VTwkaySjRgo",
+      authDomain: "my-daily-hishab-70456.firebaseapp.com",
+      projectId: "my-daily-hishab-70456",
+      storageBucket: "my-daily-hishab-70456.firebasestorage.app",
+      messagingSenderId: "681988535987",
+      appId: "1:681988535987:web:920c0e237bd68568a0e2c6"
+    };
+
+    const USER_MAP = {
+      "ruma2027": { email: "ruma2027@hisab.local", label: "Ruma2027" },
+      "sharukh2027": { email: "sharukh2027@hisab.local", label: "Sharukh2027" }
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const loginScreen = document.getElementById("loginScreen");
+    const appScreen = document.getElementById("appScreen");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+    const syncBadge = document.getElementById("syncBadge");
+    const currentUserLabel = document.getElementById("currentUserLabel");
+
+    let entries = [];
+    let unsubscribeEntries = null;
+    let monthlyChart = null;
+    let yearlyChart = null;
+
+    const formatBDT = (n) => "৳" + Number(n || 0).toLocaleString("bn-BD");
+    const toISO = (d) => d.toISOString().slice(0, 10);
+
+    document.getElementById("dateInput").value = toISO(new Date());
+    document.getElementById("todayBtn").onclick = () => {
+      document.getElementById("dateInput").value = toISO(new Date());
+    };
+    document.getElementById("yesterdayBtn").onclick = () => {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      document.getElementById("dateInput").value = toISO(d);
+    };
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.classList.add("hidden");
+      const rawId = document.getElementById("loginUserId").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+      const mapped = USER_MAP[rawId];
+      if (!mapped) {
+        loginError.textContent = "সঠিক User ID দিন (Ruma2027 বা Sharukh2027)।";
+        loginError.classList.remove("hidden");
+        return;
+      }
+      try {
+        await signInWithEmailAndPassword(auth, mapped.email, password);
+      } catch (err) {
+        loginError.textContent = "লগইন ব্যর্থ হয়েছে। Firebase Console-এ ইউজার তৈরি করা আছে কি না চেক করুন।";
+        loginError.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        loginScreen.classList.add("hidden");
+        appScreen.classList.remove("hidden");
+        const found = Object.values(USER_MAP).find((u) => u.email === user.email);
+        currentUserLabel.textContent = `ইউজার: ${found ? found.label : user.email}`;
+        startSync();
+      } else {
+        if (unsubscribeEntries) unsubscribeEntries();
+        appScreen.classList.add("hidden");
+        loginScreen.classList.remove("hidden");
+      }
+    });
+
+    function startSync() {
+      const q = query(collection(db, "hisab_entries"), orderBy("date", "desc"));
+      unsubscribeEntries = onSnapshot(q, (snap) => {
+        entries = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        syncBadge.textContent = "অনলাইন সিঙ্ক চালু";
+        syncBadge.className = "text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+        renderAll();
+      }, () => {
+        syncBadge.textContent = "সিঙ্ক এরর";
+        syncBadge.className = "text-xs px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30";
+      });
+    }
+
+    document.getElementById("entryForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const user = auth.currentUser;
+      if (!user) return;
+      const found = Object.values(USER_MAP).find((u) => u.email === user.email);
+      const payload = {
+        type: document.getElementById("typeInput").value,
+        date: document.getElementById("dateInput").value,
+        title: document.getElementById("titleInput").value.trim(),
+        amount: Number(document.getElementById("amountInput").value),
+        addedBy: found ? found.label : user.email,
+        createdAt: Date.now()
+      };
+      await addDoc(collection(db, "hisab_entries"), payload);
+      document.getElementById("titleInput").value = "";
+      document.getElementById("amountInput").value = "";
+    });
+
+    window.deleteEntry = async (id) => {
+      await deleteDoc(doc(db, "hisab_entries", id));
+    };
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.className = "tab-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800";
+        });
+        btn.className = "tab-btn px-4 py-2 rounded-xl text-sm font-medium bg-emerald-500 text-slate-950";
+        ["daily", "monthly", "yearly"].forEach((t) => {
+          document.getElementById("tab-" + t).classList.toggle("hidden", t !== btn.dataset.tab);
+        });
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderEntries);
+
+    function renderAll() {
+      const credit = entries.filter((e) => e.type === "credit").reduce((s, e) => s + Number(e.amount || 0), 0);
+      const debit = entries.filter((e) => e.type === "debit").reduce((s, e) => s + Number(e.amount || 0), 0);
+      document.getElementById("kpiCredit").textContent = formatBDT(credit);
+      document.getElementById("kpiDebit").textContent = formatBDT(debit);
+      document.getElementById("kpiBalance").textContent = formatBDT(credit - debit);
+      document.getElementById("kpiCount").textContent = entries.length;
+
+      const names = [...new Set(entries.map((e) => e.title).filter(Boolean))];
+      document.getElementById("customNamesList").innerHTML = names.map((n) => `<option value="${n}">`).join("");
+
+      renderEntries();
+      renderMonthly();
+      renderYearly();
+    }
+
+    function renderEntries() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const list = entries.filter((e) => !q || (e.title || "").toLowerCase().includes(q) || (e.date || "").includes(q));
+      document.getElementById("entriesBody").innerHTML = list.map((e) => `
+        <tr>
+          <td class="p-3"><span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-medium">${e.date}</span></td>
+          <td class="p-3 font-medium text-white">${e.title}</td>
+          <td class="p-3">${e.type === "credit"
+            ? '<span class="text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">ক্রেডিট</span>'
+            : '<span class="text-xs px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">খরচ</span>'}</td>
+          <td class="p-3 text-xs text-slate-400">${e.addedBy || "-"}</td>
+          <td class="p-3 text-right font-semibold ${e.type === "credit" ? "text-emerald-400" : "text-rose-400"}">${formatBDT(e.amount)}</td>
+          <td class="p-3 text-center">
+            <button onclick="deleteEntry('${e.id}')" class="text-xs px-2.5 py-1 rounded bg-rose-500/15 text-rose-300 hover:bg-rose-500/25">ডিলিট</button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" class="p-6 text-center text-slate-500">কোনো এন্ট্রি পাওয়া যায়নি</td></tr>`;
+    }
+
+    function renderMonthly() {
+      const map = {};
+      entries.forEach((e) => {
+        const m = (e.date || "").slice(0, 7);
+        if (!m) return;
+        if (!map[m]) map[m] = { credit: 0, debit: 0 };
+        map[m][e.type] += Number(e.amount || 0);
+      });
+      const keys = Object.keys(map).sort().reverse();
+      document.getElementById("monthlyBody").innerHTML = keys.map((m) => {
+        const { credit, debit } = map[m];
+        return `<tr>
+          <td class="p-3 font-medium">${m}</td>
+          <td class="p-3 text-right text-emerald-400">${formatBDT(credit)}</td>
+          <td class="p-3 text-right text-rose-400">${formatBDT(debit)}</td>
+          <td class="p-3 text-right font-semibold">${formatBDT(credit - debit)}</td>
+        </tr>`;
+      }).join("");
+
+      const labels = [...keys].reverse();
+      if (monthlyChart) monthlyChart.destroy();
+      monthlyChart = new Chart(document.getElementById("monthlyChart"), {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            { label: "ক্রেডিট", data: labels.map((k) => map[k].credit), backgroundColor: "#34d399" },
+            { label: "খরচ", data: labels.map((k) => map[k].debit), backgroundColor: "#fb7185" }
+          ]
+        }
+      });
+    }
+
+    function renderYearly() {
+      const map = {};
+      entries.forEach((e) => {
+        const y = (e.date || "").slice(0, 4);
+        if (!y) return;
+        if (!map[y]) map[y] = { credit: 0, debit: 0 };
+        map[y][e.type] += Number(e.amount || 0);
+      });
+      const keys = Object.keys(map).sort().reverse();
+      document.getElementById("yearlyBody").innerHTML = keys.map((y) => {
+        const { credit, debit } = map[y];
+        return `<tr>
+          <td class="p-3 font-medium">${y}</td>
+          <td class="p-3 text-right text-emerald-400">${formatBDT(credit)}</td>
+          <td class="p-3 text-right text-rose-400">${formatBDT(debit)}</td>
+          <td class="p-3 text-right font-semibold">${formatBDT(credit - debit)}</td>
+        </tr>`;
+      }).join("");
+
+      const labels = [...keys].reverse();
+      if (yearlyChart) yearlyChart.destroy();
+      yearlyChart = new Chart(document.getElementById("yearlyChart"), {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            { label: "ক্রেডিট", data: labels.map((k) => map[k].credit), backgroundColor: "#38bdf8" },
+            { label: "খরচ", data: labels.map((k) => map[k].debit), backgroundColor: "#fb7185" }
+          ]
+        }
+      });
+    }
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const rows = [["Date", "Type", "Title", "Amount", "AddedBy"]];
+      entries.forEach((e) => rows.push([e.date, e.type, e.title, e.amount, e.addedBy || ""]));
+      const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hisab-backup.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
