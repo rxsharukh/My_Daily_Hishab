@@ -3,39 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>দৈনিক আয়-ব্যয় ও হিসাব ট্র্যাকার</title>
+  <title>আমার হিসাব ড্যাশবোর্ড — দৈনিক আয়-ব্যয় ট্র্যাকার</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: "class" };
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen">
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
   <!-- Login Screen -->
   <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xl">
       <div class="flex items-center justify-between mb-4">
-        <h1 class="text-xl font-bold text-white">হিসাব ট্র্যাকার লগইন</h1>
-        <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-          Firebase Auth
-        </span>
+        <div>
+          <h1 class="text-xl font-bold">আমার হিসাব ড্যাশবোর্ড</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">রেজিস্টার্ড ইমেইল দিয়ে লগইন করুন</p>
+        </div>
+        <button id="loginThemeBtn" type="button"
+          class="px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
+          ডার্ক মোড
+        </button>
       </div>
-      <p class="text-sm text-slate-400 mb-5">
-        Firebase-এ রেজিস্টার করা আপনার ইমেইল ও Password দিয়ে লগইন করুন।
-      </p>
       <form id="loginForm" class="space-y-4">
         <div>
-          <label class="block text-sm text-slate-300 mb-1">Email</label>
+          <label class="block text-sm font-medium mb-1">Email</label>
           <input id="loginEmail" type="email" required autocomplete="email"
-            placeholder="যেমন: sharukhahammadrx@gmail.com"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-400" />
+            placeholder="sharukhahammadrx@gmail.com"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-emerald-500" />
         </div>
         <div>
-          <label class="block text-sm text-slate-300 mb-1">Password</label>
+          <label class="block text-sm font-medium mb-1">Password</label>
           <input id="loginPassword" type="password" required autocomplete="current-password"
             placeholder="••••••••"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-400" />
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-emerald-500" />
         </div>
-        <p id="loginError" class="text-sm text-rose-400 hidden"></p>
+        <p id="loginError" class="text-sm text-rose-600 dark:text-rose-400 hidden"></p>
         <button type="submit"
-          class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold transition">
+          class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition">
           লগইন করুন
         </button>
       </form>
@@ -44,122 +48,152 @@
 
   <!-- App Screen -->
   <div id="appScreen" class="hidden max-w-6xl mx-auto p-4 md:p-6 space-y-6">
-    <header class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-2xl p-4">
-      <div>
-        <h1 class="text-xl md:text-2xl font-bold text-white">দৈনিক আয়-ব্যয় ও হিসাব ট্র্যাকার</h1>
-        <div class="flex items-center gap-2 mt-1">
-          <span id="syncBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-            কানেক্ট হচ্ছে...
-          </span>
-          <span id="currentUserLabel" class="text-xs text-slate-400"></span>
+    <!-- Top Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg">৳</div>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold">আমার হিসাব ড্যাশবোর্ড</h1>
+          <div class="flex flex-wrap items-center gap-2 mt-0.5">
+            <span id="syncBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+              কানেক্ট হচ্ছে...
+            </span>
+            <span id="currentUserLabel" class="text-xs text-slate-500 dark:text-slate-400"></span>
+          </div>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <button id="exportCsvBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm border border-slate-700">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="themeToggleBtn" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">
+          ডার্ক মোড
+        </button>
+        <button id="exportCsvBtn" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700">
           CSV এক্সপোর্ট
         </button>
-        <button id="logoutBtn" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-sm border border-rose-500/30">
+        <button id="logoutBtn" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30">
           লগআউট
         </button>
       </div>
     </header>
 
+    <!-- User Filter Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm">
+      <div class="flex items-center gap-2 text-sm font-medium">
+        <span>ইউজার অনুযায়ী হিসাব দেখুন:</span>
+      </div>
+      <select id="userFilterSelect"
+        class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-medium min-w-[240px]">
+        <option value="all">সকল ইউজার (মোট হিসাব)</option>
+      </select>
+    </div>
+
     <!-- KPI Cards -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <div class="text-xs text-slate-400">মোট ক্রেডিট (আয়)</div>
-        <div id="kpiCredit" class="text-2xl font-bold text-emerald-400 mt-1">৳0</div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+        <div class="text-xs text-slate-500 dark:text-slate-400">মোট ক্রেডিট (আয়)</div>
+        <div id="kpiCredit" class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">৳০</div>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <div class="text-xs text-slate-400">মোট খরচ (ব্যয়)</div>
-        <div id="kpiDebit" class="text-2xl font-bold text-rose-400 mt-1">৳0</div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+        <div class="text-xs text-slate-500 dark:text-slate-400">মোট খরচ (ব্যয়)</div>
+        <div id="kpiDebit" class="text-2xl font-bold text-rose-600 dark:text-rose-400 mt-1">৳০</div>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <div class="text-xs text-slate-400">বর্তমান ব্যালেন্স</div>
-        <div id="kpiBalance" class="text-2xl font-bold text-sky-400 mt-1">৳0</div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+        <div class="text-xs text-slate-500 dark:text-slate-400">বর্তমান ব্যালেন্স (নেট)</div>
+        <div id="kpiBalance" class="text-2xl font-bold text-sky-600 dark:text-sky-400 mt-1">৳০</div>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <div class="text-xs text-slate-400">মোট এন্ট্রি</div>
-        <div id="kpiCount" class="text-2xl font-bold text-white mt-1">0</div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+        <div class="text-xs text-slate-500 dark:text-slate-400">মোট হিসাব এন্ট্রি</div>
+        <div id="kpiCount" class="text-2xl font-bold mt-1">০ টি</div>
       </div>
     </section>
 
     <!-- Tabs -->
-    <nav class="flex gap-2 bg-slate-900 border border-slate-800 p-1.5 rounded-2xl w-fit">
-      <button data-tab="daily" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium bg-emerald-500 text-slate-950">দৈনিক এন্ট্রি</button>
-      <button data-tab="monthly" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800">মাসিক সামারি</button>
-      <button data-tab="yearly" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800">বার্ষিক সামারি</button>
+    <nav class="flex flex-wrap gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1.5 rounded-2xl w-fit shadow-sm">
+      <button data-tab="daily" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white">দৈনিক এন্ট্রি</button>
+      <button data-tab="monthly" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">মাসিক সামারি</button>
+      <button data-tab="yearly" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">বার্ষিক সামারি</button>
     </nav>
 
     <!-- Daily Tab -->
-    <section id="tab-daily" class="space-y-6">
-      <form id="entryForm" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 grid grid-cols-1 md:grid-cols-5 gap-4">
+    <section id="tab-daily" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Entry Form -->
+      <form id="entryForm" class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4 h-fit">
+        <h2 class="font-bold text-base">নতুন হিসাব এন্ট্রি</h2>
+
         <div>
-          <label class="block text-xs text-slate-400 mb-1">ধরণ</label>
-          <select id="typeInput" class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm">
-            <option value="credit">ক্রেডিট (আয়)</option>
-            <option value="debit">খরচ (ব্যয়)</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">তারিখ</label>
-          <div class="flex gap-1.5">
-            <input id="dateInput" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm" />
+          <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">লেনদেনের ধরণ</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="typeCreditBtn"
+              class="py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white border border-emerald-600">
+              ক্রেডিট (আয়)
+            </button>
+            <button type="button" id="typeDebitBtn"
+              class="py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+              খরচ (ব্যয়)
+            </button>
           </div>
+          <input type="hidden" id="typeInput" value="credit" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">তারিখ</label>
+          <input id="dateInput" type="date" required
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
           <div class="flex gap-2 mt-1.5">
-            <button type="button" id="todayBtn" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">আজ</button>
-            <button type="button" id="yesterdayBtn" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">গতকাল</button>
+            <button type="button" id="todayBtn" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">আজ</button>
+            <button type="button" id="yesterdayBtn" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">গতকাল</button>
           </div>
         </div>
+
         <div>
-          <label class="block text-xs text-slate-400 mb-1">কাস্টম নাম / বিবরণ</label>
-          <input id="titleInput" list="customNamesList" type="text" required placeholder="যেমন: বেতন, বাজার, ঘের..."
-            class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm" />
+          <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">আয়/ব্যয়ের কাস্টম নাম</label>
+          <input id="titleInput" list="customNamesList" type="text" required
+            placeholder="যেমন: মাছের ঘের, মাসিক বেতন, বাজার"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
           <datalist id="customNamesList"></datalist>
         </div>
+
         <div>
-          <label class="block text-xs text-slate-400 mb-1">টাকার পরিমাণ (৳)</label>
-          <input id="amountInput" type="number" min="1" step="any" required placeholder="0"
-            class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm" />
+          <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">টাকার পরিমাণ (বাংলা বা ইংরেজি সংখ্যা)</label>
+          <input id="amountInput" type="text" inputmode="decimal" required
+            placeholder="যেমন: ১০,৫০০ বা 2500.50"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
         </div>
-        <div class="flex items-end">
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm">
-            সেভ করুন
-          </button>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">নোট / বিবরণ (ঐচ্ছিক)</label>
+          <textarea id="noteInput" rows="2" placeholder="বিস্তারিত কোনো তথ্য লিখতে পারেন..."
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
         </div>
+
+        <p id="formError" class="text-xs text-rose-600 dark:text-rose-400 hidden"></p>
+
+        <button type="submit"
+          class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">
+          সেভ করুন
+        </button>
       </form>
 
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-        <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-          <h2 class="font-semibold text-white">এন্ট্রি তালিকা</h2>
-          <input id="searchInput" type="text" placeholder="নাম বা তারিখ দিয়ে খুঁজুন..."
-            class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-sm w-full sm:w-64" />
+      <!-- Entries Feed -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-bold text-base">হিসাবের তালিকা</h2>
+          <input id="searchInput" type="text" placeholder="নাম, নোট বা তারিখ দিয়ে খুঁজুন..."
+            class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm w-full sm:w-64" />
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead class="bg-slate-800/60 text-slate-300">
-              <tr>
-                <th class="p-3">তারিখ</th>
-                <th class="p-3">কাস্টম নাম</th>
-                <th class="p-3">ধরণ</th>
-                <th class="p-3">এন্ট্রিদাতা</th>
-                <th class="p-3 text-right">পরিমাণ</th>
-                <th class="p-3 text-center">অ্যাকশন</th>
-              </tr>
-            </thead>
-            <tbody id="entriesBody" class="divide-y divide-slate-800"></tbody>
-          </table>
-        </div>
+        <div id="entriesFeed" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
       </div>
     </section>
 
     <!-- Monthly Tab -->
     <section id="tab-monthly" class="hidden space-y-6">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-        <h2 class="font-semibold text-white mb-4">মাসিক সামারি</h2>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+        <h2 class="font-bold mb-4">মাসিক সামারি</h2>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm">
-            <thead class="bg-slate-800/60 text-slate-300">
+            <thead class="bg-slate-100 dark:bg-slate-800/70">
               <tr>
                 <th class="p-3">মাস</th>
                 <th class="p-3 text-right">ক্রেডিট</th>
@@ -167,22 +201,22 @@
                 <th class="p-3 text-right">নেট ব্যালেন্স</th>
               </tr>
             </thead>
-            <tbody id="monthlyBody" class="divide-y divide-slate-800"></tbody>
+            <tbody id="monthlyBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
           </table>
         </div>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
         <canvas id="monthlyChart" height="110"></canvas>
       </div>
     </section>
 
     <!-- Yearly Tab -->
     <section id="tab-yearly" class="hidden space-y-6">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-        <h2 class="font-semibold text-white mb-4">বার্ষিক সামারি</h2>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+        <h2 class="font-bold mb-4">বার্ষিক সামারি</h2>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm">
-            <thead class="bg-slate-800/60 text-slate-300">
+            <thead class="bg-slate-100 dark:bg-slate-800/70">
               <tr>
                 <th class="p-3">বছর</th>
                 <th class="p-3 text-right">ক্রেডিট</th>
@@ -190,11 +224,11 @@
                 <th class="p-3 text-right">নেট ব্যালেন্স</th>
               </tr>
             </thead>
-            <tbody id="yearlyBody" class="divide-y divide-slate-800"></tbody>
+            <tbody id="yearlyBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
           </table>
         </div>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
         <canvas id="yearlyChart" height="110"></canvas>
       </div>
     </section>
@@ -218,39 +252,98 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const loginScreen = document.getElementById("loginScreen");
-    const appScreen = document.getElementById("appScreen");
-    const loginForm = document.getElementById("loginForm");
-    const loginError = document.getElementById("loginError");
-    const syncBadge = document.getElementById("syncBadge");
-    const currentUserLabel = document.getElementById("currentUserLabel");
+    // Theme Toggle (Light / Dark)
+    const rootEl = document.documentElement;
+    const savedTheme = localStorage.getItem("hisab_theme") || "light";
+    const applyTheme = (mode) => {
+      rootEl.classList.toggle("dark", mode === "dark");
+      localStorage.setItem("hisab_theme", mode);
+      const label = mode === "dark" ? "লাইট মোড" : "ডার্ক মোড";
+      const t1 = document.getElementById("themeToggleBtn");
+      const t2 = document.getElementById("loginThemeBtn");
+      if (t1) t1.textContent = label;
+      if (t2) t2.textContent = label;
+    };
+    applyTheme(savedTheme);
+    const toggleTheme = () => applyTheme(rootEl.classList.contains("dark") ? "light" : "dark");
+    document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
+    document.getElementById("loginThemeBtn").addEventListener("click", toggleTheme);
 
-    let entries = [];
-    let unsubscribeEntries = null;
-    let monthlyChart = null;
-    let yearlyChart = null;
+    // Bangla / English Number Helpers
+    const bnDigits = "০১২৩৪৫৬৭৮৯";
+    const toEnglishDigits = (str = "") =>
+      String(str)
+        .replace(/[০-৯]/g, (d) => String(bnDigits.indexOf(d)))
+        .replace(/[৳,\s]/g, "")
+        .trim();
+
+    const parseAmount = (raw) => {
+      const cleaned = toEnglishDigits(raw);
+      const num = Number(cleaned);
+      return Number.isFinite(num) && num > 0 ? num : NaN;
+    };
 
     const formatBDT = (n) => "৳" + Number(n || 0).toLocaleString("bn-BD");
     const toISO = (d) => d.toISOString().slice(0, 10);
 
-    document.getElementById("dateInput").value = toISO(new Date());
-    document.getElementById("todayBtn").onclick = () => {
-      document.getElementById("dateInput").value = toISO(new Date());
+    // Type Buttons
+    const typeInput = document.getElementById("typeInput");
+    const typeCreditBtn = document.getElementById("typeCreditBtn");
+    const typeDebitBtn = document.getElementById("typeDebitBtn");
+    const setType = (type) => {
+      typeInput.value = type;
+      const activeClass = "py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white border border-emerald-600";
+      const activeDebitClass = "py-2.5 rounded-xl text-sm font-semibold bg-rose-600 text-white border border-rose-600";
+      const idleClass = "py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700";
+      typeCreditBtn.className = type === "credit" ? activeClass : idleClass;
+      typeDebitBtn.className = type === "debit" ? activeDebitClass : idleClass;
     };
-    document.getElementById("yesterdayBtn").onclick = () => {
+    typeCreditBtn.addEventListener("click", () => setType("credit"));
+    typeDebitBtn.addEventListener("click", () => setType("debit"));
+
+    // Date Quick Buttons
+    document.getElementById("dateInput").value = toISO(new Date());
+    document.getElementById("todayBtn").addEventListener("click", () => {
+      document.getElementById("dateInput").value = toISO(new Date());
+    });
+    document.getElementById("yesterdayBtn").addEventListener("click", () => {
       const d = new Date();
       d.setDate(d.getDate() - 1);
       document.getElementById("dateInput").value = toISO(d);
-    };
+    });
 
-    loginForm.addEventListener("submit", async (e) => {
+    // Auth & State
+    const loginScreen = document.getElementById("loginScreen");
+    const appScreen = document.getElementById("appScreen");
+    const loginError = document.getElementById("loginError");
+    const syncBadge = document.getElementById("syncBadge");
+    const currentUserLabel = document.getElementById("currentUserLabel");
+    const userFilterSelect = document.getElementById("userFilterSelect");
+
+    let entries = [];
+    let selectedUser = "all";
+    let unsubscribeEntries = null;
+    let monthlyChart = null;
+    let yearlyChart = null;
+
+    userFilterSelect.addEventListener("change", (e) => {
+      selectedUser = e.target.value;
+      renderAll();
+    });
+
+    const getFilteredEntries = () =>
+      selectedUser === "all"
+        ? entries
+        : entries.filter((e) => (e.addedBy || "") === selectedUser);
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       loginError.classList.add("hidden");
       const email = document.getElementById("loginEmail").value.trim();
       const password = document.getElementById("loginPassword").value;
       try {
         await signInWithEmailAndPassword(auth, email, password);
-      } catch (err) {
+      } catch {
         loginError.textContent = "ইমেইল বা পাসওয়ার্ড সঠিক নয়, অথবা Firebase Authentication-এ ইউজারটি নেই।";
         loginError.classList.remove("hidden");
       }
@@ -276,87 +369,139 @@
       unsubscribeEntries = onSnapshot(q, (snap) => {
         entries = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         syncBadge.textContent = "অনলাইন সিঙ্ক চালু";
-        syncBadge.className = "text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+        syncBadge.className = "text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300";
         renderAll();
       }, () => {
-        syncBadge.textContent = "সিঙ্ক এরর";
-        syncBadge.className = "text-xs px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30";
+        syncBadge.textContent = "সিঙ্ক এরর (Rules/DB চেক করুন)";
+        syncBadge.className = "text-xs px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-500/15 dark:text-rose-300";
       });
     }
 
+    // Add Entry
     document.getElementById("entryForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const formError = document.getElementById("formError");
+      formError.classList.add("hidden");
       const user = auth.currentUser;
       if (!user) return;
+
+      const amount = parseAmount(document.getElementById("amountInput").value);
+      if (Number.isNaN(amount)) {
+        formError.textContent = "সঠিক টাকার পরিমাণ লিখুন (বাংলা বা ইংরেজি সংখ্যায়)।";
+        formError.classList.remove("hidden");
+        return;
+      }
+
       const payload = {
-        type: document.getElementById("typeInput").value,
+        type: typeInput.value,
         date: document.getElementById("dateInput").value,
         title: document.getElementById("titleInput").value.trim(),
-        amount: Number(document.getElementById("amountInput").value),
+        note: document.getElementById("noteInput").value.trim(),
+        amount,
         addedBy: user.email,
         createdAt: Date.now()
       };
+
       await addDoc(collection(db, "hisab_entries"), payload);
       document.getElementById("titleInput").value = "";
       document.getElementById("amountInput").value = "";
+      document.getElementById("noteInput").value = "";
     });
 
     window.deleteEntry = async (id) => {
       await deleteDoc(doc(db, "hisab_entries", id));
     };
 
+    // Tabs
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((b) => {
-          b.className = "tab-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800";
+          b.className = "tab-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
         });
-        btn.className = "tab-btn px-4 py-2 rounded-xl text-sm font-medium bg-emerald-500 text-slate-950";
+        btn.className = "tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white";
         ["daily", "monthly", "yearly"].forEach((t) => {
           document.getElementById("tab-" + t).classList.toggle("hidden", t !== btn.dataset.tab);
         });
       });
     });
 
-    document.getElementById("searchInput").addEventListener("input", renderEntries);
+    document.getElementById("searchInput").addEventListener("input", renderFeed);
 
     function renderAll() {
-      const credit = entries.filter((e) => e.type === "credit").reduce((s, e) => s + Number(e.amount || 0), 0);
-      const debit = entries.filter((e) => e.type === "debit").reduce((s, e) => s + Number(e.amount || 0), 0);
+      const users = [...new Set(entries.map((e) => e.addedBy).filter(Boolean))].sort();
+      if (selectedUser !== "all" && !users.includes(selectedUser)) {
+        selectedUser = "all";
+      }
+      userFilterSelect.innerHTML =
+        `<option value="all">সকল ইউজার (মোট হিসাব)</option>` +
+        users
+          .map((u) => `<option value="${u}" ${u === selectedUser ? "selected" : ""}>${u}</option>`)
+          .join("");
+
+      const activeEntries = getFilteredEntries();
+      const credit = activeEntries.filter((e) => e.type === "credit").reduce((s, e) => s + Number(e.amount || 0), 0);
+      const debit = activeEntries.filter((e) => e.type === "debit").reduce((s, e) => s + Number(e.amount || 0), 0);
       document.getElementById("kpiCredit").textContent = formatBDT(credit);
       document.getElementById("kpiDebit").textContent = formatBDT(debit);
       document.getElementById("kpiBalance").textContent = formatBDT(credit - debit);
-      document.getElementById("kpiCount").textContent = entries.length;
+      document.getElementById("kpiCount").textContent = `${activeEntries.length.toLocaleString("bn-BD")} টি`;
 
-      const names = [...new Set(entries.map((e) => e.title).filter(Boolean))];
+      const names = [...new Set(activeEntries.map((e) => e.title).filter(Boolean))];
       document.getElementById("customNamesList").innerHTML = names.map((n) => `<option value="${n}">`).join("");
 
-      renderEntries();
+      renderFeed();
       renderMonthly();
       renderYearly();
     }
 
-    function renderEntries() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const list = entries.filter((e) => !q || (e.title || "").toLowerCase().includes(q) || (e.date || "").includes(q));
-      document.getElementById("entriesBody").innerHTML = list.map((e) => `
-        <tr>
-          <td class="p-3"><span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-medium">${e.date}</span></td>
-          <td class="p-3 font-medium text-white">${e.title}</td>
-          <td class="p-3">${e.type === "credit"
-            ? '<span class="text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">ক্রেডিট</span>'
-            : '<span class="text-xs px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">খরচ</span>'}</td>
-          <td class="p-3 text-xs text-slate-400">${e.addedBy || "-"}</td>
-          <td class="p-3 text-right font-semibold ${e.type === "credit" ? "text-emerald-400" : "text-rose-400"}">${formatBDT(e.amount)}</td>
-          <td class="p-3 text-center">
-            <button onclick="deleteEntry('${e.id}')" class="text-xs px-2.5 py-1 rounded bg-rose-500/15 text-rose-300 hover:bg-rose-500/25">ডিলিট</button>
-          </td>
-        </tr>
-      `).join("") || `<tr><td colspan="6" class="p-6 text-center text-slate-500">কোনো এন্ট্রি পাওয়া যায়নি</td></tr>`;
+    function renderFeed() {
+      const q = toEnglishDigits(document.getElementById("searchInput").value).toLowerCase();
+      const list = getFilteredEntries().filter((e) => {
+        const hay = `${e.title || ""} ${e.note || ""} ${e.date || ""} ${e.addedBy || ""}`.toLowerCase();
+        return !q || hay.includes(q);
+      });
+
+      document.getElementById("entriesFeed").innerHTML = list.map((e) => {
+        const parts = (e.date || "").split("-");
+        const day = parts[2] || "--";
+        const month = parts[1] || "--";
+        const isCredit = e.type === "credit";
+        return `
+          <div class="p-4 flex items-center justify-between gap-4 hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center shrink-0">
+                <span class="text-sm font-bold leading-none">${day}</span>
+                <span class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">${month}/${parts[0] || ""}</span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-semibold truncate">${e.title}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full ${isCredit
+                    ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+                    : "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300"}">
+                    ${isCredit ? "ক্রেডিট" : "খরচ"}
+                  </span>
+                </div>
+                ${e.note ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 break-words">${e.note}</p>` : ""}
+                <p class="text-[11px] text-slate-400 mt-1">${e.addedBy || ""}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="text-right font-bold ${isCredit ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}">
+                ${isCredit ? "+" : "-"}${formatBDT(e.amount)}
+              </div>
+              <button onclick="deleteEntry('${e.id}')" class="text-xs px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-300">
+                ডিলিট
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("") || `<div class="p-8 text-center text-sm text-slate-500">কোনো হিসাব এন্ট্রি পাওয়া যায়নি</div>`;
     }
 
     function renderMonthly() {
       const map = {};
-      entries.forEach((e) => {
+      getFilteredEntries().forEach((e) => {
         const m = (e.date || "").slice(0, 7);
         if (!m) return;
         if (!map[m]) map[m] = { credit: 0, debit: 0 };
@@ -367,8 +512,8 @@
         const { credit, debit } = map[m];
         return `<tr>
           <td class="p-3 font-medium">${m}</td>
-          <td class="p-3 text-right text-emerald-400">${formatBDT(credit)}</td>
-          <td class="p-3 text-right text-rose-400">${formatBDT(debit)}</td>
+          <td class="p-3 text-right text-emerald-600 dark:text-emerald-400">${formatBDT(credit)}</td>
+          <td class="p-3 text-right text-rose-600 dark:text-rose-400">${formatBDT(debit)}</td>
           <td class="p-3 text-right font-semibold">${formatBDT(credit - debit)}</td>
         </tr>`;
       }).join("");
@@ -380,8 +525,8 @@
         data: {
           labels,
           datasets: [
-            { label: "ক্রেডিট", data: labels.map((k) => map[k].credit), backgroundColor: "#34d399" },
-            { label: "খরচ", data: labels.map((k) => map[k].debit), backgroundColor: "#fb7185" }
+            { label: "ক্রেডিট", data: labels.map((k) => map[k].credit), backgroundColor: "#10b981" },
+            { label: "খরচ", data: labels.map((k) => map[k].debit), backgroundColor: "#f43f5e" }
           ]
         }
       });
@@ -389,7 +534,7 @@
 
     function renderYearly() {
       const map = {};
-      entries.forEach((e) => {
+      getFilteredEntries().forEach((e) => {
         const y = (e.date || "").slice(0, 4);
         if (!y) return;
         if (!map[y]) map[y] = { credit: 0, debit: 0 };
@@ -400,8 +545,8 @@
         const { credit, debit } = map[y];
         return `<tr>
           <td class="p-3 font-medium">${y}</td>
-          <td class="p-3 text-right text-emerald-400">${formatBDT(credit)}</td>
-          <td class="p-3 text-right text-rose-400">${formatBDT(debit)}</td>
+          <td class="p-3 text-right text-emerald-600 dark:text-emerald-400">${formatBDT(credit)}</td>
+          <td class="p-3 text-right text-rose-600 dark:text-rose-400">${formatBDT(debit)}</td>
           <td class="p-3 text-right font-semibold">${formatBDT(credit - debit)}</td>
         </tr>`;
       }).join("");
@@ -413,22 +558,22 @@
         data: {
           labels,
           datasets: [
-            { label: "ক্রেডিট", data: labels.map((k) => map[k].credit), backgroundColor: "#38bdf8" },
-            { label: "খরচ", data: labels.map((k) => map[k].debit), backgroundColor: "#fb7185" }
+            { label: "ক্রেডিট", data: labels.map((k) => map[k].credit), backgroundColor: "#0ea5e9" },
+            { label: "খরচ", data: labels.map((k) => map[k].debit), backgroundColor: "#f43f5e" }
           ]
         }
       });
     }
 
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      const rows = [["Date", "Type", "Title", "Amount", "AddedBy"]];
-      entries.forEach((e) => rows.push([e.date, e.type, e.title, e.amount, e.addedBy || ""]));
+      const rows = [["Date", "Type", "Title", "Note", "Amount", "AddedBy"]];
+      getFilteredEntries().forEach((e) => rows.push([e.date, e.type, e.title, e.note || "", e.amount, e.addedBy || ""]));
       const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "hisab-backup.csv";
+      a.download = `hisab-backup-${selectedUser === "all" ? "all" : selectedUser}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     });
