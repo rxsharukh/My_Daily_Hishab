@@ -3,17 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>আমার হিসাব প্রো — অ্যাকাউন্টিং, লেজার ও ট্রায়াল ব্যালেন্স</title>
+  <title>আমার হিসাব প্রো — স্মার্ট অ্যাকাউন্টিং ও ট্রায়াল ব্যালেন্স</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     try { if (localStorage.getItem("hisab_theme") === "dark") document.documentElement.classList.add("dark"); } catch (e) {}
-    tailwind.config = {
-      darkMode: "class",
-      theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', "system-ui", "sans-serif"] } } }
-    };
+    tailwind.config = { darkMode: "class", theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'system-ui', 'sans-serif'] } } } };
   </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -22,38 +19,25 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @media print {
       body { background: #fff !important; color: #0f172a !important; }
-      #authLoader, #loginScreen, #appHeader, #topControlsBar, #mainTabsNav, #entryForm, #feedFilterBar,
-      #toastContainer, #accountsModal, #ledgerModal, #deleteConfirmModal, #backupModal, #goalModal,
-      #dueModal, #recurringModal, #budgetModal, .no-print { display: none !important; }
+      #loginScreen, #appHeader, #topControlsBar, #mainTabsNav, #entryForm, #feedFilterBar,
+      #toastContainer, #accountsModal, #ledgerModal, #backupModal, #deleteConfirmModal, .no-print { display: none !important; }
       #appScreen { display: block !important; max-width: 100% !important; padding: 0 !important; }
       #printHeader { display: block !important; }
-      .print-break-inside { break-inside: avoid; }
     }
   </style>
 </head>
 <body class="bg-[#f1f5f9] text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[80] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
-  <div id="authLoader" class="min-h-screen flex items-center justify-center p-4">
-    <div class="flex flex-col items-center gap-3">
-      <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0d8a63] to-[#0f2942] text-white flex items-center justify-center font-extrabold text-2xl shadow-lg animate-pulse">৳</div>
-      <p id="authLoaderText" class="text-xs font-semibold text-slate-500 dark:text-slate-400">লোড হচ্ছে...</p>
-    </div>
-  </div>
-  <script>try { if (localStorage.getItem("hisab_lang") === "en") document.getElementById("authLoaderText").textContent = "Loading..."; } catch (e) {}</script>
-
   <!-- Login Screen -->
-  <div id="loginScreen" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-100 via-emerald-50/40 to-slate-200 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
-    <div class="w-full max-w-md bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl">
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-100 via-emerald-50/40 to-slate-200 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+    <div class="w-full max-w-md bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl">
       <div class="flex items-start justify-between gap-3 mb-6">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0d8a63] to-[#0f2942] text-white flex items-center justify-center font-extrabold text-xl shadow-md">৳</div>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0d8a63] to-[#0f2942] text-white flex items-center justify-center font-extrabold text-xl">৳</div>
           <div>
-            <div class="flex items-center gap-2">
-              <h1 id="loginTitle" class="text-xl font-bold tracking-tight">আমার হিসাব প্রো</h1>
-              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">PRO</span>
-            </div>
-            <p id="loginSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">রেজিস্টার্ড ইমেইল দিয়ে লগইন করুন</p>
+            <h1 id="loginTitle" class="text-xl font-bold tracking-tight">আমার হিসাব প্রো</h1>
+            <p id="loginSubtitle" class="text-xs text-slate-500 dark:text-slate-400">রেজিস্টার্ড ইমেইল দিয়ে লগইন করুন</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5">
@@ -61,25 +45,22 @@
           <button id="loginThemeBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">ডার্ক</button>
         </div>
       </div>
-
       <form id="loginForm" class="space-y-4">
         <div>
           <label id="loginEmailLabel" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">ইমেইল</label>
-          <input id="loginEmail" type="email" required autocomplete="email" placeholder="name@example.com"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-emerald-500 text-sm" />
+          <input id="loginEmail" type="email" required autocomplete="email" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
         </div>
         <div>
           <label id="loginPassLabel" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">পাসওয়ার্ড</label>
           <div class="relative">
-            <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••"
-              class="w-full pr-11 pl-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-emerald-500 text-sm" />
-            <button id="togglePassBtn" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/60 dark:hover:bg-slate-700">👁</button>
+            <input id="loginPassword" type="password" required autocomplete="current-password" class="w-full pr-11 pl-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+            <button id="togglePassBtn" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-500">👁</button>
           </div>
         </div>
-        <button id="resetPassBtn" type="button" class="text-xs text-[#0d8a63] dark:text-emerald-400 hover:underline font-medium">পাসওয়ার্ড ভুলে গেছেন? (রিসেট লিংক)</button>
-        <p id="loginError" class="text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/25 rounded-xl p-2.5 hidden"></p>
-        <p id="loginInfo" class="text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/25 rounded-xl p-2.5 hidden"></p>
-        <button id="loginSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#0d8a63] to-[#0a6d4e] text-white font-semibold text-sm shadow-md">লগইন করুন</button>
+        <button id="resetPassBtn" type="button" class="text-xs text-[#0d8a63] hover:underline font-medium">পাসওয়ার্ড ভুলে গেছেন? (রিসেট লিংক)</button>
+        <p id="loginError" class="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5 hidden"></p>
+        <p id="loginInfo" class="text-xs text-emerald-600 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 hidden"></p>
+        <button id="loginSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#0d8a63] to-[#0a6d4e] text-white font-semibold text-sm">লগইন করুন</button>
       </form>
     </div>
   </div>
@@ -88,41 +69,33 @@
   <div id="appScreen" class="hidden max-w-7xl mx-auto p-3 sm:p-5 space-y-5">
     <div id="printHeader" class="hidden border-b-2 border-slate-800 pb-3 mb-4">
       <div class="flex items-center justify-between">
-        <div>
-          <h1 id="printTitle" class="text-xl font-bold">আমার হিসাব প্রো — আর্থিক স্টেটমেন্ট</h1>
-          <p id="printMeta" class="text-xs text-slate-600 mt-0.5"></p>
-        </div>
+        <div><h1 id="printTitle" class="text-xl font-bold"></h1><p id="printMeta" class="text-xs text-slate-600 mt-0.5"></p></div>
         <div id="printDate" class="text-xs text-slate-600"></div>
       </div>
     </div>
 
-    <header id="appHeader" class="bg-gradient-to-r from-[#0b1f35] via-[#0f2942] to-[#113554] text-white rounded-2xl p-4 shadow-lg border border-white/10">
+    <header id="appHeader" class="bg-gradient-to-r from-[#0b1f35] via-[#0f2942] to-[#113554] text-white rounded-2xl p-4 shadow-lg">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#10b981] to-[#059669] flex items-center justify-center font-extrabold text-xl shadow-md">৳</div>
+          <div class="w-11 h-11 rounded-2xl bg-[#0d8a63] flex items-center justify-center font-extrabold text-xl">৳</div>
           <div>
             <div class="flex items-center gap-2">
               <h1 id="appTitle" class="text-lg sm:text-xl font-bold tracking-tight">আমার হিসাব প্রো</h1>
               <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">PRO</span>
             </div>
             <div class="flex flex-wrap items-center gap-2 mt-1">
-              <span id="syncBadge" class="inline-flex items-center gap-1.5 text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span id="syncBadgeText">কানেক্ট হচ্ছে...</span>
-              </span>
+              <span id="syncBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">কানেক্ট হচ্ছে...</span>
               <span id="currentUserLabel" class="text-[11px] text-slate-300"></span>
             </div>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <button id="privacyToggleBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15 flex items-center gap-1.5">
-            <span id="privacyIcon">👁</span><span id="privacyBtnText">প্রাইভেসি</span>
-          </button>
+          <button id="privacyToggleBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15 flex items-center gap-1"><span id="privacyIcon">👁</span><span id="privacyBtnText">প্রাইভেসি</span></button>
           <button id="openAccountsBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15">অ্যাকাউন্ট</button>
           <button id="openBackupBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15">রিপোর্ট ও ব্যাকআপ</button>
-          <button id="langToggleBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/30">EN</button>
+          <button id="langToggleBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/30">EN</button>
           <button id="themeToggleBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15">ডার্ক</button>
-          <button id="logoutBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30">লগআউট</button>
+          <button id="logoutBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-500/20 text-rose-200 border border-rose-400/30">লগআউট</button>
         </div>
       </div>
     </header>
@@ -130,70 +103,45 @@
     <div id="topControlsBar" class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-2.5 shadow-sm">
         <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium">
-          <span id="userFilterLabel">ইউজার ফিল্টার:</span>
-          <select id="userFilterSelect" class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-medium min-w-[210px]">
-            <option value="all">সকল ইউজার (মোট হিসাব)</option>
-          </select>
+          <span>ইউজার ফিল্টার:</span>
+          <select id="userFilterSelect" class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm min-w-[210px]"><option value="all">সকল ইউজার (মোট হিসাব)</option></select>
         </div>
-        <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-          <span id="quickTipLabel">শর্টকাট:</span>
-          <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[10px]">/</kbd>
-          <span id="quickTipSearch">সার্চ</span>
-          <span>•</span>
-          <button id="printStatementBtn" type="button" class="text-[#0d8a63] dark:text-emerald-400 font-semibold hover:underline">🖨️ <span id="printBtnLabel">প্রিন্ট / PDF</span></button>
+        <div class="flex items-center gap-2 text-xs text-slate-500">
+          <span>শর্টকাট:</span> <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border text-[10px]">/</kbd> <span>সার্চ</span> •
+          <button id="printStatementBtn" type="button" class="text-[#0d8a63] dark:text-emerald-400 font-semibold hover:underline">🖨️ প্রিন্ট / PDF</button>
         </div>
       </div>
       <div id="walletStrip" class="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-0.5"></div>
     </div>
 
-    <!-- 4 KPI Cards -->
+    <!-- KPI Cards -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex items-center justify-between print-break-inside">
-        <div>
-          <div id="kpiCreditLabel" class="text-xs font-medium text-slate-500 dark:text-slate-400">মোট ক্রেডিট (আয়)</div>
-          <div id="kpiCredit" class="text-2xl font-extrabold text-[#0d8a63] dark:text-emerald-400 mt-1">৳০</div>
-          <div id="kpiCreditSub" class="text-[11px] text-slate-500 mt-1"></div>
-        </div>
-        <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-[#0d8a63] flex items-center justify-center">↗</div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+        <div><div class="text-xs text-slate-500">মোট ক্রেডিট (আয়)</div><div id="kpiCredit" class="text-2xl font-extrabold text-[#0d8a63] dark:text-emerald-400 mt-1">৳০</div><div id="kpiCreditSub" class="text-[11px] text-slate-500 mt-1"></div></div>
+        <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-[#0d8a63] flex items-center justify-center font-bold">↗</div>
       </div>
-
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex items-center justify-between print-break-inside">
-        <div>
-          <div id="kpiDebitLabel" class="text-xs font-medium text-slate-500 dark:text-slate-400">মোট খরচ (ব্যয়)</div>
-          <div id="kpiDebit" class="text-2xl font-extrabold text-[#e11d48] dark:text-rose-400 mt-1">৳০</div>
-          <div id="kpiDebitSub" class="text-[11px] text-slate-500 mt-1"></div>
-        </div>
-        <div class="w-11 h-11 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-[#e11d48] flex items-center justify-center">↘</div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+        <div><div class="text-xs text-slate-500">মোট খরচ (ব্যয়)</div><div id="kpiDebit" class="text-2xl font-extrabold text-[#e11d48] dark:text-rose-400 mt-1">৳০</div><div id="kpiDebitSub" class="text-[11px] text-slate-500 mt-1"></div></div>
+        <div class="w-11 h-11 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-[#e11d48] flex items-center justify-center font-bold">↘</div>
       </div>
-
-      <button id="balanceCardBtn" type="button" class="text-left bg-gradient-to-br from-[#0f2942] to-[#173d61] hover:opacity-95 text-white rounded-2xl p-4 shadow-md flex items-center justify-between transition cursor-pointer print-break-inside">
-        <div>
-          <div id="kpiBalanceLabel" class="text-xs text-slate-300 font-medium">বর্তমান ব্যালেন্স (নেট)</div>
-          <div id="kpiBalance" class="text-2xl font-extrabold text-white mt-1">৳০</div>
-          <div id="kpiBalanceSub" class="text-[11px] text-emerald-300 mt-1">অ্যাকাউন্ট ম্যানেজার খুলুন →</div>
-        </div>
+      <button id="balanceCardBtn" type="button" class="text-left bg-gradient-to-br from-[#0f2942] to-[#173d61] text-white rounded-2xl p-4 shadow-md flex items-center justify-between cursor-pointer">
+        <div><div class="text-xs text-slate-300">বর্তমান ব্যালেন্স (নেট)</div><div id="kpiBalance" class="text-2xl font-extrabold mt-1">৳০</div><div class="text-[11px] text-emerald-300 mt-1">অ্যাকাউন্ট ম্যানেজার →</div></div>
         <div class="w-11 h-11 rounded-2xl bg-white/10 text-emerald-300 flex items-center justify-center font-bold">🏦</div>
       </button>
-
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex items-center justify-between print-break-inside">
-        <div>
-          <div id="kpiPartyLabel" class="text-xs font-medium text-slate-500 dark:text-slate-400">দেনাদার / পাওনাদার</div>
-          <div id="kpiPartyNet" class="text-2xl font-extrabold text-[#0284c7] dark:text-sky-400 mt-1">৳০</div>
-          <div id="kpiPartySub" class="text-[11px] text-slate-500 mt-1"></div>
-        </div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+        <div><div class="text-xs text-slate-500">দেনাদার / পাওনাদার</div><div id="kpiPartyNet" class="text-2xl font-extrabold text-[#0284c7] dark:text-sky-400 mt-1">৳০</div><div id="kpiPartySub" class="text-[11px] text-slate-500 mt-1"></div></div>
         <div class="w-11 h-11 rounded-2xl bg-sky-50 dark:bg-sky-500/15 text-sky-600 flex items-center justify-center font-bold">⇄</div>
       </div>
     </section>
 
-    <!-- Tabs -->
+    <!-- Nav Tabs -->
     <nav id="mainTabsNav" class="flex flex-wrap gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1.5 rounded-2xl w-full sm:w-fit shadow-sm">
-      <button data-tab="daily" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0f2942] text-white"></button>
-      <button data-tab="parties" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"></button>
-      <button data-tab="trial" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"></button>
-      <button data-tab="monthly" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"></button>
-      <button data-tab="yearly" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"></button>
-      <button data-tab="budgets" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"></button>
-      <button data-tab="dues" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"></button>
+      <button data-tab="daily" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0f2942] text-white">দৈনিক হিসাব</button>
+      <button data-tab="trial" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">ট্রায়াল ব্যালেন্স</button>
+      <button data-tab="monthly" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">মাসিক বিশ্লেষণ</button>
+      <button data-tab="yearly" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">বার্ষিক সামারি</button>
+      <button data-tab="budgets" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">বাজেট ও লক্ষ্য</button>
+      <button data-tab="dues" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">দেনা-পাওনা ও রিকারিং</button>
     </nav>
 
     <!-- TAB 1: DAILY -->
@@ -201,178 +149,124 @@
       <form id="entryForm" class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4 h-fit">
         <div class="flex items-center justify-between">
           <h2 id="formHeading" class="font-bold text-base">নতুন হিসাব এন্ট্রি</h2>
-          <button id="cancelEditBtn" type="button" class="hidden text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800"></button>
+          <button id="cancelEditBtn" type="button" class="hidden text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">এডিট বাতিল</button>
         </div>
         <div>
-          <label id="typeLabel" class="block text-xs font-medium text-slate-500 mb-1.5"></label>
+          <label class="block text-xs font-medium text-slate-500 mb-1.5">লেনদেনের ধরণ</label>
           <div class="grid grid-cols-3 gap-2">
-            <button type="button" id="typeCreditBtn" class="py-2.5 rounded-xl text-xs sm:text-sm font-semibold"></button>
-            <button type="button" id="typeDebitBtn" class="py-2.5 rounded-xl text-xs sm:text-sm font-semibold"></button>
-            <button type="button" id="typeTransferBtn" class="py-2.5 rounded-xl text-xs sm:text-sm font-semibold"></button>
+            <button type="button" id="typeCreditBtn" class="py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#0d8a63] text-white">ক্রেডিট (আয়)</button>
+            <button type="button" id="typeDebitBtn" class="py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800">খরচ (ব্যয়)</button>
+            <button type="button" id="typeTransferBtn" class="py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800">ট্রান্সফার</button>
           </div>
           <input type="hidden" id="typeInput" value="credit" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label id="dateLabel" class="block text-xs font-medium text-slate-500 mb-1"></label>
+            <label class="block text-xs font-medium text-slate-500 mb-1">তারিখ *</label>
             <input id="dateInput" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
             <div class="flex gap-2 mt-1.5">
-              <button type="button" id="todayBtn" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800"></button>
-              <button type="button" id="yesterdayBtn" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800"></button>
+              <button type="button" id="todayBtn" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">আজ</button>
+              <button type="button" id="yesterdayBtn" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">গতকাল</button>
             </div>
           </div>
           <div id="singleAccountWrap">
-            <label id="accountLabel" class="block text-xs font-medium text-slate-500 mb-1"></label>
+            <label class="block text-xs font-medium text-slate-500 mb-1">অ্যাকাউন্ট *</label>
             <select id="accountInput" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></select>
             <div id="accountHint" class="text-[11px] text-slate-500 mt-1"></div>
           </div>
         </div>
         <div id="transferAccountsWrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-sky-50/70 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/25">
-          <div>
-            <label id="fromAccountLabel" class="block text-xs font-medium mb-1"></label>
-            <select id="fromAccountInput" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm"></select>
-            <div id="fromAccountHint" class="text-[11px] text-slate-500 mt-1"></div>
-          </div>
-          <div>
-            <label id="toAccountLabel" class="block text-xs font-medium mb-1"></label>
-            <select id="toAccountInput" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm"></select>
-            <div id="toAccountHint" class="text-[11px] text-slate-500 mt-1"></div>
-          </div>
+          <div><label class="block text-xs font-medium mb-1">কোন অ্যাকাউন্ট থেকে *</label><select id="fromAccountInput" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border text-sm"></select><div id="fromAccountHint" class="text-[11px] text-slate-500 mt-1"></div></div>
+          <div><label class="block text-xs font-medium mb-1">কোন অ্যাকাউন্টে যাবে *</label><select id="toAccountInput" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border text-sm"></select><div id="toAccountHint" class="text-[11px] text-slate-500 mt-1"></div></div>
         </div>
         <div>
-          <label id="categoryChipsLabel" class="block text-xs font-medium text-slate-500 mb-1.5"></label>
+          <label class="block text-xs font-medium text-slate-500 mb-1.5">কুইক ক্যাটাগরি (ঐচ্ছিক)</label>
           <div id="categoryPresets" class="flex flex-wrap gap-1.5"></div>
           <input type="hidden" id="categoryInput" value="" />
         </div>
         <div>
-          <label id="titleLabel" class="block text-xs font-medium text-slate-500 mb-1"></label>
-          <input id="titleInput" list="customNamesList" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+          <label class="block text-xs font-medium text-slate-500 mb-1">আয়/ব্যয় বা ট্রান্সফারের নাম *</label>
+          <input id="titleInput" list="customNamesList" type="text" required placeholder="যেমন: ব্যাংক জমা, বাজার খরচ" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
           <datalist id="customNamesList"></datalist>
         </div>
         <div>
-          <label id="amountLabel" class="block text-xs font-medium text-slate-500 mb-1"></label>
-          <input id="amountInput" type="text" inputmode="decimal" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-semibold" />
+          <label class="block text-xs font-medium text-slate-500 mb-1">টাকার পরিমাণ *</label>
+          <input id="amountInput" type="text" inputmode="decimal" required placeholder="যেমন: ১০,৫০০ বা 2500.50" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-semibold" />
           <div class="flex flex-wrap gap-1.5 mt-1.5">
-            <button type="button" data-amt="500" class="quick-amt text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-medium">+500</button>
-            <button type="button" data-amt="1000" class="quick-amt text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-medium">+1,000</button>
-            <button type="button" data-amt="5000" class="quick-amt text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-medium">+5,000</button>
-            <button type="button" data-amt="10000" class="quick-amt text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-medium">+10,000</button>
-            <button type="button" id="clearAmountBtn" class="text-[11px] px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-500/10 text-rose-600 font-medium">C</button>
+            <button type="button" data-amt="500" class="quick-amt text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">+500</button>
+            <button type="button" data-amt="1000" class="quick-amt text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">+1,000</button>
+            <button type="button" data-amt="5000" class="quick-amt text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">+5,000</button>
+            <button type="button" data-amt="10000" class="quick-amt text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">+10,000</button>
+            <button type="button" id="clearAmountBtn" class="text-[11px] px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600">C</button>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label id="referenceLabel" class="block text-xs font-medium text-slate-500 mb-1"></label>
-            <input id="referenceInput" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm" />
-          </div>
-          <div>
-            <label id="noteLabel" class="block text-xs font-medium text-slate-500 mb-1"></label>
-            <input id="noteInput" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm" />
-          </div>
+          <div><label class="block text-xs font-medium text-slate-500 mb-1">রেফারেন্স / রিসিট</label><input id="referenceInput" type="text" placeholder="INV-102" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border text-xs sm:text-sm" /></div>
+          <div><label class="block text-xs font-medium text-slate-500 mb-1">নোট / বিবরণ</label><input id="noteInput" type="text" placeholder="বিস্তারিত..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border text-xs sm:text-sm" /></div>
         </div>
         <p id="formError" class="text-xs text-rose-600 hidden bg-rose-50 border border-rose-200 rounded-xl p-2.5"></p>
-        <button id="submitEntryBtn" type="submit" class="w-full py-2.5 rounded-xl bg-[#0d8a63] hover:bg-[#0b7554] text-white font-semibold text-sm shadow-sm"></button>
+        <button id="submitEntryBtn" type="submit" class="w-full py-2.5 rounded-xl bg-[#0d8a63] hover:bg-[#0b7554] text-white font-semibold text-sm">সেভ করুন</button>
       </form>
 
       <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden flex flex-col">
         <div id="feedFilterBar" class="p-4 border-b border-slate-200 dark:border-slate-800 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <h2 id="feedHeading" class="font-bold text-base"></h2>
-              <span id="filteredSummaryBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold"></span>
-            </div>
-            <div id="bulkActionBar" class="hidden items-center gap-2">
-              <span id="bulkSelectedCount" class="text-xs font-semibold text-rose-600"></span>
-              <button id="bulkDeleteBtn" type="button" class="text-xs px-3 py-1 rounded-lg bg-rose-600 text-white font-semibold"></button>
-            </div>
+            <div class="flex items-center gap-2"><h2 class="font-bold text-base">হিসাবের তালিকা</h2><span id="filteredSummaryBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold"></span></div>
+            <div id="bulkActionBar" class="hidden items-center gap-2"><span id="bulkSelectedCount" class="text-xs font-semibold text-rose-600"></span><button id="bulkDeleteBtn" type="button" class="text-xs px-3 py-1 rounded-lg bg-rose-600 text-white font-semibold">সিলেক্টেড ডিলিট</button></div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs">
-              <button type="button" data-tf="all" class="type-filter-btn px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-slate-900 shadow-sm"></button>
-              <button type="button" data-tf="credit" class="type-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-600 dark:text-slate-300"></button>
-              <button type="button" data-tf="debit" class="type-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-600 dark:text-slate-300"></button>
-              <button type="button" data-tf="transfer" class="type-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-600 dark:text-slate-300"></button>
+              <button type="button" data-tf="all" class="type-filter-btn px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-slate-900 shadow-sm">সব</button>
+              <button type="button" data-tf="credit" class="type-filter-btn px-2.5 py-1 rounded-lg font-medium">আয়</button>
+              <button type="button" data-tf="debit" class="type-filter-btn px-2.5 py-1 rounded-lg font-medium">ব্যয়</button>
+              <button type="button" data-tf="transfer" class="type-filter-btn px-2.5 py-1 rounded-lg font-medium">ট্রান্সফার</button>
             </div>
-            <select id="accountFilterSelect" class="px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs"></select>
-            <select id="rangeFilterSelect" class="px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs"></select>
-            <select id="sortOrderSelect" class="px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs"></select>
+            <select id="accountFilterSelect" class="px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border text-xs"></select>
+            <select id="rangeFilterSelect" class="px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border text-xs">
+              <option value="all">সব তারিখ</option><option value="today">আজ</option><option value="7">শেষ ৭ দিন</option><option value="15">শেষ ১৫ দিন</option><option value="30">শেষ ৩০ দিন</option><option value="month">এই মাস</option><option value="custom">কাস্টম রেঞ্জ</option>
+            </select>
+            <select id="sortOrderSelect" class="px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border text-xs">
+              <option value="newest">নতুন আগে</option><option value="oldest">পুরোনো আগে</option><option value="high">বেশি টাকা আগে</option><option value="low">কম টাকা আগে</option>
+            </select>
           </div>
           <div class="flex items-center gap-2">
-            <label class="flex items-center gap-1.5 text-xs text-slate-500 cursor-pointer shrink-0">
-              <input id="selectAllEntriesCb" type="checkbox" class="rounded accent-emerald-600" />
-              <span id="selectAllLabel"></span>
-            </label>
-            <input id="searchInput" type="text" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm flex-1" />
+            <label class="flex items-center gap-1.5 text-xs text-slate-500 cursor-pointer shrink-0"><input id="selectAllEntriesCb" type="checkbox" class="rounded accent-emerald-600" /><span>সব</span></label>
+            <input id="searchInput" type="text" placeholder="নাম, ক্যাটাগরি, রেফারেন্স, নোট বা তারিখ..." class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border text-xs sm:text-sm flex-1" />
           </div>
         </div>
-        <div id="customRangeBar" class="hidden px-4 py-2.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-2 text-xs">
-          <span id="rangeStartLabel"></span>
-          <input id="rangeStartInput" type="date" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
-          <span id="rangeEndLabel"></span>
-          <input id="rangeEndInput" type="date" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
-          <button id="clearRangeBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 font-medium"></button>
+        <div id="customRangeBar" class="hidden px-4 py-2.5 bg-slate-50 dark:bg-slate-800/60 border-b flex flex-wrap items-center gap-2 text-xs">
+          <span>শুরু:</span><input id="rangeStartInput" type="date" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border" />
+          <span>শেষ:</span><input id="rangeEndInput" type="date" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border" />
+          <button id="clearRangeBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 font-medium">রিসেট</button>
         </div>
         <div id="entriesFeed" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
-        <div id="paginationBar" class="hidden p-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs bg-slate-50/70 dark:bg-slate-900">
+        <div id="paginationBar" class="hidden p-3 border-t flex items-center justify-between text-xs bg-slate-50/70 dark:bg-slate-900">
           <span id="paginationInfo" class="text-slate-500"></span>
           <div class="flex gap-2">
-            <button id="showMoreBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-semibold"></button>
-            <button id="showAllBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-[#0d8a63] font-semibold"></button>
+            <button id="showMoreBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border font-semibold">আরও দেখুন (+৫০)</button>
+            <button id="showAllBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-[#0d8a63] font-semibold">সব দেখুন</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: PARTIES -->
-    <section id="tab-parties" class="hidden space-y-5">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-          <div id="partyRecLabel" class="text-xs text-slate-500"></div>
-          <div id="partyReceivableTotal" class="text-2xl font-bold text-[#0d8a63] mt-1">৳০</div>
-        </div>
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-          <div id="partyPayLabel" class="text-xs text-slate-500"></div>
-          <div id="partyPayableTotal" class="text-2xl font-bold text-[#e11d48] mt-1">৳০</div>
-        </div>
-        <div class="bg-[#0f2942] text-white rounded-2xl p-4 shadow-sm">
-          <div id="partyNetLabel" class="text-xs text-slate-300"></div>
-          <div id="partyNetTotal" class="text-2xl font-bold mt-1">৳০</div>
-        </div>
-      </div>
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
-        <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 id="partyLedgerTitle" class="font-bold text-base"></h2>
-            <p id="partyLedgerSub" class="text-xs text-slate-500"></p>
-          </div>
-          <button id="openAccountsFromPartiesBtn" type="button" class="text-xs px-3 py-2 rounded-xl bg-[#0f2942] text-white font-semibold"></button>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead id="partyTableHead" class="bg-slate-50 dark:bg-slate-800/70 text-slate-500"></thead>
-            <tbody id="partyLedgerBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: TRIAL BALANCE -->
+    <!-- TAB 2: TRIAL BALANCE -->
     <section id="tab-trial" class="hidden space-y-5">
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 id="trialTitle" class="font-bold text-base"></h2>
-          <p id="trialSub" class="text-xs text-slate-500"></p>
-        </div>
+        <div><h2 class="font-bold text-base">মাসভিত্তিক ট্রায়াল ব্যালেন্স (Trial Balance)</h2><p class="text-xs text-slate-500">সিলেক্ট করা মাসের শুরু, ওই মাসের ডেবিট/ক্রেডিট ও ক্লোজিং ব্যালেন্স</p></div>
         <div class="flex items-center gap-2">
-          <select id="trialMonthSelect" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></select>
-          <select id="trialYearSelect" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></select>
+          <select id="trialMonthSelect" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border text-sm"></select>
+          <select id="trialYearSelect" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border text-sm"></select>
+          <button id="exportTrialCsvBtn" type="button" class="px-3 py-2 rounded-xl bg-[#0d8a63] text-white text-xs font-semibold">CSV</button>
         </div>
       </div>
-      <div id="trialStatusBanner" class="px-4 py-3 rounded-2xl border text-sm font-medium bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-200"></div>
+      <div id="trialStatusBanner" class="px-4 py-3 rounded-2xl border text-sm font-medium"></div>
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm">
-            <thead id="trialTableHead" class="bg-slate-50 dark:bg-slate-800/70 text-slate-500"></thead>
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-500">
+              <tr><th class="p-3">অ্যাকাউন্ট</th><th class="p-3">ধরণ</th><th class="p-3 text-right">মাসের শুরু (৳)</th><th class="p-3 text-right">ডেবিট / আউট (৳)</th><th class="p-3 text-right">ক্রেডিট / ইন (৳)</th><th class="p-3 text-right">ক্লোজিং (৳)</th><th class="p-3 text-right">লেজার</th></tr>
+            </thead>
             <tbody id="trialBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
             <tfoot id="trialFoot" class="bg-slate-100 dark:bg-slate-800/90 font-bold"></tfoot>
           </table>
@@ -380,237 +274,127 @@
       </div>
     </section>
 
-    <!-- TAB 4: MONTHLY -->
+    <!-- TAB 3: MONTHLY -->
     <section id="tab-monthly" class="hidden space-y-5">
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2 font-bold text-base"><span>📅</span><span id="monthlyTitle"></span></div>
-        <div class="flex items-center gap-2">
-          <select id="monthSelect" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></select>
-          <select id="monthYearSelect" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></select>
-        </div>
+        <div class="font-bold text-base">📅 মাসিক হিসাব বিশ্লেষণ</div>
+        <div class="flex items-center gap-2"><select id="monthSelect" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border text-sm"></select><select id="monthYearSelect" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border text-sm"></select></div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm"><div id="mCreditLabel" class="text-xs text-slate-500"></div><div id="mCredit" class="text-2xl font-bold text-[#0d8a63] mt-1">৳০</div><div id="mCreditDelta" class="text-[11px] mt-1"></div></div>
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm"><div id="mDebitLabel" class="text-xs text-slate-500"></div><div id="mDebit" class="text-2xl font-bold text-[#e11d48] mt-1">৳০</div><div id="mDebitDelta" class="text-[11px] mt-1"></div></div>
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm"><div id="mNetLabel" class="text-xs text-slate-500"></div><div id="mNet" class="text-2xl font-bold text-[#0f2942] dark:text-sky-400 mt-1">৳০</div><div id="mAvgSpend" class="text-[11px] text-slate-500 mt-1"></div></div>
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm"><div id="mRateLabel" class="text-xs text-slate-500"></div><div id="mRate" class="text-2xl font-bold text-indigo-700 mt-1">০%</div><div id="mTopCat" class="text-[11px] text-slate-500 mt-1"></div></div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900 border rounded-2xl p-4"><div class="text-xs text-slate-500">এই মাসের আয়</div><div id="mCredit" class="text-2xl font-bold text-[#0d8a63] mt-1">৳০</div></div>
+        <div class="bg-white dark:bg-slate-900 border rounded-2xl p-4"><div class="text-xs text-slate-500">এই মাসের ব্যয়</div><div id="mDebit" class="text-2xl font-bold text-[#e11d48] mt-1">৳০</div></div>
+        <div class="bg-white dark:bg-slate-900 border rounded-2xl p-4"><div class="text-xs text-slate-500">নিট সঞ্চয়</div><div id="mNet" class="text-2xl font-bold text-[#0f2942] dark:text-sky-400 mt-1">৳০</div></div>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm"><h3 id="dailyChartTitle" class="font-bold text-sm mb-3"></h3><canvas id="dailyInMonthChart" height="145"></canvas></div>
-        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm"><h3 id="donutChartTitle" class="font-bold text-sm mb-3"></h3><canvas id="categoryDonutChart" height="145"></canvas></div>
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 border rounded-2xl p-5"><h3 class="font-bold text-sm mb-3">দৈনিক আয় বনাম ব্যয়</h3><canvas id="dailyInMonthChart" height="145"></canvas></div>
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border rounded-2xl p-5"><h3 class="font-bold text-sm mb-3">খাত অনুযায়ী ব্যয়</h3><canvas id="categoryDonutChart" height="145"></canvas></div>
       </div>
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm"><h3 id="trendChartTitle" class="font-bold text-sm mb-3"></h3><canvas id="cumulativeTrendChart" height="90"></canvas></div>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
-          <div id="catTableHeading" class="p-4 border-b border-slate-200 dark:border-slate-800 font-bold text-sm"></div>
-          <div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead id="catTableHead" class="bg-slate-50 dark:bg-slate-800/70 text-slate-500"></thead><tbody id="categoryTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody></table></div>
-        </div>
-        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
-          <div id="accBreakdownHeading" class="p-4 border-b border-slate-200 dark:border-slate-800 font-bold text-sm"></div>
-          <div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead id="accBreakdownHead" class="bg-slate-50 dark:bg-slate-800/70 text-slate-500"></thead><tbody id="accBreakdownBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody></table></div>
-        </div>
+      <div class="bg-white dark:bg-slate-900 border rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-4 border-b font-bold text-sm">খাত অনুযায়ী হিসাব</div>
+        <div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-500"><tr><th class="p-3">খাত</th><th class="p-3">ধরণ</th><th class="p-3 text-center">সংখ্যা</th><th class="p-3 text-right">মোট (৳)</th></tr></thead><tbody id="categoryTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody></table></div>
       </div>
     </section>
 
-    <!-- TAB 5: YEARLY -->
+    <!-- TAB 4: YEARLY -->
     <section id="tab-yearly" class="hidden space-y-5">
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2 font-bold text-base"><span>📊</span><span id="yearlyTitle"></span></div>
-        <select id="yearSelect" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></select>
+      <div class="bg-white dark:bg-slate-900 border rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="font-bold text-base">📊 বার্ষিক সামারি</div>
+        <select id="yearSelect" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border text-sm"></select>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm"><div id="yCreditLabel" class="text-xs text-slate-500"></div><div id="yCredit" class="text-2xl font-bold text-[#0d8a63] mt-1">৳০</div></div>
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm"><div id="yDebitLabel" class="text-xs text-slate-500"></div><div id="yDebit" class="text-2xl font-bold text-[#e11d48] mt-1">৳০</div></div>
-        <div class="bg-[#0f2942] text-white rounded-2xl p-4 shadow-sm"><div id="yNetLabel" class="text-xs text-slate-300"></div><div id="yNet" class="text-2xl font-bold mt-1">৳০</div></div>
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm"><div id="yHighlightLabel" class="text-xs text-slate-500"></div><div id="yHighlight" class="text-sm font-bold text-indigo-700 dark:text-indigo-300 mt-1.5"></div></div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900 border rounded-2xl p-4"><div class="text-xs text-slate-500">বার্ষিক আয়</div><div id="yCredit" class="text-2xl font-bold text-[#0d8a63] mt-1">৳০</div></div>
+        <div class="bg-white dark:bg-slate-900 border rounded-2xl p-4"><div class="text-xs text-slate-500">বার্ষিক ব্যয়</div><div id="yDebit" class="text-2xl font-bold text-[#e11d48] mt-1">৳০</div></div>
+        <div class="bg-[#0f2942] text-white rounded-2xl p-4"><div class="text-xs text-slate-300">বার্ষিক নিট</div><div id="yNet" class="text-2xl font-bold mt-1">৳০</div></div>
       </div>
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm"><h3 id="yearlyChartTitle" class="font-bold text-sm mb-3"></h3><canvas id="yearlyChart" height="115"></canvas></div>
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
-        <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2"><span id="yearlyTableHeading" class="font-bold text-sm"></span><span id="yearlyTableHint" class="text-xs text-slate-500"></span></div>
-        <div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead id="yearlyTableHead" class="bg-slate-50 dark:bg-slate-800/70 text-slate-500"></thead><tbody id="yearlyBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody></table></div>
+      <div class="bg-white dark:bg-slate-900 border rounded-2xl p-5"><canvas id="yearlyChart" height="110"></canvas></div>
+      <div class="bg-white dark:bg-slate-900 border rounded-2xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-500"><tr><th class="p-3">মাস</th><th class="p-3 text-right">আয় (৳)</th><th class="p-3 text-right">ব্যয় (৳)</th><th class="p-3 text-right">ব্যালেন্স (৳)</th><th class="p-3 text-right">অ্যাকশন</th></tr></thead><tbody id="yearlyBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody></table></div>
       </div>
     </section>
 
-    <!-- TAB 6: BUDGETS & GOALS -->
-    <section id="tab-budgets" class="hidden space-y-5">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div><h2 id="budgetHeading" class="font-bold text-base"></h2><p id="budgetSub" class="text-xs text-slate-500 mt-0.5"></p></div>
-            <button id="addBudgetBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0d8a63] text-white text-xs font-semibold"></button>
-          </div>
-          <div id="overallBudgetCard" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"></div>
-          <div id="budgetsList" class="space-y-3"></div>
-        </div>
-        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div><h2 id="goalsHeading" class="font-bold text-base"></h2><p id="goalsSub" class="text-xs text-slate-500 mt-0.5"></p></div>
-            <button id="addGoalBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0f2942] text-white text-xs font-semibold"></button>
-          </div>
-          <div id="goalsList" class="space-y-3"></div>
-        </div>
+    <!-- TAB 5: BUDGETS & GOALS -->
+    <section id="tab-budgets" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 border rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between"><h2 class="font-bold text-base">মাসিক বাজেট ট্র্যাকার</h2><button id="addBudgetBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0d8a63] text-white text-xs font-semibold">+ বাজেট যোগ</button></div>
+        <div id="overallBudgetCard" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border"></div>
+        <div id="budgetsList" class="space-y-3"></div>
+      </div>
+      <div class="lg:col-span-5 bg-white dark:bg-slate-900 border rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between"><h2 class="font-bold text-base">সেভিংস গোল</h2><button id="addGoalBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0f2942] text-white text-xs font-semibold">+ নতুন গোল</button></div>
+        <div id="goalsList" class="space-y-3"></div>
       </div>
     </section>
 
-    <!-- TAB 7: DUES & RECURRING -->
+    <!-- TAB 6: DUES & RECURRING -->
     <section id="tab-dues" class="hidden space-y-5">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm"><div id="dueRecLabel" class="text-xs text-slate-500"></div><div id="dueRecTotal" class="text-2xl font-bold text-[#0d8a63] mt-1">৳০</div></div>
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm"><div id="duePayLabel" class="text-xs text-slate-500"></div><div id="duePayTotal" class="text-2xl font-bold text-[#e11d48] mt-1">৳০</div></div>
-        <div class="bg-[#0f2942] text-white rounded-2xl p-4 shadow-sm"><div id="dueNetLabel" class="text-xs text-slate-300"></div><div id="dueNetTotal" class="text-2xl font-bold mt-1">৳০</div></div>
+        <div class="bg-white dark:bg-slate-900 border rounded-2xl p-4"><div class="text-xs text-slate-500">মোট পাওনা</div><div id="dueRecTotal" class="text-2xl font-bold text-[#0d8a63] mt-1">৳০</div></div>
+        <div class="bg-white dark:bg-slate-900 border rounded-2xl p-4"><div class="text-xs text-slate-500">মোট দেনা</div><div id="duePayTotal" class="text-2xl font-bold text-[#e11d48] mt-1">৳০</div></div>
+        <div class="bg-[#0f2942] text-white rounded-2xl p-4"><div class="text-xs text-slate-300">নেট দেনা-পাওনা</div><div id="dueNetTotal" class="text-2xl font-bold mt-1">৳০</div></div>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div><h2 id="duesHeading" class="font-bold text-base"></h2><p id="duesSub" class="text-xs text-slate-500 mt-0.5"></p></div>
-            <button id="addDueBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0d8a63] text-white text-xs font-semibold"></button>
-          </div>
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 border rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between"><h2 class="font-bold text-base">দেনা-পাওনা (আংশিক পেমেন্টসহ)</h2><button id="addDueBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0d8a63] text-white text-xs font-semibold">+ দেনা/পাওনা</button></div>
           <div id="duesList" class="space-y-3"></div>
         </div>
-        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div><h2 id="recHeading" class="font-bold text-base"></h2><p id="recSub" class="text-xs text-slate-500 mt-0.5"></p></div>
-            <button id="addRecurringBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0f2942] text-white text-xs font-semibold"></button>
-          </div>
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between"><h2 class="font-bold text-base">রিকারিং টেমপ্লেট</h2><button id="addRecurringBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0f2942] text-white text-xs font-semibold">+ টেমপ্লেট</button></div>
           <div id="recurringList" class="space-y-3"></div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- Accounts Modal (Handle-only Drag + ↑↓) -->
+  <!-- Accounts Modal (Handle-only drag + arrows) -->
   <div id="accountsModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-3 sm:p-5">
-    <div class="w-full max-w-3xl max-h-[90vh] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-5 py-3.5 shrink-0">
-        <div><h3 id="accModalTitle" class="font-bold text-lg"></h3><p id="accModalSub" class="text-xs text-slate-500"></p></div>
+    <div class="w-full max-w-3xl max-h-[90vh] bg-white dark:bg-slate-900 border rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between border-b px-5 py-3.5 shrink-0">
+        <div><h3 class="font-bold text-lg">অ্যাকাউন্ট ম্যানেজার</h3><p class="text-xs text-slate-500">⋮⋮ ধরে ড্র্যাগ বা ↑↓ দিয়ে সিরিয়াল সাজান</p></div>
         <button id="closeAccountsBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">✕</button>
       </div>
       <div class="p-5 space-y-5 overflow-y-auto flex-1">
         <div id="accountCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
-        <div class="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span id="accEditorsTitle" class="text-xs font-semibold"></span>
-            <button id="addAccountRowBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold"></button>
-          </div>
+        <div class="border-t pt-4 space-y-3">
+          <div class="flex items-center justify-between"><span class="text-xs font-semibold">অ্যাকাউন্ট তালিকা</span><button id="addAccountRowBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">+ নতুন অ্যাকাউন্ট</button></div>
           <div id="accountEditorsList" class="space-y-2.5"></div>
         </div>
       </div>
-      <div class="flex justify-end gap-2 px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 shrink-0">
-        <button id="saveAccountsBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#0d8a63] text-white text-sm font-semibold"></button>
-      </div>
+      <div class="flex justify-end px-5 py-3.5 border-t bg-slate-50 dark:bg-slate-900 shrink-0"><button id="saveAccountsBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#0d8a63] text-white text-sm font-semibold">সেভ করুন</button></div>
     </div>
   </div>
 
-  <!-- Account Ledger Modal -->
+  <!-- Ledger Modal -->
   <div id="ledgerModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-3 sm:p-5">
-    <div class="w-full max-w-3xl max-h-[88vh] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-5 py-3.5 shrink-0">
+    <div class="w-full max-w-3xl max-h-[88vh] bg-white dark:bg-slate-900 border rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between border-b px-5 py-3.5 shrink-0">
         <div><h3 id="ledgerTitle" class="font-bold text-lg"></h3><p id="ledgerSubtitle" class="text-xs text-slate-500"></p></div>
         <button id="closeLedgerBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">✕</button>
       </div>
       <div class="p-4 overflow-y-auto flex-1">
-        <table class="w-full text-left text-sm">
-          <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-500">
-            <tr><th class="p-2.5">তারিখ</th><th class="p-2.5">বিবরণ</th><th class="p-2.5 text-right">ইন / ক্রেডিট</th><th class="p-2.5 text-right">আউট / ডেবিট</th><th class="p-2.5 text-right">ব্যালেন্স</th></tr>
-          </thead>
-          <tbody id="ledgerBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
-        </table>
+        <table class="w-full text-left text-sm"><thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-500"><tr><th class="p-2.5">তারিখ</th><th class="p-2.5">বিবরণ</th><th class="p-2.5 text-right">ইন</th><th class="p-2.5 text-right">আউট</th><th class="p-2.5 text-right">ব্যালেন্স</th></tr></thead><tbody id="ledgerBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody></table>
       </div>
     </div>
   </div>
 
-  <!-- Backup / Budget / Goal / Due / Recurring / Confirm Modals -->
+  <!-- Backup Modal -->
   <div id="backupModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-    <div class="w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-        <h3 id="backupModalTitle" class="font-bold text-base"></h3>
-        <button id="closeBackupBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold">✕</button>
-      </div>
+    <div class="w-full max-w-lg bg-white dark:bg-slate-900 border rounded-2xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b pb-3"><h3 class="font-bold text-base">রিপোর্ট ও ব্যাকআপ</h3><button id="closeBackupBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold">✕</button></div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <button id="exportCsvBtn" type="button" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-left space-y-1">
-          <div class="font-bold text-sm text-[#0d8a63]">📄 <span id="expCsvTitle"></span></div><div id="expCsvSub" class="text-[11px] text-slate-500"></div>
-        </button>
-        <button id="exportJsonBtn" type="button" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-left space-y-1">
-          <div class="font-bold text-sm text-indigo-600">💾 <span id="expJsonTitle"></span></div><div id="expJsonSub" class="text-[11px] text-slate-500"></div>
-        </button>
-        <button id="modalPrintBtn" type="button" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-left space-y-1">
-          <div class="font-bold text-sm text-sky-600">🖨️ <span id="expPdfTitle"></span></div><div id="expPdfSub" class="text-[11px] text-slate-500"></div>
-        </button>
-        <label class="p-3.5 rounded-xl border border-dashed border-emerald-400/70 hover:bg-emerald-50/40 text-left space-y-1 cursor-pointer">
-          <div class="font-bold text-sm text-amber-600">📥 <span id="impJsonTitle"></span></div><div id="impJsonSub" class="text-[11px] text-slate-500"></div>
-          <input id="importJsonInput" type="file" accept=".json" class="hidden" />
-        </label>
+        <button id="exportCsvBtn" type="button" class="p-3.5 rounded-xl border text-left"><div class="font-bold text-sm text-[#0d8a63]">📄 CSV এক্সপোর্ট</div><div class="text-[11px] text-slate-500">ফিল্টার করা লেজার</div></button>
+        <button id="exportJsonBtn" type="button" class="p-3.5 rounded-xl border text-left"><div class="font-bold text-sm text-indigo-600">💾 JSON ব্যাকআপ</div><div class="text-[11px] text-slate-500">সব ডাটা ডাউনলোড</div></button>
+        <button id="modalPrintBtn" type="button" class="p-3.5 rounded-xl border text-left"><div class="font-bold text-sm text-sky-600">🖨️ প্রিন্ট / PDF</div><div class="text-[11px] text-slate-500">A4 স্টেটমেন্ট</div></button>
+        <label class="p-3.5 rounded-xl border border-dashed border-emerald-400 text-left cursor-pointer"><div class="font-bold text-sm text-amber-600">📥 JSON ইম্পোর্ট</div><div class="text-[11px] text-slate-500">ব্যাকআপ রিস্টোর</div><input id="importJsonInput" type="file" accept=".json" class="hidden" /></label>
       </div>
     </div>
   </div>
 
-  <div id="budgetModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-    <form id="budgetForm" class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between"><h3 id="budgetModalTitle" class="font-bold text-base"></h3><button id="closeBudgetModalBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold">✕</button></div>
-      <div><label id="budgetCatLabel" class="block text-xs text-slate-500 mb-1"></label><input id="budgetTitleInput" list="customNamesList" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" /></div>
-      <div><label id="budgetLimitLabel" class="block text-xs text-slate-500 mb-1"></label><input id="budgetLimitInput" type="text" inputmode="decimal" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" /></div>
-      <button id="saveBudgetSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-[#0d8a63] text-white font-semibold text-sm"></button>
-    </form>
-  </div>
-
-  <div id="goalModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-    <form id="goalForm" class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between"><h3 id="goalModalTitle" class="font-bold text-base"></h3><button id="closeGoalModalBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold">✕</button></div>
-      <div><label id="goalNameLabel" class="block text-xs text-slate-500 mb-1"></label><input id="goalNameInput" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" /></div>
-      <div class="grid grid-cols-2 gap-3">
-        <div><label id="goalTargetLabel" class="block text-xs text-slate-500 mb-1"></label><input id="goalTargetInput" type="text" inputmode="decimal" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" /></div>
-        <div><label id="goalSavedLabel" class="block text-xs text-slate-500 mb-1"></label><input id="goalSavedInput" type="text" inputmode="decimal" value="0" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" /></div>
-      </div>
-      <div><label id="goalDateLabel" class="block text-xs text-slate-500 mb-1"></label><input id="goalDateInput" type="date" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" /></div>
-      <button id="saveGoalSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-[#0f2942] text-white font-semibold text-sm"></button>
-    </form>
-  </div>
-
-  <div id="dueModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-    <form id="dueForm" class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between"><h3 id="dueModalTitle" class="font-bold text-base"></h3><button id="closeDueModalBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold">✕</button></div>
-      <select id="dueKindInput" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></select>
-      <div class="grid grid-cols-2 gap-3">
-        <div><label id="duePartyLabel" class="block text-xs text-slate-500 mb-1"></label><input id="duePartyInput" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" /></div>
-        <div><label id="duePhoneLabel" class="block text-xs text-slate-500 mb-1"></label><input id="duePhoneInput" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" /></div>
-      </div>
-      <div class="grid grid-cols-2 gap-3">
-        <div><label id="dueAmountLabel" class="block text-xs text-slate-500 mb-1"></label><input id="dueAmountInput" type="text" inputmode="decimal" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" /></div>
-        <div><label id="dueDateLabel" class="block text-xs text-slate-500 mb-1"></label><input id="dueDateInput" type="date" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" /></div>
-      </div>
-      <div><label id="dueNoteLabel" class="block text-xs text-slate-500 mb-1"></label><input id="dueNoteInput" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" /></div>
-      <button id="saveDueSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-[#0d8a63] text-white font-semibold text-sm"></button>
-    </form>
-  </div>
-
-  <div id="recurringModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-    <form id="recurringForm" class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between"><h3 id="recModalTitle" class="font-bold text-base"></h3><button id="closeRecModalBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold">✕</button></div>
-      <div class="grid grid-cols-2 gap-3">
-        <div><label id="recTypeLabel" class="block text-xs text-slate-500 mb-1"></label><select id="recTypeInput" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></select></div>
-        <div><label id="recFreqLabel" class="block text-xs text-slate-500 mb-1"></label><select id="recFreqInput" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></select></div>
-      </div>
-      <div><label id="recTitleLabel" class="block text-xs text-slate-500 mb-1"></label><input id="recTitleInput" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" /></div>
-      <div class="grid grid-cols-2 gap-3">
-        <div><label id="recAmountLabel" class="block text-xs text-slate-500 mb-1"></label><input id="recAmountInput" type="text" inputmode="decimal" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" /></div>
-        <div><label id="recAccLabel" class="block text-xs text-slate-500 mb-1"></label><select id="recAccountInput" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></select></div>
-      </div>
-      <div><label id="recDateLabel" class="block text-xs text-slate-500 mb-1"></label><input id="recDateInput" type="date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" /></div>
-      <button id="saveRecSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-[#0f2942] text-white font-semibold text-sm"></button>
-    </form>
-  </div>
-
+  <!-- Confirm Modal -->
   <div id="deleteConfirmModal" class="hidden fixed inset-0 z-[70] bg-slate-950/60 flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-start gap-3">
-        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 font-bold">!</div>
-        <div><h3 id="deleteConfirmTitle" class="font-bold text-base"></h3><p id="deleteConfirmDetails" class="text-xs text-slate-500 mt-1"></p></div>
-      </div>
-      <p id="deleteConfirmWarning" class="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5"></p>
-      <div class="flex justify-end gap-2 pt-1">
-        <button id="cancelDeleteBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800"></button>
-        <button id="confirmDeleteBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#e11d48] text-white"></button>
-      </div>
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 border rounded-2xl p-5 shadow-2xl space-y-4">
+      <div><h3 id="deleteConfirmTitle" class="font-bold text-base">ডিলিট করবেন?</h3><p id="deleteConfirmDetails" class="text-xs text-slate-500 mt-1"></p></div>
+      <p id="deleteConfirmWarning" class="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5">একবার ডিলিট হলে ফেরত আনা যাবে না।</p>
+      <div class="flex justify-end gap-2"><button id="cancelDeleteBtn" type="button" class="px-4 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slate-800">বাতিল</button><button id="confirmDeleteBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#e11d48] text-white">হ্যাঁ, ডিলিট করুন</button></div>
     </div>
   </div>
 
@@ -628,7 +412,6 @@
       appId: "1:335149611323:web:354fec3b2d077cd9f5df1e",
       measurementId: "G-R4DPWZPH09"
     };
-
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -641,309 +424,330 @@
       { id: "rocket", name: "রকেট", kind: "rocket", accountNumber: "", opening: 0 },
       { id: "party_ledger", name: "দেনাদার / পাওনাদার", kind: "party", accountNumber: "", opening: 0 }
     ];
-
-    const CATEGORY_PRESETS = {
-      credit: [
-        { bn: "বিক্রয় / সার্ভিস", en: "Sales / Service" },
-        { bn: "বেতন / আয়", en: "Salary / Income" },
-        { bn: "ধার ফেরত", en: "Loan Repaid" },
-        { bn: "অন্যান্য আয়", en: "Other Income" }
-      ],
-      debit: [
-        { bn: "খাবার / বাজার", en: "Food & Groceries" },
-        { bn: "ভাড়া / বিল", en: "Rent & Utilities" },
-        { bn: "যাতায়াত", en: "Transport" },
-        { bn: "মেডিকেল", en: "Medical" },
-        { bn: "অন্যান্য খরচ", en: "Other Expense" }
-      ],
-      transfer: [
-        { bn: "ক্যাশ আউট", en: "Cash Out" },
-        { bn: "ব্যাংক জমা", en: "Bank Deposit" },
-        { bn: "ওয়ালেট রিচার্জ", en: "Wallet Top-up" }
-      ]
+    const KIND_LABELS = { cash: "ক্যাশ", bank: "ব্যাংক", bkash: "বিকাশ", nagad: "নগদ", rocket: "রকেট", party: "দেনাদার / পাওনাদার" };
+    const MONTH_NAMES = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+    const MONTHS_SHORT = ["জানু", "ফেব্রু", "মার্চ", "এপ্রি", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টে", "অক্টো", "নভে", "ডিসে"];
+    const DAYS_SHORT = ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি"];
+    const PRESETS = {
+      credit: ["বিক্রয় / সার্ভিস", "বেতন / আয়", "কমিশন", "ধার ফেরত", "অন্যান্য আয়"],
+      debit: ["খাবার / বাজার", "ভাড়া / বিল", "যাতায়াত", "অ্যাডস / বিজনেস", "মেডিকেল", "পারিবারিক"],
+      transfer: ["ক্যাশ আউট", "ব্যাংক জমা", "ওয়ালেট রিচার্জ"]
     };
 
-    const I18N = {
-      bn: {
-        pageTitle: "আমার হিসাব প্রো — অ্যাকাউন্টিং, লেজার ও ট্রায়াল ব্যালেন্স",
-        appTitle: "আমার হিসাব প্রো", loginSubtitle: "রেজিস্টার্ড ইমেইল দিয়ে লগইন করুন",
-        email: "ইমেইল", password: "পাসওয়ার্ড", forgotPass: "পাসওয়ার্ড ভুলে গেছেন? (রিসেট লিংক)", loginBtn: "লগইন করুন",
-        dark: "ডার্ক", light: "লাইট", otherLang: "EN", connecting: "কানেক্ট হচ্ছে...", synced: "অনলাইন সিঙ্ক চালু", syncErr: "সিঙ্ক এরর",
-        userPrefix: "ইউজার:", privacyOn: "হাইড চালু", privacyOff: "প্রাইভেসি", accountsBtn: "অ্যাকাউন্ট", backupBtn: "রিপোর্ট ও ব্যাকআপ", logoutBtn: "লগআউট",
-        userFilter: "ইউজার ফিল্টার:", allUsers: "সকল ইউজার (মোট হিসাব)", shortcut: "শর্টকাট:", search: "সার্চ", printPdf: "প্রিন্ট / PDF",
-        kpiCredit: "মোট ক্রেডিট (আয়)", kpiDebit: "মোট খরচ (ব্যয়)", kpiBalance: "বর্তমান ব্যালেন্স (নেট)", kpiBalanceSub: "অ্যাকাউন্ট ম্যানেজার খুলুন →",
-        kpiParty: "দেনাদার / পাওনাদার", allTimeTotal: "সর্বমোট {n} টি এন্ট্রি", burnRate: "আয়ের {p}% খরচ হয়েছে",
-        tabDaily: "দৈনিক হিসাব", tabParties: "দেনাদার / পাওনাদার", tabTrial: "ট্রায়াল ব্যালেন্স", tabMonthly: "মাসিক বিশ্লেষণ",
-        tabYearly: "বার্ষিক সামারি", tabBudgets: "বাজেট ও লক্ষ্য", tabDues: "দেনা-পাওনা ও রিকারিং",
-        newEntry: "নতুন হিসাব এন্ট্রি", editEntry: "এন্ট্রি এডিট করুন", cancelEdit: "এডিট বাতিল", txType: "লেনদেনের ধরণ",
-        credit: "ক্রেডিট (আয়)", debit: "খরচ (ব্যয়)", transfer: "ট্রান্সফার", dateReq: "তারিখ *", today: "আজ", yesterday: "গতকাল",
-        accountReq: "অ্যাকাউন্ট *", fromAccReq: "কোন অ্যাকাউন্ট থেকে *", toAccReq: "কোন অ্যাকাউন্টে যাবে *", catChips: "কুইক ক্যাটাগরি",
-        titleReq: "আয়/ব্যয় বা ট্রান্সফারের নাম *", titlePh: "যেমন: ধার দেওয়া, ব্যাংক জমা", amountReq: "টাকার পরিমাণ *", amountPh: "যেমন: ১০,৫০০ বা 2500.50",
-        refLabel: "রেফারেন্স / রিসিট", refPh: "INV-102", noteLabel: "নোট / বিবরণ", notePh: "বিস্তারিত তথ্য...", saveBtn: "সেভ করুন", updateBtn: "আপডেট করুন",
-        feedHeading: "হিসাবের তালিকা", tfAll: "সব", tfCredit: "আয়", tfDebit: "ব্যয়", tfTransfer: "ট্রান্সফার", allAccounts: "সব অ্যাকাউন্ট",
-        rangeAll: "সব তারিখ", rangeToday: "আজ", range7: "শেষ ৭ দিন", range15: "শেষ ১৫ দিন", range30: "শেষ ৩০ দিন", rangeMonth: "এই মাস", rangeCustom: "কাস্টম রেঞ্জ",
-        sortNewest: "নতুন আগে", sortOldest: "পুরোনো আগে", sortHigh: "বেশি টাকা আগে", sortLow: "কম টাকা আগে",
-        selectAll: "সব", selectedCount: "{n}টি সিলেক্টেড", bulkDelete: "সিলেক্টেড ডিলিট", searchPh: "নাম, ক্যাটাগরি, রেফারেন্স, নোট বা তারিখ...",
-        start: "শুরু:", end: "শেষ:", reset: "রিসেট", noEntries: "কোনো হিসাব এন্ট্রি পাওয়া যায়নি", showMore: "আরও দেখুন (+৫০)", showAll: "সব দেখুন", showingOf: "{shown} / {total}",
-        partyRecLabel: "মোট পাবো (দেনাদার)", partyPayLabel: "মোট দেবো (পাওনাদার)", partyNetLabel: "নেট দেনাদার/পাওনাদার",
-        partyLedgerTitle: "দেনাদার / পাওনাদার লেজার", partyLedgerSub: "যেকোনো ব্যক্তির লেজার চাপলে বিস্তারিত লেনদেন দেখাবে", addPartyBtn: "+ নতুন দেনাদার/পাওনাদার",
-        trialTitle: "মাসভিত্তিক ট্রায়াল ব্যালেন্স (Trial Balance)", trialSub: "সিলেক্ট করা মাসের শুরু, ইন/আউট ও ক্লোজিং ব্যালেন্স",
-        monthlyTitle: "মাসিক হিসাব বিশ্লেষণ", mCredit: "এই মাসের মোট আয়", mDebit: "এই মাসের মোট ব্যয়", mNet: "এই মাসের নিট সঞ্চয়", mRate: "মাসিক সঞ্চয় হার",
-        vsLastMonth: "আগের মাসের চেয়ে {d}", avgDaily: "গড় দৈনিক খরচ: {a}", topCat: "সর্বোচ্চ ব্যয়: {c}",
-        dailyChartTitle: "দৈনিক আয় বনাম ব্যয়", donutChartTitle: "খাত অনুযায়ী ব্যয়", trendChartTitle: "ক্রমবর্ধমান নেট ব্যালেন্স ট্রেন্ড",
-        catTableHeading: "খাত অনুযায়ী হিসাব", accBreakdownHeading: "অ্যাকাউন্ট ভিত্তিক প্রবাহ", noMonthData: "এই মাসে কোনো এন্ট্রি নেই",
-        yearlyTitle: "বার্ষিক হিসাবের সামারি", yCredit: "বার্ষিক আয়", yDebit: "বার্ষিক ব্যয়", yNet: "বার্ষিক নিট সঞ্চয়", yHighlight: "সেরা মাস ও সর্বোচ্চ খরচ",
-        yearlyChartTitle: "১২ মাসের তুলনামূলক চিত্র", yearlyTableHeading: "মাসভিত্তিক তালিকা", yearlyTableHint: "দেখুন → চাপলে মাসিক সামারি খুলবে", viewBtn: "দেখুন →",
-        budgetHeading: "মাসিক বাজেট ট্র্যাকার", budgetSub: "এই মাসের খরচের সীমা", addBudget: "+ বাজেট যোগ", overallBudget: "মোট মাসিক বাজেট",
-        budgetUsed: "{p}% ব্যবহৃত", budgetLeft: "বাকি: {a}", budgetOver: "সীমা ছাড়িয়েছে: {a}", noBudgets: "কোনো বাজেট নেই",
-        goalsHeading: "সেভিংস গোল", goalsSub: "সঞ্চয়ের অগ্রগতি", addGoal: "+ নতুন গোল", noGoals: "কোনো গোল নেই",
-        dueRecLabel: "মোট পাওনা", duePayLabel: "মোট দেনা", dueNetLabel: "নিট দেনা-পাওনা", duesHeading: "দেনা-পাওনা ম্যানেজার", duesSub: "আংশিক বা পূর্ণ পরিশোধ",
-        addDue: "+ দেনা/পাওনা", receivable: "পাওনা", payable: "দেনা", partialBtn: "আংশিক পরিশোধ", settleBtn: "পূর্ণ পরিশোধ", settledBadge: "পরিশোধিত", noDues: "কোনো বাকি নেই",
-        recHeading: "রিকারিং টেমপ্লেট", recSub: "নিয়মিত বিল/আয়", addRec: "+ টেমপ্লেট", postNowBtn: "এন্ট্রি করুন", noRec: "কোনো টেমপ্লেট নেই",
-        accModalTitle: "অ্যাকাউন্ট ব্যালেন্স ও সিরিয়াল ম্যানেজার", accModalSub: "⋮⋮ ধরে ড্র্যাগ বা ↑↓ দিয়ে সিরিয়াল সাজান; ১নং অ্যাকাউন্ট ডিফল্ট",
-        accEditorsTitle: "অ্যাকাউন্ট তালিকা", addAccRow: "+ নতুন অ্যাকাউন্ট", saveAccBtn: "সব অ্যাকাউন্ট সেভ করুন",
-        backupModalTitle: "রিপোর্ট ও ব্যাকআপ", expCsvTitle: "CSV এক্সপোর্ট", expCsvSub: "UTF-8 ফাইল", expJsonTitle: "JSON ব্যাকআপ", expJsonSub: "সব ডাটা",
-        expPdfTitle: "প্রিন্ট / PDF", expPdfSub: "A4 স্টেটমেন্ট", impJsonTitle: "JSON ইম্পোর্ট", impJsonSub: "ডাটা রিস্টোর",
-        delTitle: "ডিলিট করবেন?", delWarning: "একবার ডিলিট হলে ফেরত আনা যাবে না।", cancel: "বাতিল", confirmDel: "হ্যাঁ, ডিলিট করুন",
-        savedToast: "সেভ হয়েছে", updatedToast: "আপডেট হয়েছে", deletedToast: "ডিলিট হয়েছে", copiedToast: "কপি হয়েছে",
-        errBadAmt: "সঠিক টাকার পরিমাণ লিখুন।", errDiffAcc: "দুটি ভিন্ন অ্যাকাউন্ট সিলেক্ট করুন।", errLowBal: "অপর্যাপ্ত ব্যালেন্স! \"{name}\"-এ {bal} আছে।",
-        monthsShort: ["জানু", "ফেব্রু", "মার্চ", "এপ্রি", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টে", "অক্টো", "নভে", "ডিসে"],
-        monthsFull: ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"],
-        daysShort: ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি"],
-        freqMap: { daily: "দৈনিক", weekly: "সাপ্তাহিক", monthly: "মাসিক" },
-        kindMap: { cash: "ক্যাশ", bank: "ব্যাংক", bkash: "বিকাশ", nagad: "নগদ", rocket: "রকেট", party: "দেনাদার / পাওনাদার" }
-      },
-      en: {
-        pageTitle: "Amar Hisab Pro — Accounting, Ledger & Trial Balance",
-        appTitle: "Amar Hisab Pro", loginSubtitle: "Sign in with registered email",
-        email: "Email", password: "Password", forgotPass: "Forgot password?", loginBtn: "Sign In",
-        dark: "Dark", light: "Light", otherLang: "বাং", connecting: "Connecting...", synced: "Live Sync Active", syncErr: "Sync Error",
-        userPrefix: "User:", privacyOn: "Privacy ON", privacyOff: "Privacy", accountsBtn: "Accounts", backupBtn: "Reports & Backup", logoutBtn: "Logout",
-        userFilter: "User Filter:", allUsers: "All Users", shortcut: "Shortcut:", search: "Search", printPdf: "Print / PDF",
-        kpiCredit: "Total Credit", kpiDebit: "Total Debit", kpiBalance: "Net Balance", kpiBalanceSub: "Open Accounts →",
-        kpiParty: "Receivable / Payable", allTimeTotal: "{n} total entries", burnRate: "{p}% spent",
-        tabDaily: "Daily Ledger", tabParties: "Parties", tabTrial: "Trial Balance", tabMonthly: "Monthly",
-        tabYearly: "Yearly", tabBudgets: "Budgets & Goals", tabDues: "Dues & Recurring",
-        newEntry: "New Entry", editEntry: "Edit Entry", cancelEdit: "Cancel", txType: "Type",
-        credit: "Credit (+)", debit: "Debit (-)", transfer: "Transfer", dateReq: "Date *", today: "Today", yesterday: "Yesterday",
-        accountReq: "Account *", fromAccReq: "From *", toAccReq: "To *", catChips: "Quick Category",
-        titleReq: "Title *", titlePh: "e.g., Loan, Bank Deposit", amountReq: "Amount *", amountPh: "e.g., 10500",
-        refLabel: "Reference", refPh: "INV-102", noteLabel: "Note", notePh: "Details...", saveBtn: "Save", updateBtn: "Update",
-        feedHeading: "Transactions", tfAll: "All", tfCredit: "Credit", tfDebit: "Debit", tfTransfer: "Transfer", allAccounts: "All Accounts",
-        rangeAll: "All Dates", rangeToday: "Today", range7: "7 Days", range15: "15 Days", range30: "30 Days", rangeMonth: "This Month", rangeCustom: "Custom",
-        sortNewest: "Newest", sortOldest: "Oldest", sortHigh: "Highest", sortLow: "Lowest",
-        selectAll: "All", selectedCount: "{n} selected", bulkDelete: "Delete Selected", searchPh: "Search...",
-        start: "From:", end: "To:", reset: "Reset", noEntries: "No entries found", showMore: "More (+50)", showAll: "All", showingOf: "{shown} / {total}",
-        partyRecLabel: "Receivable", partyPayLabel: "Payable", partyNetLabel: "Net Parties",
-        partyLedgerTitle: "Parties Ledger", partyLedgerSub: "Click Ledger to view statement", addPartyBtn: "+ Add Party",
-        trialTitle: "Monthly Trial Balance", trialSub: "Opening, In/Out & Closing per account",
-        monthlyTitle: "Monthly Analytics", mCredit: "Monthly Income", mDebit: "Monthly Expense", mNet: "Monthly Net", mRate: "Savings Rate",
-        vsLastMonth: "{d} vs last month", avgDaily: "Avg daily: {a}", topCat: "Top: {c}",
-        dailyChartTitle: "Daily Income vs Expense", donutChartTitle: "Expense by Category", trendChartTitle: "Cumulative Net Trend",
-        catTableHeading: "Category Summary", accBreakdownHeading: "Account Flow", noMonthData: "No data this month",
-        yearlyTitle: "Yearly Summary", yCredit: "Annual Income", yDebit: "Annual Expense", yNet: "Annual Net", yHighlight: "Highlights",
-        yearlyChartTitle: "12-Month Comparison", yearlyTableHeading: "Monthly Breakdown", yearlyTableHint: "Click View →", viewBtn: "View →",
-        budgetHeading: "Monthly Budgets", budgetSub: "Spending limits", addBudget: "+ Budget", overallBudget: "Total Budget",
-        budgetUsed: "{p}% used", budgetLeft: "Left: {a}", budgetOver: "Over: {a}", noBudgets: "No budgets",
-        goalsHeading: "Savings Goals", goalsSub: "Milestones", addGoal: "+ Goal", noGoals: "No goals",
-        dueRecLabel: "Receivable", duePayLabel: "Payable", dueNetLabel: "Net Dues", duesHeading: "Dues Manager", duesSub: "Partial or full settlement",
-        addDue: "+ Due", receivable: "Receivable", payable: "Payable", partialBtn: "Pay Partial", settleBtn: "Settle", settledBadge: "Settled", noDues: "No dues",
-        recHeading: "Recurring", recSub: "Templates", addRec: "+ Template", postNowBtn: "Post", noRec: "No templates",
-        accModalTitle: "Accounts Manager", accModalSub: "Drag ⋮⋮ or use ↑↓; #1 is default", accEditorsTitle: "Accounts", addAccRow: "+ Add Account", saveAccBtn: "Save Accounts",
-        backupModalTitle: "Reports & Backup", expCsvTitle: "Export CSV", expCsvSub: "UTF-8 CSV", expJsonTitle: "JSON Backup", expJsonSub: "Full dump",
-        expPdfTitle: "Print / PDF", expPdfSub: "A4 report", impJsonTitle: "Import JSON", impJsonSub: "Restore",
-        delTitle: "Confirm Delete?", delWarning: "Cannot be undone.", cancel: "Cancel", confirmDel: "Delete",
-        savedToast: "Saved", updatedToast: "Updated", deletedToast: "Deleted", copiedToast: "Copied",
-        errBadAmt: "Enter valid amount.", errDiffAcc: "Select two different accounts.", errLowBal: "Insufficient balance in \"{name}\" ({bal}).",
-        monthsShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-        monthsFull: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-        daysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-        freqMap: { daily: "Daily", weekly: "Weekly", monthly: "Monthly" },
-        kindMap: { cash: "Cash", bank: "Bank", bkash: "bKash", nagad: "Nagad", rocket: "Rocket", party: "Party" }
-      }
-    };
-
+    const bnDigits = "০১২৩৪৫৬৭৮৯";
     let lang = localStorage.getItem("hisab_lang") === "en" ? "en" : "bn";
     let privacyMode = localStorage.getItem("hisab_privacy") === "true";
-    let activeTab = "daily", entries = [], accounts = structuredClone(DEFAULT_ACCOUNTS);
-    let budgets = [], goals = [], dues = [], recurring = [];
-    let editingEntryId = null, selectedUser = "all", typeFilter = "all", selectedEntryIds = new Set(), visibleLimit = 50;
-    let unsubs = [], dailyChart = null, donutChart = null, trendChart = null, yearlyChart = null;
-
-    const t = (k, v = {}) => Object.entries(v).reduce((s, [a, b]) => s.replace(`{${a}}`, b), (I18N[lang]?.[k]) || I18N.bn[k] || k);
-    const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-    const bnDigits = "০১২৩৪৫৬৭৮৯";
-    const toLocalDigits = (s) => (lang === "bn" ? String(s).replace(/[0-9]/g, (d) => bnDigits[Number(d)]) : String(s));
-    const toEnDigits = (s = "") => String(s).replace(/[০-৯]/g, (d) => String(bnDigits.indexOf(d))).replace(/[৳,\s]/g, "").trim();
-    const parseAmount = (raw) => { const n = Number(toEnDigits(raw)); return Number.isFinite(n) && n >= 0 ? n : NaN; };
-    const formatBDT = (n) => (privacyMode ? "৳••••" : "৳" + Number(n || 0).toLocaleString(lang === "bn" ? "bn-BD" : "en-US", { maximumFractionDigits: 2 }));
-    const formatBDTRaw = (n) => "৳" + Number(n || 0).toLocaleString(lang === "bn" ? "bn-BD" : "en-US", { maximumFractionDigits: 2 });
+    const toLocal = (s) => (lang === "bn" ? String(s).replace(/[0-9]/g, (d) => bnDigits[Number(d)]) : String(s));
+    const toEn = (s = "") => String(s).replace(/[০-৯]/g, (d) => String(bnDigits.indexOf(d))).replace(/[৳,\s]/g, "").trim();
+    const parseAmt = (r) => { const n = Number(toEn(r)); return Number.isFinite(n) && n >= 0 ? n : NaN; };
+    const fmtBDT = (n) => (privacyMode ? "৳••••" : "৳" + Number(n || 0).toLocaleString(lang === "bn" ? "bn-BD" : "en-US", { maximumFractionDigits: 2 }));
+    const fmtRaw = (n) => "৳" + Number(n || 0).toLocaleString(lang === "bn" ? "bn-BD" : "en-US", { maximumFractionDigits: 2 });
+    const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const toISO = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
-    function showToast(msg, type = "success") {
+    function toast(msg, type = "success") {
       const el = document.createElement("div");
-      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold transition ${type === "error" ? "bg-rose-600 text-white" : type === "info" ? "bg-slate-800 text-white" : "bg-[#0d8a63] text-white"}`;
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold text-white ${type === "error" ? "bg-rose-600" : "bg-[#0d8a63]"}`;
       el.textContent = msg;
       document.getElementById("toastContainer").appendChild(el);
       setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2500);
     }
 
     const rootEl = document.documentElement;
-    const applyTheme = (mode) => {
-      rootEl.classList.toggle("dark", mode === "dark");
-      localStorage.setItem("hisab_theme", mode);
-      const lbl = mode === "dark" ? t("light") : t("dark");
-      document.getElementById("themeToggleBtn").textContent = lbl; document.getElementById("loginThemeBtn").textContent = lbl;
-      if (activeTab === "monthly") renderMonthly(); if (activeTab === "yearly") renderYearly();
-    };
+    const applyTheme = (m) => { rootEl.classList.toggle("dark", m === "dark"); localStorage.setItem("hisab_theme", m); };
     const toggleTheme = () => applyTheme(rootEl.classList.contains("dark") ? "light" : "dark");
-    document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme); document.getElementById("loginThemeBtn").addEventListener("click", toggleTheme);
+    document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
+    document.getElementById("loginThemeBtn").addEventListener("click", toggleTheme);
+    document.getElementById("privacyToggleBtn").addEventListener("click", () => {
+      privacyMode = !privacyMode; localStorage.setItem("hisab_privacy", String(privacyMode));
+      document.getElementById("privacyIcon").textContent = privacyMode ? "🙈" : "👁"; renderAll();
+    });
+    const toggleLang = () => { lang = lang === "bn" ? "en" : "bn"; localStorage.setItem("hisab_lang", lang); document.getElementById("langToggleBtn").textContent = lang === "bn" ? "EN" : "বাং"; renderAll(); };
+    document.getElementById("langToggleBtn").addEventListener("click", toggleLang);
+    document.getElementById("loginLangBtn").addEventListener("click", toggleLang);
 
-    const applyPrivacy = (on) => {
-      privacyMode = on; localStorage.setItem("hisab_privacy", String(on));
-      document.getElementById("privacyIcon").textContent = on ? "🙈" : "👁";
-      document.getElementById("privacyBtnText").textContent = on ? t("privacyOn") : t("privacyOff");
-      renderAll();
-    };
-    document.getElementById("privacyToggleBtn").addEventListener("click", () => applyPrivacy(!privacyMode));
+    let entries = [], accounts = structuredClone(DEFAULT_ACCOUNTS), budgets = [], goals = [], dues = [], recurring = [];
+    let editingEntryId = null, selectedUser = "all", typeFilter = "all", selectedIds = new Set(), visibleLimit = 50;
+    let activeTab = "daily", dailyChart = null, donutChart = null, yearlyChart = null;
+    const unsubs = [];
 
-    function applyLanguage() {
-      document.documentElement.lang = lang; document.title = t("pageTitle"); localStorage.setItem("hisab_lang", lang);
-      ["langToggleBtn", "loginLangBtn"].forEach((id) => (document.getElementById(id).textContent = t("otherLang")));
-      const setTxt = (id, key) => { const el = document.getElementById(id); if (el) el.textContent = t(key); };
-      ["loginTitle", "loginSubtitle", "loginEmailLabel", "loginPassLabel", "resetPassBtn", "loginSubmitBtn", "appTitle", "openAccountsBtn", "openBackupBtn", "logoutBtn",
-        "userFilterLabel", "quickTipLabel", "quickTipSearch", "printBtnLabel", "kpiCreditLabel", "kpiDebitLabel", "kpiBalanceLabel", "kpiBalanceSub", "kpiPartyLabel",
-        "formHeading", "cancelEditBtn", "typeLabel", "typeCreditBtn", "typeDebitBtn", "typeTransferBtn", "dateLabel", "todayBtn", "yesterdayBtn",
-        "accountLabel", "fromAccountLabel", "toAccountLabel", "categoryChipsLabel", "titleLabel", "amountLabel", "referenceLabel", "noteLabel", "submitEntryBtn",
-        "feedHeading", "selectAllLabel", "bulkDeleteBtn", "rangeStartLabel", "rangeEndLabel", "clearRangeBtn", "showMoreBtn", "showAllBtn",
-        "partyRecLabel", "partyPayLabel", "partyNetLabel", "partyLedgerTitle", "partyLedgerSub", "openAccountsFromPartiesBtn",
-        "trialTitle", "trialSub", "monthlyTitle", "mCreditLabel", "mDebitLabel", "mNetLabel", "mRateLabel", "dailyChartTitle", "donutChartTitle", "trendChartTitle",
-        "catTableHeading", "accBreakdownHeading", "yearlyTitle", "yCreditLabel", "yDebitLabel", "yNetLabel", "yHighlightLabel", "yearlyChartTitle", "yearlyTableHeading", "yearlyTableHint",
-        "budgetHeading", "budgetSub", "addBudgetBtn", "goalsHeading", "goalsSub", "addGoalBtn", "dueRecLabel", "duePayLabel", "dueNetLabel",
-        "duesHeading", "duesSub", "addDueBtn", "recHeading", "recSub", "addRecurringBtn", "accModalTitle", "accModalSub", "accEditorsTitle", "addAccountRowBtn", "saveAccountsBtn",
-        "backupModalTitle", "expCsvTitle", "expCsvSub", "expJsonTitle", "expJsonSub", "expPdfTitle", "expPdfSub", "impJsonTitle", "impJsonSub", "cancelDeleteBtn"].forEach((id) => {
-        const kMap = {
-          loginTitle: "appTitle", loginSubtitle: "loginSubtitle", loginEmailLabel: "email", loginPassLabel: "password", resetPassBtn: "forgotPass", loginSubmitBtn: "loginBtn",
-          appTitle: "appTitle", openAccountsBtn: "accountsBtn", openBackupBtn: "backupBtn", logoutBtn: "logoutBtn", userFilterLabel: "userFilter", quickTipLabel: "shortcut",
-          quickTipSearch: "search", printBtnLabel: "printPdf", kpiCreditLabel: "kpiCredit", kpiDebitLabel: "kpiDebit", kpiBalanceLabel: "kpiBalance", kpiBalanceSub: "kpiBalanceSub",
-          kpiPartyLabel: "kpiParty", formHeading: editingEntryId ? "editEntry" : "newEntry", cancelEditBtn: "cancelEdit", typeLabel: "txType", typeCreditBtn: "credit",
-          typeDebitBtn: "debit", typeTransferBtn: "transfer", dateLabel: "dateReq", todayBtn: "today", yesterdayBtn: "yesterday", accountLabel: "accountReq",
-          fromAccountLabel: "fromAccReq", toAccountLabel: "toAccReq", categoryChipsLabel: "catChips", titleLabel: "titleReq", amountLabel: "amountReq", referenceLabel: "refLabel",
-          noteLabel: "noteLabel", submitEntryBtn: editingEntryId ? "updateBtn" : "saveBtn", feedHeading: "feedHeading", selectAllLabel: "selectAll", bulkDeleteBtn: "bulkDelete",
-          rangeStartLabel: "start", rangeEndLabel: "end", clearRangeBtn: "reset", showMoreBtn: "showMore", showAllBtn: "showAll", partyRecLabel: "partyRecLabel",
-          partyPayLabel: "partyPayLabel", partyNetLabel: "partyNetLabel", partyLedgerTitle: "partyLedgerTitle", partyLedgerSub: "partyLedgerSub", openAccountsFromPartiesBtn: "addPartyBtn",
-          trialTitle: "trialTitle", trialSub: "trialSub", monthlyTitle: "monthlyTitle", mCreditLabel: "mCredit", mDebitLabel: "mDebit", mNetLabel: "mNet", mRateLabel: "mRate",
-          dailyChartTitle: "dailyChartTitle", donutChartTitle: "donutChartTitle", trendChartTitle: "trendChartTitle", catTableHeading: "catTableHeading", accBreakdownHeading: "accBreakdownHeading",
-          yearlyTitle: "yearlyTitle", yCreditLabel: "yCredit", yDebitLabel: "yDebit", yNetLabel: "yNet", yHighlightLabel: "yHighlight", yearlyChartTitle: "yearlyChartTitle",
-          yearlyTableHeading: "yearlyTableHeading", yearlyTableHint: "yearlyTableHint", budgetHeading: "budgetHeading", budgetSub: "budgetSub", addBudgetBtn: "addBudget",
-          goalsHeading: "goalsHeading", goalsSub: "goalsSub", addGoalBtn: "addGoal", dueRecLabel: "dueRecLabel", duePayLabel: "duePayLabel", dueNetLabel: "dueNetLabel",
-          duesHeading: "duesHeading", duesSub: "duesSub", addDueBtn: "addDue", recHeading: "recHeading", recSub: "recSub", addRecurringBtn: "addRec",
-          accModalTitle: "accModalTitle", accModalSub: "accModalSub", accEditorsTitle: "accEditorsTitle", addAccountRowBtn: "addAccRow", saveAccountsBtn: "saveAccBtn",
-          backupModalTitle: "backupModalTitle", expCsvTitle: "expCsvTitle", expCsvSub: "expCsvSub", expJsonTitle: "expJsonTitle", expJsonSub: "expJsonSub",
-          expPdfTitle: "expPdfTitle", expPdfSub: "expPdfSub", impJsonTitle: "impJsonTitle", impJsonSub: "impJsonSub", cancelDeleteBtn: "cancel"
-        };
-        setTxt(id, kMap[id]);
-      });
-      document.getElementById("titleInput").placeholder = t("titlePh"); document.getElementById("amountInput").placeholder = t("amountPh");
-      document.getElementById("referenceInput").placeholder = t("refPh"); document.getElementById("noteInput").placeholder = t("notePh");
-      document.getElementById("searchInput").placeholder = t("searchPh");
-      const tabMap = { daily: "tabDaily", parties: "tabParties", trial: "tabTrial", monthly: "tabMonthly", yearly: "tabYearly", budgets: "tabBudgets", dues: "tabDues" };
-      document.querySelectorAll(".tab-btn").forEach((b) => (b.textContent = t(tabMap[b.dataset.tab])));
-      const tfMap = { all: "tfAll", credit: "tfCredit", debit: "tfDebit", transfer: "tfTransfer" };
-      document.querySelectorAll(".type-filter-btn").forEach((b) => (b.textContent = t(tfMap[b.dataset.tf])));
-
-      const prevRange = document.getElementById("rangeFilterSelect").value || "all";
-      document.getElementById("rangeFilterSelect").innerHTML = ["all", "today", "7", "15", "30", "month", "custom"].map((v) => `<option value="${v}">${t({ all: "rangeAll", today: "rangeToday", 7: "range7", 15: "range15", 30: "range30", month: "rangeMonth", custom: "rangeCustom" }[v])}</option>`).join("");
-      document.getElementById("rangeFilterSelect").value = prevRange;
-      const prevSort = document.getElementById("sortOrderSelect").value || "newest";
-      document.getElementById("sortOrderSelect").innerHTML = ["newest", "oldest", "high", "low"].map((v) => `<option value="${v}">${t({ newest: "sortNewest", oldest: "sortOldest", high: "sortHigh", low: "sortLow" }[v])}</option>`).join("");
-      document.getElementById("sortOrderSelect").value = prevSort;
-
-      const now = new Date(), curM = String(now.getMonth() + 1).padStart(2, "0"), curY = String(now.getFullYear());
-      const mOpts = t("monthsFull").map((m, i) => `<option value="${String(i + 1).padStart(2, "0")}">${m}</option>`).join("");
-      ["trialMonthSelect", "monthSelect"].forEach((id) => { const prev = document.getElementById(id).value || curM; document.getElementById(id).innerHTML = mOpts; document.getElementById(id).value = prev; });
-      const yOpts = Array.from({ length: 6 }, (_, i) => String(now.getFullYear() - 2 + i)).map((y) => `<option value="${y}">${toLocalDigits(y)}</option>`).join("");
-      ["trialYearSelect", "monthYearSelect", "yearSelect"].forEach((id) => { const prev = document.getElementById(id).value || curY; document.getElementById(id).innerHTML = yOpts; document.getElementById(id).value = prev; });
-
-      document.getElementById("partyTableHead").innerHTML = `<tr><th class="p-3">${lang === "bn" ? "নাম" : "Name"}</th><th class="p-3">${lang === "bn" ? "নং" : "No"}</th><th class="p-3">${lang === "bn" ? "অবস্থা" : "Status"}</th><th class="p-3 text-right">${lang === "bn" ? "স্থিতি (৳)" : "Balance"}</th><th class="p-3 text-right">${lang === "bn" ? "লেজার" : "Ledger"}</th></tr>`;
-      document.getElementById("trialTableHead").innerHTML = `<tr><th class="p-3">${lang === "bn" ? "অ্যাকাউন্ট" : "Account"}</th><th class="p-3">${lang === "bn" ? "ধরণ" : "Kind"}</th><th class="p-3 text-right">${lang === "bn" ? "শুরু" : "Opening"}</th><th class="p-3 text-right">${lang === "bn" ? "আউট / ডেবিট" : "Out / Debit"}</th><th class="p-3 text-right">${lang === "bn" ? "ইন / ক্রেডিট" : "In / Credit"}</th><th class="p-3 text-right">${lang === "bn" ? "ক্লোজিং" : "Closing"}</th><th class="p-3 text-right">${lang === "bn" ? "লেজার" : "Ledger"}</th></tr>`;
-      document.getElementById("catTableHead").innerHTML = `<tr><th class="p-3">${lang === "bn" ? "খাত" : "Category"}</th><th class="p-3">${lang === "bn" ? "ধরণ" : "Type"}</th><th class="p-3 text-center">#</th><th class="p-3 text-right">${lang === "bn" ? "মোট" : "Total"}</th></tr>`;
-      document.getElementById("accBreakdownHead").innerHTML = `<tr><th class="p-3">${lang === "bn" ? "অ্যাকাউন্ট" : "Account"}</th><th class="p-3 text-right">+</th><th class="p-3 text-right">-</th></tr>`;
-      document.getElementById("yearlyTableHead").innerHTML = `<tr><th class="p-3">${lang === "bn" ? "মাস" : "Month"}</th><th class="p-3 text-right">+</th><th class="p-3 text-right">-</th><th class="p-3 text-right">${lang === "bn" ? "নেট" : "Net"}</th><th class="p-3 text-right"></th></tr>`;
-
-      document.getElementById("budgetModalTitle").textContent = t("addBudget"); document.getElementById("budgetCatLabel").textContent = t("titleReq"); document.getElementById("budgetLimitLabel").textContent = "৳ *"; document.getElementById("saveBudgetSubmitBtn").textContent = t("saveBtn");
-      document.getElementById("goalModalTitle").textContent = t("addGoal"); document.getElementById("goalNameLabel").textContent = t("titleReq"); document.getElementById("goalTargetLabel").textContent = "Target ৳ *"; document.getElementById("goalSavedLabel").textContent = "Saved ৳"; document.getElementById("goalDateLabel").textContent = "Date"; document.getElementById("saveGoalSubmitBtn").textContent = t("saveBtn");
-      document.getElementById("dueModalTitle").textContent = t("addDue"); document.getElementById("dueKindInput").innerHTML = `<option value="receivable">${t("receivable")}</option><option value="payable">${t("payable")}</option>`; document.getElementById("duePartyLabel").textContent = "Party *"; document.getElementById("duePhoneLabel").textContent = "Phone"; document.getElementById("dueAmountLabel").textContent = "৳ *"; document.getElementById("dueDateLabel").textContent = "Date"; document.getElementById("dueNoteLabel").textContent = t("noteLabel"); document.getElementById("saveDueSubmitBtn").textContent = t("saveBtn");
-      document.getElementById("recModalTitle").textContent = t("addRec"); document.getElementById("recTypeLabel").textContent = t("txType"); document.getElementById("recTypeInput").innerHTML = `<option value="debit">${t("debit")}</option><option value="credit">${t("credit")}</option>`; document.getElementById("recFreqLabel").textContent = "Freq"; document.getElementById("recFreqInput").innerHTML = `<option value="monthly">${I18N[lang].freqMap.monthly}</option><option value="weekly">${I18N[lang].freqMap.weekly}</option><option value="daily">${I18N[lang].freqMap.daily}</option>`; document.getElementById("recTitleLabel").textContent = t("titleReq"); document.getElementById("recAmountLabel").textContent = "৳ *"; document.getElementById("recAccLabel").textContent = t("accountReq"); document.getElementById("recDateLabel").textContent = t("dateReq"); document.getElementById("saveRecSubmitBtn").textContent = t("saveBtn");
-
-      renderCategoryPresets(); applyTheme(localStorage.getItem("hisab_theme") || "light"); renderAll();
-    }
-
-    const toggleLang = () => { lang = lang === "bn" ? "en" : "bn"; applyLanguage(); };
-    document.getElementById("langToggleBtn").addEventListener("click", toggleLang); document.getElementById("loginLangBtn").addEventListener("click", toggleLang);
-    document.getElementById("dateInput").value = toISO(new Date());
+    const now = new Date(), curM = String(now.getMonth() + 1).padStart(2, "0"), curY = String(now.getFullYear());
+    document.getElementById("dateInput").value = toISO(now);
+    const years = Array.from({ length: 6 }, (_, i) => String(now.getFullYear() - 2 + i));
+    const yOpts = years.map((y) => `<option value="${y}" ${y === curY ? "selected" : ""}>${toLocal(y)}</option>`).join("");
+    ["trialYearSelect", "monthYearSelect", "yearSelect"].forEach((id) => (document.getElementById(id).innerHTML = yOpts));
+    const mOpts = MONTH_NAMES.map((n, i) => `<option value="${String(i + 1).padStart(2, "0")}" ${String(i + 1).padStart(2, "0") === curM ? "selected" : ""}>${n}</option>`).join("");
+    ["trialMonthSelect", "monthSelect"].forEach((id) => (document.getElementById(id).innerHTML = mOpts));
 
     const typeInput = document.getElementById("typeInput");
-    function renderCategoryPresets() {
-      const cur = document.getElementById("categoryInput").value;
-      document.getElementById("categoryPresets").innerHTML = (CATEGORY_PRESETS[typeInput.value] || []).map((c) => {
-        const label = lang === "bn" ? c.bn : c.en;
-        return `<button type="button" data-cat="${esc(label)}" class="cat-chip text-[11px] px-2.5 py-1 rounded-full border ${cur === label ? "bg-[#0f2942] text-white border-[#0f2942]" : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700"}">${esc(label)}</button>`;
-      }).join("");
-      document.querySelectorAll(".cat-chip").forEach((btn) => btn.addEventListener("click", () => {
-        const val = btn.dataset.cat, ci = document.getElementById("categoryInput");
-        ci.value = ci.value === val ? "" : val;
-        if (!document.getElementById("titleInput").value.trim()) document.getElementById("titleInput").value = val;
-        renderCategoryPresets();
-      }));
-    }
-
-    const setType = (type) => {
-      typeInput.value = type;
-      const idle = "py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700";
-      document.getElementById("typeCreditBtn").className = type === "credit" ? "py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#0d8a63] text-white" : idle;
-      document.getElementById("typeDebitBtn").className = type === "debit" ? "py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#e11d48] text-white" : idle;
-      document.getElementById("typeTransferBtn").className = type === "transfer" ? "py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#0284c7] text-white" : idle;
-      const isT = type === "transfer";
-      document.getElementById("singleAccountWrap").classList.toggle("hidden", isT);
-      document.getElementById("transferAccountsWrap").classList.toggle("hidden", !isT);
-      if (isT) renderTransferSelects();
-      renderCategoryPresets();
+    const setType = (tp) => {
+      typeInput.value = tp;
+      const idle = "py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 border";
+      document.getElementById("typeCreditBtn").className = tp === "credit" ? "py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#0d8a63] text-white" : idle;
+      document.getElementById("typeDebitBtn").className = tp === "debit" ? "py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#e11d48] text-white" : idle;
+      document.getElementById("typeTransferBtn").className = tp === "transfer" ? "py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#0284c7] text-white" : idle;
+      document.getElementById("singleAccountWrap").classList.toggle("hidden", tp === "transfer");
+      document.getElementById("transferAccountsWrap").classList.toggle("hidden", tp !== "transfer");
+      renderPresets();
     };
-    ["credit", "debit", "transfer"].forEach((ty) => document.getElementById("type" + ty[0].toUpperCase() + ty.slice(1) + "Btn").addEventListener("click", () => setType(ty)));
+    document.getElementById("typeCreditBtn").addEventListener("click", () => setType("credit"));
+    document.getElementById("typeDebitBtn").addEventListener("click", () => setType("debit"));
+    document.getElementById("typeTransferBtn").addEventListener("click", () => setType("transfer"));
+    function renderPresets() {
+      document.getElementById("categoryPresets").innerHTML = (PRESETS[typeInput.value] || []).map((c) => `<button type="button" class="cat-chip text-[11px] px-2.5 py-1 rounded-full border bg-slate-50 dark:bg-slate-800">${esc(c)}</button>`).join("");
+      document.querySelectorAll(".cat-chip").forEach((b) => b.addEventListener("click", () => { document.getElementById("categoryInput").value = b.textContent; if (!document.getElementById("titleInput").value.trim()) document.getElementById("titleInput").value = b.textContent; }));
+    }
+    renderPresets();
+
     document.getElementById("todayBtn").addEventListener("click", () => (document.getElementById("dateInput").value = toISO(new Date())));
     document.getElementById("yesterdayBtn").addEventListener("click", () => { const d = new Date(); d.setDate(d.getDate() - 1); document.getElementById("dateInput").value = toISO(d); });
-    document.querySelectorAll(".quick-amt").forEach((b) => b.addEventListener("click", () => { const cur = parseAmount(document.getElementById("amountInput").value); document.getElementById("amountInput").value = String((Number.isNaN(cur) ? 0 : cur) + Number(b.dataset.amt || 0)); }));
+    document.querySelectorAll(".quick-amt").forEach((b) => b.addEventListener("click", () => { const cur = parseAmt(document.getElementById("amountInput").value); document.getElementById("amountInput").value = String((Number.isNaN(cur) ? 0 : cur) + Number(b.dataset.amt)); }));
     document.getElementById("clearAmountBtn").addEventListener("click", () => (document.getElementById("amountInput").value = ""));
 
     const switchTab = (tab) => {
       activeTab = tab;
-      document.querySelectorAll(".tab-btn").forEach((b) => (b.className = b.dataset.tab === tab ? "tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0f2942] text-white shadow-sm" : "tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"));
-      ["daily", "parties", "trial", "monthly", "yearly", "budgets", "dues"].forEach((x) => document.getElementById("tab-" + x).classList.toggle("hidden", x !== tab));
-      if (tab === "parties") renderPartyLedger(); if (tab === "trial") renderTrialBalance(); if (tab === "monthly") renderMonthly(); if (tab === "yearly") renderYearly(); if (tab === "budgets") renderBudgetsAndGoals(); if (tab === "dues") renderDuesAndRecurring();
+      document.querySelectorAll(".tab-btn").forEach((b) => { b.className = b.dataset.tab === tab ? "tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0f2942] text-white" : "tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300"; });
+      ["daily", "trial", "monthly", "yearly", "budgets", "dues"].forEach((t) => document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab));
+      if (tab === "trial") renderTrial();
+      if (tab === "monthly") renderMonthly();
+      if (tab === "yearly") renderYearly();
+      if (tab === "budgets") renderBudgetsGoals();
+      if (tab === "dues") renderDuesRec();
     };
     document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-    document.getElementById("openAccountsFromPartiesBtn").addEventListener("click", () => openAccounts("party"));
 
-    const passInput = document.getElementById("loginPassword");
-    document.getElementById("togglePassBtn").addEventListener("click", () => (passInput.type = passInput.type === "password" ? "text" : "password"));
+    document.getElementById("togglePassBtn").addEventListener("click", () => { const p = document.getElementById("loginPassword"); p.type = p.type === "password" ? "text" : "password"; });
     document.getElementById("resetPassBtn").addEventListener("click", async () => {
-      const email = document.getElementById("loginEmail").value.trim();
-      if (!email) return showToast("Email লিখুন", "error");
-      try { await sendPasswordResetEmail(auth, email); showToast("Reset link sent"); } catch { showToast("Reset failed", "error"); }
+      const em = document.getElementById("loginEmail").value.trim(); if (!em) return;
+      await sendPasswordResetEmail(auth, em); toast("রিসেট লিংক পাঠানো হয়েছে");
     });
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault(); document.getElementById("loginError").classList.add("hidden");
-      try { await signInWithEmailAndPassword(auth, document.getElementById("loginEmail").value.trim(), passInput.value); }
-      catch (err) { const el = document.getElementById("loginError"); el.textContent = err?.code || "Login failed"; el.classList.remove("hidden"); }
+      e.preventDefault();
+      try { await signInWithEmailAndPassword(auth, document.getElementById("loginEmail").value.trim(), document.getElementById("loginPassword").value); }
+      catch (err) { const el = document.getElementById("loginError"); el.textContent = err.code; el.classList.remove("hidden"); }
     });
     document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
     onAuthStateChanged(auth, (u) => {
-      document.getElementById("authLoader").classList.add("hidden");
-      if (u) { document.getElementById("loginScreen").classList.add("hidden"); document.getElementById("appScreen").classList.remove("hidden"); document.getElementById("currentUserLabel").textContent = `${t("userPrefix")} ${u.email}`; startSync(); }
-      else { unsubs.forEach((fn) => fn && fn()); unsubs = []; document.getElementById("appScreen").classList.add("hidden"); document.getElementById("loginScreen").classList.remove("hidden"); }
+      document.getElementById("loginScreen").classList.toggle("hidden", !!u);
+      document.getElementById("appScreen").classList.toggle("hidden", !u);
+      if (u) { document.getElementById("currentUserLabel").textContent = u.email; startSync(); }
+      else { while (unsubs.length) unsubs.pop()(); }
     });
 
     function startSync() {
-      unsubs.push(onSnapshot(query(collection(db, "hisab_entries"), orderBy("date", "desc")), (s) => { entries = s.docs.map((d) => ({ id: d.id, ...
+      unsubs.push(onSnapshot(query(collection(db, "hisab_entries"), orderBy("date", "desc")), (s) => { entries = s.docs.map((d) => ({ id: d.id, ...d.data() })); document.getElementById("syncBadge").textContent = "অনলাইন সিঙ্ক চালু"; renderAll(); }));
+      unsubs.push(onSnapshot(doc(db, "account_settings", "accounts_v2"), (s) => { if (s.exists() && Array.isArray(s.data().list) && s.data().list.length) accounts = s.data().list; renderAll(); }));
+      unsubs.push(onSnapshot(doc(db, "account_settings", "budgets_v1"), (s) => { budgets = s.exists() ? s.data().list || [] : []; if (activeTab === "budgets") renderBudgetsGoals(); }));
+      unsubs.push(onSnapshot(doc(db, "account_settings", "goals_v1"), (s) => { goals = s.exists() ? s.data().list || [] : []; if (activeTab === "budgets") renderBudgetsGoals(); }));
+      unsubs.push(onSnapshot(doc(db, "account_settings", "dues_v1"), (s) => { dues = s.exists() ? s.data().list || [] : []; if (activeTab === "dues") renderDuesRec(); }));
+      unsubs.push(onSnapshot(doc(db, "account_settings", "recurring_v1"), (s) => { recurring = s.exists() ? s.data().list || [] : []; if (activeTab === "dues") renderDuesRec(); }));
+    }
+
+    function computeAccounts(excludeId = null) {
+      const delta = {}; accounts.forEach((a) => (delta[a.id] = 0));
+      entries.forEach((e) => {
+        if (excludeId && e.id === excludeId) return;
+        const amt = Number(e.amount || 0);
+        if (e.type === "transfer") {
+          const f = delta[e.fromAccount] !== undefined ? e.fromAccount : e.account;
+          if (f && delta[f] !== undefined) delta[f] -= amt;
+          if (e.toAccount && delta[e.toAccount] !== undefined) delta[e.toAccount] += amt;
+        } else {
+          const a = delta[e.account] !== undefined ? e.account : accounts[0]?.id;
+          if (a) delta[a] += e.type === "credit" ? amt : -amt;
+        }
+      });
+      return accounts.map((a) => ({ ...a, opening: Number(a.opening || 0), current: Number(a.opening || 0) + (delta[a.id] || 0) }));
+    }
+
+    function renderAll() {
+      const users = [...new Set(entries.map((e) => e.addedBy).filter(Boolean))].sort();
+      document.getElementById("userFilterSelect").innerHTML = `<option value="all">সকল ইউজার (মোট হিসাব)</option>` + users.map((u) => `<option value="${esc(u)}" ${u === selectedUser ? "selected" : ""}>${esc(u)}</option>`).join("");
+      const list = computeAccounts(editingEntryId);
+      const prevAcc = document.getElementById("accountInput").value;
+      document.getElementById("accountInput").innerHTML = list.map((a, i) => `<option value="${esc(a.id)}">${toLocal(i + 1)}. ${esc(a.name)} —${fmtBDT(a.current)}</option>`).join("");
+      if (prevAcc && list.some((a) => a.id === prevAcc)) document.getElementById("accountInput").value = prevAcc;
+      const opts = list.map((a, i) => `<option value="${esc(a.id)}">${toLocal(i + 1)}.${esc(a.name)}</option>`).join("");
+      document.getElementById("fromAccountInput").innerHTML = opts; document.getElementById("toAccountInput").innerHTML = opts;
+      const prevF = document.getElementById("accountFilterSelect").value || "all";
+      document.getElementById("accountFilterSelect").innerHTML = `<option value="all">সব অ্যাকাউন্ট</option>` + list.map((a) => `<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("");
+      document.getElementById("accountFilterSelect").value = prevF;
+      document.getElementById("walletStrip").innerHTML = list.map((a) => `<button type="button" onclick="filterByAcc('${esc(a.id)}')" class="shrink-0 text-left px-3.5 py-2.5 rounded-2xl border bg-white dark:bg-slate-900 min-w-[140px]"><div class="text-[11px] text-slate-500 truncate">${esc(a.name)}</div><div class="text-sm font-extrabold mt-0.5">${fmtBDT(a.current)}</div></button>`).join("");
+      document.getElementById("customNamesList").innerHTML = [...new Set(entries.map((e) => e.title).filter(Boolean))].map((n) => `<option value="${esc(n)}">`).join("");  const base = selectedUser === "all" ? entries : entries.filter((e) => e.addedBy === selectedUser); const c = base.filter((e) => e.type === "credit").reduce((s, e) => s + Number(e.amount \vert{}\vert{} 0), 0); const d = base.filter((e) => e.type === "debit").reduce((s, e) => s + Number(e.amount \vert{}\vert{} 0), 0); const openSum = selectedUser === "all" ? accounts.reduce((s, a) => s + Number(a.opening \vert{}\vert{} 0), 0) : 0; const parties = list.filter((a) => a.kind === "party"); const rec = parties.filter((a) => a.current > 0).reduce((s, a) => s + a.current, 0); const pay = parties.filter((a) => a.current < 0).reduce((s, a) => s + Math.abs(a.current), 0); document.getElementById("kpiCredit").textContent = fmtBDT(c); document.getElementById("kpiCreditSub").textContent = `${toLocal(base.length)} এন্ট্রি`;
+      document.getElementById("kpiDebit").textContent = fmtBDT(d); document.getElementById("kpiBalance").textContent = fmtBDT(openSum + c - d);
+      document.getElementById("kpiPartyNet").textContent = `${rec - pay >= 0 ? "+" : "-"}${fmtBDT(Math.abs(rec - pay))}`;
+      document.getElementById("kpiPartySub").textContent = `পাবো: ${fmtBDT(rec)} • দেবো: ${fmtBDT(pay)}`;
+      renderFeed();
+      if (activeTab === "trial") renderTrial();
+      if (activeTab === "monthly") renderMonthly();
+      if (activeTab === "yearly") renderYearly();
+    }
+    window.filterByAcc = (id) => { const s = document.getElementById("accountFilterSelect"); s.value = s.value === id ? "all" : id; renderFeed(); };
+    document.getElementById("userFilterSelect").addEventListener("change", (e) => { selectedUser = e.target.value; renderAll(); });
+
+    document.getElementById("entryForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = document.getElementById("formError"); err.classList.add("hidden");
+      const u = auth.currentUser; if (!u) return;
+      const type = typeInput.value, amount = parseAmt(document.getElementById("amountInput").value);
+      if (Number.isNaN(amount) || amount <= 0) { err.textContent = "সঠিক টাকার পরিমাণ লিখুন।"; err.classList.remove("hidden"); return; }
+      const list = computeAccounts(editingEntryId);
+      let payload = { type, date: document.getElementById("dateInput").value, category: document.getElementById("categoryInput").value, title: document.getElementById("titleInput").value.trim(), reference: document.getElementById("referenceInput").value.trim(), note: document.getElementById("noteInput").value.trim(), amount, addedBy: u.email, updatedAt: Date.now() };
+      if (type === "transfer") {
+        const f = document.getElementById("fromAccountInput").value, tAcc = document.getElementById("toAccountInput").value;
+        if (!f || !tAcc || f === tAcc) { err.textContent = "দুটি ভিন্ন অ্যাকাউন্ট সিলেক্ট করুন।"; err.classList.remove("hidden"); return; }
+        const fObj = list.find((a) => a.id === f), tObj = list.find((a) => a.id === tAcc);
+        if (fObj?.kind !== "party" && tObj?.kind !== "party" && amount > (fObj?.current || 0)) { err.textContent = `অপর্যাপ্ত ব্যালেন্স (${fmtRaw(fObj?.current \vert{}\vert{} 0)})`; err.classList.remove("hidden"); return; } payload = { ...payload, account: f, accountName: fObj?.name \vert{}\vert{} "", fromAccount: f, fromAccountName: fObj?.name \vert{}\vert{} "", toAccount: tAcc, toAccountName: tObj?.name \vert{}\vert{} "" }; } else { const aId = document.getElementById("accountInput").value, aObj = list.find((a) => a.id === aId); if (type === "debit" && aObj?.kind !== "party" && amount > (aObj?.current \vert{}\vert{} 0)) { err.textContent = `অপর্যাপ্ত ব্যালেন্স (${fmtRaw(aObj?.current || 0)})`; err.classList.remove("hidden"); return; }
+        payload = { ...payload, account: aId, accountName: aObj?.name || "", fromAccount: "", toAccount: "" };
+      }
+      if (editingEntryId) { await updateDoc(doc(db, "hisab_entries", editingEntryId), payload); editingEntryId = null; document.getElementById("submitEntryBtn").textContent = "সেভ করুন"; document.getElementById("cancelEditBtn").classList.add("hidden"); toast("আপডেট হয়েছে"); }
+      else { payload.createdAt = Date.now(); await addDoc(collection(db, "hisab_entries"), payload); toast("সেভ হয়েছে"); }
+      ["titleInput", "amountInput", "referenceInput", "noteInput", "categoryInput"].forEach((id) => (document.getElementById(id).value = ""));
+    });
+
+    window.startEditEntry = (id) => { const it = entries.find((e) => e.id === id); if (!it) return; editingEntryId = id; setType(it.type || "credit"); document.getElementById("dateInput").value = it.date || toISO(new Date()); document.getElementById("accountInput").value = it.account || "cash"; document.getElementById("titleInput").value = it.title || ""; document.getElementById("amountInput").value = it.amount || ""; document.getElementById("referenceInput").value = it.reference || ""; document.getElementById("noteInput").value = it.note || ""; document.getElementById("submitEntryBtn").textContent = "আপডেট করুন"; document.getElementById("cancelEditBtn").classList.remove("hidden"); switchTab("daily"); };
+    window.duplicateEntry = (id) => { const it = entries.find((e) => e.id === id); if (!it) return; editingEntryId = null; setType(it.type || "credit"); document.getElementById("dateInput").value = toISO(new Date()); document.getElementById("titleInput").value = it.title || ""; document.getElementById("amountInput").value = it.amount || ""; document.getElementById("noteInput").value = it.note || ""; switchTab("daily"); toast("কপি হয়েছে"); };
+    document.getElementById("cancelEditBtn").addEventListener("click", () => { editingEntryId = null; document.getElementById("submitEntryBtn").textContent = "সেভ করুন"; document.getElementById("cancelEditBtn").classList.add("hidden"); });
+
+    const delModal = document.getElementById("deleteConfirmModal"); let pendingDel = null;
+    const askDel = (title, details, fn) => { document.getElementById("deleteConfirmTitle").textContent = title; document.getElementById("deleteConfirmDetails").textContent = details; pendingDel = fn; delModal.classList.remove("hidden"); };
+    document.getElementById("cancelDeleteBtn").addEventListener("click", () => delModal.classList.add("hidden"));
+    document.getElementById("confirmDeleteBtn").addEventListener("click", async () => { delModal.classList.add("hidden"); if (pendingDel) await pendingDel(); });
+    window.deleteEntry = (id) => { const it = entries.find((e) => e.id === id); if (!it) return; askDel("এন্ট্রি ডিলিট করবেন?", `${it.title} •${it.date} • ${fmtRaw(it.amount)}`, async () => { await deleteDoc(doc(db, "hisab_entries", id)); toast("ডিলিট হয়েছে"); }); }; document.getElementById("bulkDeleteBtn").addEventListener("click", () => { if (!selectedIds.size) return; askDel("সিলেক্টেড ডিলিট করবেন?", `${selectedIds.size} টি এন্ট্রি`, async () => { const b = writeBatch(db); selectedIds.forEach((id) => b.delete(doc(db, "hisab_entries", id))); await b.commit(); selectedIds.clear(); toast("ডিলিট হয়েছে"); }); });
+
+    // Accounts Modal (Handle-only drag)
+    const accModal = document.getElementById("accountsModal"); let draftAcc = [], dragIdx = null;
+    document.getElementById("balanceCardBtn").addEventListener("click", openAcc); document.getElementById("openAccountsBtn").addEventListener("click", openAcc);
+    document.getElementById("closeAccountsBtn").addEventListener("click", () => accModal.classList.add("hidden"));
+    function openAcc() { draftAcc = structuredClone(accounts).map((a) => ({ ...a, openingRaw: String(a.opening ?? 0) })); renderAccModal(); accModal.classList.remove("hidden"); }
+    document.getElementById("addAccountRowBtn").addEventListener("click", () => { draftAcc.push({ id: "acc_" + Date.now(), name: "নতুন অ্যাকাউন্ট", kind: "bank", accountNumber: "", opening: 0, openingRaw: "0" }); renderAccEditors(); });
+    window.moveAcc = (i, d) => { const t = i + d; if (t < 0 || t >= draftAcc.length) return; const [m] = draftAcc.splice(i, 1); draftAcc.splice(t, 0, m); renderAccEditors(); };
+    function renderAccModal() {
+      document.getElementById("accountCardsGrid").innerHTML = computeAccounts().map((a, i) => `<div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border"><div class="text-xs font-semibold">${toLocal(i + 1)}.${esc(a.name)}</div><div class="text-xl font-bold mt-1">${fmtBDT(a.current)}</div></div>`).join("");
+      renderAccEditors();
+    }
+    function renderAccEditors() {
+      document.getElementById("accountEditorsList").innerHTML = draftAcc.map((a, i) => `
+        <div data-row="${i}" class="acc-row grid grid-cols-1 sm:grid-cols-12 gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border items-center">
+          <div draggable="true" data-h="${i}" class="acc-h sm:col-span-2 flex items-center gap-1 text-xs font-semibold cursor-grab select-none"><span>⋮⋮</span><span>${toLocal(i + 1)}</span><button type="button" onclick="moveAcc(${i},-1)" class="px-1">↑</button><button type="button" onclick="moveAcc(${i},1)" class="px-1">↓</button></div>
+          <input data-i="${i}" data-f="name" value="${esc(a.name)}" class="acc-f sm:col-span-3 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border text-xs" />
+          <select data-i="${i}" data-f="kind" class="acc-f sm:col-span-2 px-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 border text-xs">${Object.entries(KIND_LABELS).map(([k, v]) => `<option value="${k}" ${a.kind === k ? "selected" : ""}>${v}</option>`).join("")}</select>
+          <input data-i="${i}" data-f="accountNumber" value="${esc(a.accountNumber || "")}" placeholder="নং" class="acc-f sm:col-span-2 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border text-xs" />
+          <input data-i="${i}" data-f="openingRaw" value="${esc(a.openingRaw ?? a.opening ?? 0)}" class="acc-f sm:col-span-2 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border text-xs" />
+          <button type="button" onclick="draftAcc.splice(${i},1);renderAccEditors()" class="sm:col-span-1 text-xs py-1.5 rounded-lg bg-rose-50 text-rose-600">✕</button>
+        </div>`).join("");
+      document.querySelectorAll(".acc-f").forEach((el) => el.addEventListener("input", (e) => { const i = +e.target.dataset.i, f = e.target.dataset.f; draftAcc[i][f] = e.target.value; if (f === "openingRaw") { const p = parseAmt(e.target.value); if (!Number.isNaN(p)) draftAcc[i].opening = p; } }));
+      document.querySelectorAll(".acc-h").forEach((h) => { h.addEventListener("dragstart", (e) => { dragIdx = +h.dataset.h; e.dataTransfer?.setData("text/plain", String(dragIdx)); }); h.addEventListener("dragend", () => (dragIdx = null)); });
+      document.querySelectorAll(".acc-row").forEach((r) => { r.addEventListener("dragover", (e) => { if (dragIdx !== null) e.preventDefault(); }); r.addEventListener("drop", (e) => { if (dragIdx === null) return; e.preventDefault(); const t = +r.dataset.row; if (dragIdx === t) return; const [m] = draftAcc.splice(dragIdx, 1); draftAcc.splice(t, 0, m); dragIdx = null; renderAccEditors(); }); });
+    }
+    document.getElementById("saveAccountsBtn").addEventListener("click", async () => {
+      accounts = draftAcc.filter((a) => a.name.trim()).map((a, order) => ({ id: a.id || "acc_" + Date.now() + "_" + order, order, name: a.name.trim(), kind: a.kind || "bank", accountNumber: (a.accountNumber || "").trim(), opening: Number(a.opening || 0) }));
+      await setDoc(doc(db, "account_settings", "accounts_v2"), { list: accounts }, { merge: true });
+      renderAll(); renderAccModal(); toast("অ্যাকাউন্ট সেভ হয়েছে");
+    });
+
+    // Ledger Modal
+    const ledgerModal = document.getElementById("ledgerModal");
+    document.getElementById("closeLedgerBtn").addEventListener("click", () => ledgerModal.classList.add("hidden"));
+    window.openLedger = (accId) => {
+      const acc = accounts.find((a) => a.id === accId); if (!acc) return;
+      const asc = [...entries].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      let bal = Number(acc.opening || 0);
+      const rows = [`<tr><td class="p-2.5 text-xs">—</td><td class="p-2.5 font-medium">Opening</td><td class="p-2.5 text-right">—</td><td class="p-2.5 text-right">—</td><td class="p-2.5 text-right font-semibold">${fmtBDT(bal)}</td></tr>`];
+      asc.forEach((e) => {
+        let iA = 0, oA = 0, amt = Number(e.amount || 0);
+        if (e.type === "transfer") { if (e.toAccount === accId) iA = amt; if ((e.fromAccount || e.account) === accId) oA = amt; }
+        else if (e.account === accId) { if (e.type === "credit") iA = amt; else oA = amt; }
+        if (!iA && !oA) return; bal += iA - oA;
+        rows.push(`<tr><td class="p-2.5 text-xs">${toLocal(e.date)}</td><td class="p-2.5">${esc(e.title)}</td><td class="p-2.5 text-right text-[#0d8a63]">${iA ? fmtBDT(iA) : "—"}</td><td class="p-2.5 text-right text-[#e11d48]">${oA ? fmtBDT(oA) : "—"}</td><td class="p-2.5 text-right font-semibold">${fmtBDT(bal)}</td></tr>`);
+      });
+      document.getElementById("ledgerTitle").textContent = `${acc.name} — লেজার`; document.getElementById("ledgerSubtitle").textContent = KIND_LABELS[acc.kind] \vert{}\vert{} acc.kind; document.getElementById("ledgerBody").innerHTML = rows.join(""); ledgerModal.classList.remove("hidden"); };  // Trial Balance function computeTrialData() { const m = document.getElementById("trialMonthSelect").value, y = document.getElementById("trialYearSelect").value, ym = `${y}-${m}`; const before = entries.filter((e) => (e.date \vert{}\vert{} "") < `${ym}-01`), during = entries.filter((e) => (e.date || "").startsWith(ym));
+      const bD = {}, mI = {}, mO = {}; accounts.forEach((a) => { bD[a.id] = 0; mI[a.id] = 0; mO[a.id] = 0; });
+      before.forEach((e) => { const amt = Number(e.amount || 0); if (e.type === "transfer") { const f = e.fromAccount || e.account; if (bD[f] !== undefined) bD[f] -= amt; if (bD[e.toAccount] !== undefined) bD[e.toAccount] += amt; } else { const a = bD[e.account] !== undefined ? e.account : accounts[0]?.id; if (a) bD[a] += e.type === "credit" ? amt : -amt; } });
+      during.forEach((e) => { const amt = Number(e.amount || 0); if (e.type === "transfer") { const f = e.fromAccount || e.account; if (mO[f] !== undefined) mO[f] += amt; if (mI[e.toAccount] !== undefined) mI[e.toAccount] += amt; } else { const a = mI[e.account] !== undefined ? e.account : accounts[0]?.id; if (a) { if (e.type === "credit") mI[a] += amt; else mO[a] += amt; } } });
+      return { ym, rows: accounts.map((a) => { const open = Number(a.opening || 0) + (bD[a.id] || 0), out = mO[a.id] || 0, inn = mI[a.id] || 0; return { ...a, open, out, inn, close: open + inn - out }; }) };
+    }
+    function renderTrial() {
+      const { ym, rows } = computeTrialData();
+      let sO = 0, sOut = 0, sIn = 0, sC = 0;
+      document.getElementById("trialBody").innerHTML = rows.map((r) => { sO += r.open; sOut += r.out; sIn += r.inn; sC += r.close; return `<tr><td class="p-3 font-semibold">${esc(r.name)}</td><td class="p-3 text-xs text-slate-500">${KIND_LABELS[r.kind] || r.kind}</td><td class="p-3 text-right">${fmtBDT(r.open)}</td><td class="p-3 text-right text-[#e11d48]">${fmtBDT(r.out)}</td><td class="p-3 text-right text-[#0d8a63]">${fmtBDT(r.inn)}</td><td class="p-3 text-right font-bold">${fmtBDT(r.close)}</td><td class="p-3 text-right"><button onclick="openLedger('${esc(r.id)}')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">লেজার →</button></td></tr>`; }).join("");
+      document.getElementById("trialFoot").innerHTML = `<tr><td class="p-3" colspan="2">মোট (${toLocal(ym)})</td><td class="p-3 text-right">${fmtBDT(sO)}</td><td class="p-3 text-right text-[#e11d48]">${fmtBDT(sOut)}</td><td class="p-3 text-right text-[#0d8a63]">${fmtBDT(sIn)}</td><td class="p-3 text-right">${fmtBDT(sC)}</td><td></td></tr>`; document.getElementById("trialStatusBanner").className = "px-4 py-3 rounded-2xl border text-sm font-medium bg-emerald-50 border-emerald-200 text-emerald-800"; document.getElementById("trialStatusBanner").textContent = `${toLocal(ym)} ট্রায়াল ব্যালেন্স • নেট ক্লোজিং: ${fmtBDT(sC)} • পার্থক্য: ${fmtBDT(Math.abs(sIn - sOut))}`;
+    }
+    ["trialMonthSelect", "trialYearSelect"].forEach((id) => document.getElementById(id).addEventListener("change", renderTrial));
+    document.getElementById("exportTrialCsvBtn").addEventListener("click", () => {
+      const { ym, rows } = computeTrialData();
+      const csv = "\uFEFF" + [["Account", "Kind", "Opening", "DebitOut", "CreditIn", "Closing"]].concat(rows.map((r) => [r.name, r.kind, r.open, r.out, r.inn, r.close])).map((r) => r.join(",")).join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = `trial-balance-${ym}.csv`; a.click(); });  // Feed document.querySelectorAll(".type-filter-btn").forEach((b) => b.addEventListener("click", () => { typeFilter = b.dataset.tf; renderFeed(); })); ["accountFilterSelect", "rangeFilterSelect", "sortOrderSelect", "searchInput", "rangeStartInput", "rangeEndInput"].forEach((id) => document.getElementById(id).addEventListener("input", renderFeed)); document.getElementById("rangeFilterSelect").addEventListener("change", () => document.getElementById("customRangeBar").classList.toggle("hidden", document.getElementById("rangeFilterSelect").value !== "custom")); document.getElementById("clearRangeBtn").addEventListener("click", () => { document.getElementById("rangeFilterSelect").value = "all"; document.getElementById("customRangeBar").classList.add("hidden"); renderFeed(); }); document.getElementById("selectAllEntriesCb").addEventListener("change", (e) => { entries.slice(0, visibleLimit).forEach((x) => (e.target.checked ? selectedIds.add(x.id) : selectedIds.delete(x.id))); renderFeed(); }); document.getElementById("showMoreBtn").addEventListener("click", () => { visibleLimit += 50; renderFeed(); }); document.getElementById("showAllBtn").addEventListener("click", () => { visibleLimit = 100000; renderFeed(); });  function renderFeed() { let list = selectedUser === "all" ? entries : entries.filter((e) => e.addedBy === selectedUser); if (typeFilter !== "all") list = list.filter((e) => e.type === typeFilter); const af = document.getElementById("accountFilterSelect").value; if (af && af !== "all") list = list.filter((e) => e.account === af \vert{}\vert{} e.fromAccount === af \vert{}\vert{} e.toAccount === af); const rf = document.getElementById("rangeFilterSelect").value, td = toISO(new Date()); if (rf === "today") list = list.filter((e) => e.date === td); else if (rf === "month") list = list.filter((e) => (e.date \vert{}\vert{} "").startsWith(td.slice(0, 7))); else if (["7", "15", "30"].includes(rf)) { const c = new Date(); c.setDate(c.getDate() - +rf); list = list.filter((e) => (e.date \vert{}\vert{} "") >= toISO(c)); } else if (rf === "custom") { const s = document.getElementById("rangeStartInput").value, en = document.getElementById("rangeEndInput").value; list = list.filter((e) => (!s \vert{}\vert{} e.date >= s) && (!en \vert{}\vert{} e.date <= en)); } const q = toEn(document.getElementById("searchInput").value).toLowerCase(); if (q) list = list.filter((e) => `${e.title || ""} ${e.category \vert{}\vert{} ""} ${e.reference || ""} ${e.note \vert{}\vert{} ""} ${e.date || ""}`.toLowerCase().includes(q));
+      const so = document.getElementById("sortOrderSelect").value;
+      list = [...list].sort((a, b) => so === "oldest" ? (a.date || "").localeCompare(b.date || "") : so === "high" ? b.amount - a.amount : so === "low" ? a.amount - b.amount : (b.date || "").localeCompare(a.date || ""));
+      document.getElementById("filteredSummaryBadge").textContent = `${toLocal(list.length)} টি`; document.getElementById("bulkActionBar").classList.toggle("hidden", !selectedIds.size); document.getElementById("bulkActionBar").classList.toggle("flex", !!selectedIds.size); document.getElementById("bulkSelectedCount").textContent = `${toLocal(selectedIds.size)} সিলেক্টেড`;
+      const sliced = list.slice(0, visibleLimit);
+      document.getElementById("entriesFeed").innerHTML = sliced.map((e) => {
+        const [y, m, d] = (e.date || "--").split("-"); const dt = new Date(+y, +m - 1, +d);
+        const isT = e.type === "transfer", isC = e.type === "credit";
+        return `<div class="p-3.5 flex items-center justify-between gap-3"><div class="flex items-start gap-3 min-w-0"><input type="checkbox" ${selectedIds.has(e.id) ? "checked" : ""} onchange="toggleSel('${esc(e.id)}',this.checked)" class="mt-2 rounded accent-emerald-600 no-print" /><div class="w-12 rounded-xl border flex flex-col items-center py-1 shrink-0 ${isT ? "bg-sky-50 border-sky-200" : isC ? "bg-emerald-50 border-emerald-200" : "bg-rose-50 border-rose-200"}"><span class="text-[10px]">${MONTHS_SHORT[+m - 1] || ""}</span><span class="text-sm font-bold">${toLocal(d || "--")}</span><span class="text-[9px] text-slate-500">${DAYS_SHORT[dt.getDay()] || ""}</span></div><div class="min-w-0"><div class="flex flex-wrap items-center gap-1.5"><span class="font-semibold text-sm truncate">${esc(e.title)}</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800">${esc(e.accountName \vert{}\vert{} e.account \vert{}\vert{} "")}${isT ? ` → ${esc(e.toAccountName || "")}` : ""}</span>${e.reference ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">#${esc(e.reference)}</span>` : ""}</div>${e.note ? `<p class="text-xs text-slate-500 truncate">${esc(e.note)}</p>` : ""}</div></div><div class="flex items-center gap-1 shrink-0"><span class="font-bold text-sm mr-1 ${isT ? "text-sky-600" : isC ? "text-[#0d8a63]" : "text-[#e11d48]"}">${isT ? "⇄ " : isC ? "+" : "-"}${fmtBDT(e.amount)}</span><button onclick="duplicateEntry('${esc(e.id)}')" class="p-1.5 text-xs no-print">⧉</button><button onclick="startEditEntry('${esc(e.id)}')" class="p-1.5 text-xs no-print">✎</button><button onclick="deleteEntry('${esc(e.id)}')" class="p-1.5 text-xs text-rose-600 no-print">🗑</button></div></div>`;
+      }).join("") || `<div class="p-8 text-center text-sm text-slate-500">কোনো এন্ট্রি নেই</div>`;
+      document.getElementById("paginationBar").classList.toggle("hidden", list.length <= visibleLimit);
+      document.getElementById("paginationInfo").textContent = `${toLocal(sliced.length)} /${toLocal(list.length)}`;
+    }
+    window.toggleSel = (id, ch) => { if (ch) selectedIds.add(id); else selectedIds.delete(id); renderFeed(); };
+
+    // Monthly & Yearly
+    ["monthSelect", "monthYearSelect"].forEach((id) => document.getElementById(id).addEventListener("change", renderMonthly));
+    function renderMonthly() {
+      const ym = `${document.getElementById("monthYearSelect").value}-${document.getElementById("monthSelect").value}`;
+      const list = entries.filter((e) => (e.date || "").startsWith(ym));
+      const c = list.filter((e) => e.type === "credit").reduce((s, e) => s + +e.amount, 0), d = list.filter((e) => e.type === "debit").reduce((s, e) => s + +e.amount, 0);
+      document.getElementById("mCredit").textContent = fmtBDT(c); document.getElementById("mDebit").textContent = fmtBDT(d); document.getElementById("mNet").textContent = fmtBDT(c - d);
+      const days = new Date(+ym.slice(0, 4), +ym.slice(5, 7), 0).getDate(), dc = Array(days).fill(0), dd = Array(days).fill(0);
+      list.forEach((e) => { const i = +e.date.slice(8, 10) - 1; if (i >= 0 && i < days) { if (e.type === "credit") dc[i] += +e.amount; if (e.type === "debit") dd[i] += +e.amount; } });
+      if (dailyChart) dailyChart.destroy();
+      dailyChart = new Chart(document.getElementById("dailyInMonthChart"), { type: "bar", data: { labels: Array.from({ length: days }, (_, i) => toLocal(i + 1)), datasets: [{ label: "আয়", data: dc, backgroundColor: "#0d8a63" }, { label: "ব্যয়", data: dd, backgroundColor: "#e11d48" }] } });
+      const map = {}; list.filter((e) => e.type !== "transfer").forEach((e) => { const k = e.title || "অন্যান্য"; map[k] = map[k] || { t: e.type, n: 0, s: 0 }; map[k].n++; map[k].s += +e.amount; });
+      const cats = Object.entries(map).sort((a, b) => b[1].s - a[1].s), dcats = cats.filter(([, v]) => v.t === "debit");
+      if (donutChart) donutChart.destroy();
+      donutChart = new Chart(document.getElementById("categoryDonutChart"), { type: "doughnut", data: { labels: dcats.map(([k]) => k), datasets: [{ data: dcats.map(([, v]) => v.s), backgroundColor: ["#e11d48", "#f59e0b", "#0f2942", "#0d8a63", "#6366f1"] }] } });
+      document.getElementById("categoryTableBody").innerHTML = cats.map(([k, v]) => `<tr><td class="p-3">${esc(k)}</td><td class="p-3">${v.t === "credit" ? "আয়" : "ব্যয়"}</td><td class="p-3 text-center">${toLocal(v.n)}</td><td class="p-3 text-right font-semibold">${fmtBDT(v.s)}</td></tr>`).join("");
+    }
+    document.getElementById("yearSelect").addEventListener("change", renderYearly);
+    function renderYearly() {
+      const y = document.getElementById("yearSelect").value, list = entries.filter((e) => (e.date || "").startsWith(y + "-"));
+      const c = list.filter((e) => e.type === "credit").reduce((s, e) => s + +e.amount, 0), d = list.filter((e) => e.type === "debit").reduce((s, e) => s + +e.amount, 0);
+      document.getElementById("yCredit").textContent = fmtBDT(c); document.getElementById("yDebit").textContent = fmtBDT(d); document.getElementById("yNet").textContent = fmtBDT(c - d);
+      const mc = Array(12).fill(0), md = Array(12).fill(0); list.forEach((e) => { const i = +e.date.slice(5, 7) - 1; if (i >= 0 && i < 12) { if (e.type === "credit") mc[i] += +e.amount; if (e.type === "debit") md[i] += +e.amount; } });
+      if (yearlyChart) yearlyChart.destroy();
+      yearlyChart = new Chart(document.getElementById("yearlyChart"), { type: "bar", data: { labels: MONTH_NAMES, datasets: [{ label: "আয়", data: mc, backgroundColor: "#0d8a63" }, { label: "ব্যয়", data: md, backgroundColor: "#e11d48" }] } });
+      document.getElementById("yearlyBody").innerHTML = MONTH_NAMES.map((n, i) => `<tr><td class="p-3">${n}${toLocal(y)}</td><td class="p-3 text-right text-[#0d8a63]">${fmtBDT(mc[i])}</td><td class="p-3 text-right text-[#e11d48]">${fmtBDT(md[i])}</td><td class="p-3 text-right font-bold">${fmtBDT(mc[i] - md[i])}</td><td class="p-3 text-right"><button onclick="openM('${y}','${String(i + 1).padStart(2, "0")}')" class="text-xs px-3 py-1 rounded-lg bg-emerald-50 text-[#0d8a63] font-semibold">দেখুন →</button></td></tr>`).join("");
+    }
+    window.openM = (y, m) => { document.getElementById("monthYearSelect").value = y; document.getElementById("monthSelect").value = m; switchTab("monthly"); };
+
+    // Budgets, Goals, Dues (with partial pay) & Recurring
+    document.getElementById("addBudgetBtn").addEventListener("click", async () => { const title = prompt("বাজেটের খাত:"); const limit = parseAmt(prompt("মাসিক সীমা (৳):")); if (!title || !limit) return; budgets = [...budgets, { id: "b_" + Date.now(), title, limit }]; await setDoc(doc(db, "account_settings", "budgets_v1"), { list: budgets }, { merge: true }); renderBudgetsGoals(); });
+    document.getElementById("addGoalBtn").addEventListener("click", async () => { const name = prompt("গোলের নাম:"); const target = parseAmt(prompt("টার্গেট (৳):")); if (!name || !target) return; goals = [...goals, { id: "g_" + Date.now(), name, target, saved: 0 }]; await setDoc(doc(db, "account_settings", "goals_v1"), { list: goals }, { merge: true }); renderBudgetsGoals(); });
+    function renderBudgetsGoals() {
+      const ym = toISO(new Date()).slice(0, 7), mDeb = entries.filter((e) => e.type === "debit" && (e.date || "").startsWith(ym));
+      let tL = 0, tS = 0;
+      document.getElementById("budgetsList").innerHTML = budgets.map((b) => { const sp = mDeb.filter((e) => (e.category || e.title || "").toLowerCase().includes(b.title.toLowerCase())).reduce((s, e) => s + +e.amount, 0); tL += +b.limit; tS += sp; const p = Math.min(100, Math.round((sp / b.limit) * 100)); return `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border space-y-1.5"><div class="flex justify-between text-xs font-semibold"><span>${esc(b.title)}</span><span>${fmtBDT(sp)} /${fmtBDT(b.limit)}</span></div><div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full ${sp > b.limit ? "bg-rose-600" : "bg-[#0d8a63]"}" style="width:${p}%"></div></div></div>`; }).join("") || `<div class="text-xs text-slate-500">বাজেট নেই</div>`;
+      document.getElementById("overallBudgetCard").innerHTML = `<div class="flex justify-between text-xs font-bold"><span>মোট বাজেট (${toLocal(ym)})</span><span>${fmtBDT(tS)} /${fmtBDT(tL)}</span></div>`;
+      document.getElementById("goalsList").innerHTML = goals.map((g) => { const p = Math.min(100, Math.round((+g.saved / g.target) * 100)); return `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border space-y-1.5"><div class="flex justify-between text-xs font-semibold"><span>${esc(g.name)}</span><span>${fmtBDT(g.saved)} /${fmtBDT(g.target)}</span></div><div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-[#0d8a63]" style="width:${p}%"></div></div><button onclick="depGoal('${esc(g.id)}',1000)" class="text-[11px] px-2 py-0.5 rounded bg-emerald-50 text-[#0d8a63] font-semibold">+1K জমা</button></div>`; }).join("") || `<div class="text-xs text-slate-500">গোল নেই</div>`;
+    }
+    window.depGoal = async (id, d) => { goals = goals.map((g) => (g.id === id ? { ...g, saved: +g.saved + d } : g)); await setDoc(doc(db, "account_settings", "goals_v1"), { list: goals }, { merge: true }); renderBudgetsGoals(); };
+
+    document.getElementById("addDueBtn").addEventListener("click", async () => { const party = prompt("ব্যক্তি/প্রতিষ্ঠান:"); const amount = parseAmt(prompt("পরিমাণ (৳):")); if (!party || !amount) return; const kind = confirm("OK = পাওনা (পাবো), Cancel = দেনা (দেবো)") ? "receivable" : "payable"; dues = [{ id: "d_" + Date.now(), party, amount, kind, settled: false }, ...dues]; await setDoc(doc(db, "account_settings", "dues_v1"), { list: dues }, { merge: true }); renderDuesRec(); });
+    window.payDue = async (id) => {
+      const d = dues.find((x) => x.id === id); if (!d || d.settled) return;
+      const amt = parseAmt(prompt(`কত টাকা পরিশোধ/আদায় (বাকি ${fmtRaw(d.amount)}):`, String(d.amount)));
+      if (Number.isNaN(amt) || amt <= 0) return;
+      const acc = accounts[0] || { id: "cash", name: "ক্যাশ" };
+      await addDoc(collection(db, "hisab_entries"), { type: d.kind === "receivable" ? "credit" : "debit", date: toISO(new Date()), title: `${d.party} (${d.kind === "receivable" ? "পাওনা আদায়" : "দেনা পরিশোধ"})`, amount: Math.min(amt, d.amount), account: acc.id, accountName: acc.name, addedBy: auth.currentUser?.email || "", createdAt: Date.now() });
+      const rem = Number(d.amount) - amt;
+      dues = dues.map((x) => (x.id === id ? { ...x, amount: Math.max(0, rem), settled: rem <= 0 } : x));
+      await setDoc(doc(db, "account_settings", "dues_v1"), { list: dues }, { merge: true }); renderDuesRec(); toast("হিসাবে যোগ হয়েছে");
+    };
+    document.getElementById("addRecurringBtn").addEventListener("click", async () => { const title = prompt("টেমপ্লেটের নাম:"); const amount = parseAmt(prompt("পরিমাণ (৳):")); if (!title || !amount) return; recurring = [...recurring, { id: "r_" + Date.now(), title, amount, type: "debit", nextDate: toISO(new Date()) }]; await setDoc(doc(db, "account_settings", "recurring_v1"), { list: recurring }, { merge: true }); renderDuesRec(); });
+    window.postRec = async (id) => { const r = recurring.find((x) => x.id === id); if (!r) return; const acc = accounts[0] || { id: "cash", name: "ক্যাশ" }; await addDoc(collection(db, "hisab_entries"), { type: r.type || "debit", date: toISO(new Date()), title: r.title, amount: r.amount, account: acc.id, accountName: acc.name, addedBy: auth.currentUser?.email || "", createdAt: Date.now() }); toast("এন্ট্রি হয়েছে"); };
+    function renderDuesRec() {
+      const rec = dues.filter((d) => !d.settled && d.kind === "receivable").reduce((s, d) => s + +d.amount, 0), pay = dues.filter((d) => !d.settled && d.kind === "payable").reduce((s, d) => s + +d.amount, 0);
+      document.getElementById("dueRecTotal").textContent = fmtBDT(rec); document.getElementById("duePayTotal").textContent = fmtBDT(pay); document.getElementById("dueNetTotal").textContent = fmtBDT(rec - pay);
+      document.getElementById("duesList").innerHTML = dues.map((d) => `<div
