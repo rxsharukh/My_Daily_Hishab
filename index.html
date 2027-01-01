@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>আমার হিসাব ড্যাশবোর্ড — দৈনিক আয়-ব্যয় ট্র্যাকার</title>
+  <title>আমার হিসাব ড্যাশবোর্ড — অ্যাকাউন্টিং ও আয়-ব্যয় ট্র্যাকার</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: "class" };
@@ -143,19 +143,17 @@
 
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex items-center justify-between">
         <div>
-          <div class="text-xs text-slate-500 dark:text-slate-400">এই মাসের লেনদেন</div>
-          <div id="kpiCount" class="text-2xl font-bold text-[#3730a3] dark:text-indigo-400 mt-1">০ টি</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">দেনাদার / পাওনাদার</div>
+          <div id="kpiPartyNet" class="text-2xl font-bold text-[#0284c7] dark:text-sky-400 mt-1">৳০</div>
+          <div id="kpiPartySub" class="text-[11px] text-slate-500 mt-0.5">পাবো: ৳০ • দেবো: ৳০</div>
         </div>
-        <div class="w-11 h-11 rounded-xl bg-[#eef2ff] dark:bg-indigo-500/15 text-[#3730a3] dark:text-indigo-300 flex items-center justify-center">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2.5-6 5 12 2.5-6H21" />
-          </svg>
-        </div>
+        <div class="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-300 flex items-center justify-center font-bold">⇄</div>
       </div>
     </section>
 
     <nav class="flex flex-wrap gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1.5 rounded-2xl w-fit shadow-sm">
       <button data-tab="daily" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-[#0f2942] text-white">দৈনিক এন্ট্রি</button>
+      <button data-tab="parties" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">দেনাদার / পাওনাদার</button>
       <button data-tab="monthly" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">মাসিক সামারি</button>
       <button data-tab="yearly" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">বার্ষিক সামারি</button>
     </nav>
@@ -225,7 +223,7 @@
         <div>
           <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">আয়/ব্যয় বা ট্রান্সফারের নাম *</label>
           <input id="titleInput" list="customNamesList" type="text" required
-            placeholder="যেমন: ব্যাংক থেকে উত্তোলন, ক্যাশে জমা, বাজার খরচ"
+            placeholder="যেমন: ধার দেওয়া, ধার ফেরত, ব্যাংক থেকে উত্তোলন"
             class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
           <datalist id="customNamesList"></datalist>
         </div>
@@ -239,7 +237,7 @@
 
         <div>
           <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">নোট / বিবরণ (ঐচ্ছিক)</label>
-          <textarea id="noteInput" rows="2" placeholder="ব্যাংক হিসাব নং, ট্রান্সফার রেফারেন্স বা বিবরণ..."
+          <textarea id="noteInput" rows="2" placeholder="ব্যক্তির নাম, ব্যাংক হিসাব নং বা রেফারেন্স..."
             class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
         </div>
 
@@ -280,12 +278,44 @@
       </div>
     </section>
 
+    <section id="tab-parties" class="hidden space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+          <div class="text-xs text-slate-500">মোট পাবো (দেনাদার / Receivable)</div>
+          <div id="partyReceivableTotal" class="text-2xl font-bold text-[#0d8a63] mt-1">৳০</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+          <div class="text-xs text-slate-500">মোট দেবো (পাওনাদার / Payable)</div>
+          <div id="partyPayableTotal" class="text-2xl font-bold text-[#e11d48] mt-1">৳০</div>
+        </div>
+        <div class="bg-[#0f2942] text-white rounded-2xl p-4 shadow-sm">
+          <div class="text-xs text-slate-300">নেট দেনাদার/পাওনাদার স্থিতি</div>
+          <div id="partyNetTotal" class="text-2xl font-bold mt-1">৳০</div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-base">দেনাদার / পাওনাদার লেজার</h2>
+            <p class="text-xs text-slate-500">অ্যাকাউন্ট ম্যানেজারে "দেনাদার / পাওনাদার" ধরণের অ্যাকাউন্ট যোগ করলে এখানে তালিকা দেখাবে</p>
+          </div>
+          <button id="openAccountsFromPartiesBtn" type="button" class="text-xs px-3 py-2 rounded-xl bg-[#0f2942] text-white font-semibold">+ নতুন দেনাদার/পাওনাদার যোগ করুন</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-slate-500">
+              <tr><th class="p-3">নাম / হিসাব</th><th class="p-3">মোবাইল / নং</th><th class="p-3">অবস্থা</th><th class="p-3 text-right">বর্তমান স্থিতি (৳)</th></tr>
+            </thead>
+            <tbody id="partyLedgerBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section id="tab-monthly" class="hidden space-y-5">
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2 font-bold text-base">
-          <span>📅</span>
-          <span>মাসিক হিসাব বিশ্লেষণ</span>
-        </div>
+        <div class="flex items-center gap-2 font-bold text-base"><span>📅</span><span>মাসিক হিসাব বিশ্লেষণ</span></div>
         <div class="flex items-center gap-2">
           <select id="monthSelect" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm">
             <option value="01">জানুয়ারি</option><option value="02">ফেব্রুয়ারি</option><option value="03">মার্চ</option>
@@ -389,7 +419,7 @@
         <div class="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">অ্যাকাউন্ট তালিকা (শুধু ⋮⋮ ধরে ড্র্যাগ করুন)</span>
-            <button id="addAccountRowBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 font-semibold">+ নতুন ব্যাংক / ওয়ালেট যোগ করুন</button>
+            <button id="addAccountRowBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 font-semibold">+ নতুন ব্যাংক / ওয়ালেট / দেনাদার যোগ করুন</button>
           </div>
           <div id="accountEditorsList" class="space-y-2.5"></div>
         </div>
@@ -449,9 +479,11 @@
       { id: "bank_1", name: "ব্যাংক ১", kind: "bank", accountNumber: "", opening: 0 },
       { id: "bkash", name: "বিকাশ", kind: "bkash", accountNumber: "", opening: 0 },
       { id: "nagad", name: "নগদ", kind: "nagad", accountNumber: "", opening: 0 },
-      { id: "rocket", name: "রকেট", kind: "rocket", accountNumber: "", opening: 0 }
+      { id: "rocket", name: "রকেট", kind: "rocket", accountNumber: "", opening: 0 },
+      { id: "party_ledger", name: "দেনাদার / পাওনাদার", kind: "party", accountNumber: "", opening: 0 }
     ];
 
+    const KIND_LABELS = { cash: "ক্যাশ", bank: "ব্যাংক", bkash: "বিকাশ", nagad: "নগদ", rocket: "রকেট", party: "দেনাদার / পাওনাদার" };
     const BN_MONTHS_SHORT = ["জানু", "ফেব্রু", "মার্চ", "এপ্রি", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টে", "অক্টো", "নভে", "ডিসে"];
     const MONTH_NAMES = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
     const BN_DAYS = ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি"];
@@ -532,11 +564,13 @@
           ? "tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-[#0f2942] text-white"
           : "tab-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
       });
-      ["daily", "monthly", "yearly"].forEach((t) => document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName));
+      ["daily", "parties", "monthly", "yearly"].forEach((t) => document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName));
+      if (tabName === "parties") renderPartyLedger();
       if (tabName === "monthly") renderMonthly();
       if (tabName === "yearly") renderYearly();
     };
     document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    document.getElementById("openAccountsFromPartiesBtn").addEventListener("click", () => openAccounts("party"));
 
     const loginScreen = document.getElementById("loginScreen");
     const appScreen = document.getElementById("appScreen");
@@ -612,6 +646,7 @@
         renderAccountSelect(true);
         renderTransferSelects();
         renderKPIs();
+        renderPartyLedger();
         if (!document.getElementById("accountsModal").classList.contains("hidden")) renderAccountsModal();
       });
     }
@@ -667,7 +702,7 @@
       if (prevFrom && list.some((a) => a.id === prevFrom)) fromEl.value = prevFrom;
       else if (list.length) fromEl.value = list[0].id;
       if (prevTo && list.some((a) => a.id === prevTo)) toEl.value = prevTo;
-      else if (list.length > 1) toEl.value = list[1].id;
+      else if (list.length > 1) toEl.value = list[list.length - 1].id;
       updateTransferHints();
     }
 
@@ -727,7 +762,8 @@
         }
         const fromAcc = listWithBal.find((a) => a.id === fromId);
         const toAcc = listWithBal.find((a) => a.id === toId);
-        if (amount > (fromAcc?.current || 0)) {
+        const allowsNegative = fromAcc?.kind === "party" || toAcc?.kind === "party";
+        if (!allowsNegative && amount > (fromAcc?.current || 0)) {
           formError.textContent = `অপর্যাপ্ত ব্যালেন্স! "${fromAcc?.name || "অ্যাকাউন্ট"}"-এ বর্তমানে ${formatBDT(fromAcc?.current || 0)} আছে।`;
           formError.classList.remove("hidden");
           return;
@@ -744,21 +780,17 @@
         };
       } else {
         const accId = document.getElementById("accountInput").value;
-        if (type === "debit") {
-          const acc = listWithBal.find((a) => a.id === accId);
-          const available = acc ? acc.current : 0;
-          if (amount > available) {
-            formError.textContent = `অপর্যাপ্ত ব্যালেন্স! "${acc?.name || "অ্যাকাউন্ট"}"-এ বর্তমানে ${formatBDT(available)} আছে।`;
-            formError.classList.remove("hidden");
-            return;
-          }
+        const acc = listWithBal.find((a) => a.id === accId);
+        if (type === "debit" && acc?.kind !== "party" && amount > (acc?.current || 0)) {
+          formError.textContent = `অপর্যাপ্ত ব্যালেন্স! "${acc?.name || "অ্যাকাউন্ট"}"-এ বর্তমানে ${formatBDT(acc?.current || 0)} আছে।`;
+          formError.classList.remove("hidden");
+          return;
         }
-        const accObj = accounts.find((a) => a.id === accId) || { name: "ক্যাশ", accountNumber: "" };
         payload = {
           ...payload,
           account: accId,
-          accountName: accObj.name,
-          accountNumber: accObj.accountNumber || "",
+          accountName: acc?.name || "ক্যাশ",
+          accountNumber: acc?.accountNumber || "",
           fromAccount: "",
           fromAccountName: "",
           toAccount: "",
@@ -821,7 +853,7 @@
       document.getElementById("noteInput").value = "";
     });
 
-    // Shared Confirm Modal (Entries + Accounts)
+    // Shared Confirm Modal (Entries & Accounts)
     const deleteConfirmModal = document.getElementById("deleteConfirmModal");
     const deleteConfirmTitle = document.getElementById("deleteConfirmTitle");
     const deleteConfirmDetails = document.getElementById("deleteConfirmDetails");
@@ -874,14 +906,17 @@
     let draftAccounts = [];
     let draggedAccountIdx = null;
 
-    const openAccounts = () => {
+    const openAccounts = (presetKind = null) => {
       draftAccounts = structuredClone(accounts).map((a) => ({ ...a, openingRaw: String(a.opening ?? 0) }));
+      if (presetKind === "party") {
+        draftAccounts.push({ id: "party_" + Date.now(), name: "নতুন দেনাদার / পাওনাদার", kind: "party", accountNumber: "", opening: 0, openingRaw: "0" });
+      }
       renderAccountsModal();
       accountsModal.classList.remove("hidden");
     };
     const closeAccounts = () => accountsModal.classList.add("hidden");
-    document.getElementById("balanceCardBtn").addEventListener("click", openAccounts);
-    document.getElementById("openAccountsBtn").addEventListener("click", openAccounts);
+    document.getElementById("balanceCardBtn").addEventListener("click", () => openAccounts());
+    document.getElementById("openAccountsBtn").addEventListener("click", () => openAccounts());
     document.getElementById("closeAccountsBtn").addEventListener("click", closeAccounts);
     accountsModal.addEventListener("click", (e) => {
       if (e.target === accountsModal) closeAccounts();
@@ -898,7 +933,7 @@
         <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold">${toBnDigits(idx + 1)}. ${a.name}</span>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700">${a.kind}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700">${KIND_LABELS[a.kind] || a.kind}</span>
           </div>
           <div class="text-xl font-bold text-[#0f2942] dark:text-emerald-300 mt-1">${formatBDT(a.current)}</div>
           <div class="text-[11px] text-slate-500 mt-0.5">শুরু: ${formatBDT(a.opening)}${a.accountNumber ? ` • হিসাব নং: ${a.accountNumber}` : ""}</div>
@@ -929,6 +964,7 @@
             <option value="bkash" ${a.kind === "bkash" ? "selected" : ""}>বিকাশ</option>
             <option value="nagad" ${a.kind === "nagad" ? "selected" : ""}>নগদ</option>
             <option value="rocket" ${a.kind === "rocket" ? "selected" : ""}>রকেট</option>
+            <option value="party" ${a.kind === "party" ? "selected" : ""}>দেনাদার / পাওনাদার</option>
           </select>
           <input data-idx="${idx}" data-field="accountNumber" value="${escapeAttr(a.accountNumber || "")}" placeholder="হিসাব নং / মোবাইল"
             class="acc-field sm:col-span-2 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs select-text" />
@@ -1028,6 +1064,7 @@
       renderAccountSelect(true);
       renderTransferSelects();
       renderKPIs();
+      renderPartyLedger();
       renderAccountsModal();
     });
 
@@ -1063,6 +1100,7 @@
       if (selectedUser !== "all" && !users.includes(selectedUser)) selectedUser = "all";
       userFilterSelect.innerHTML = `<option value="all">সকল ইউজার (মোট হিসাব)</option>` + users.map((u) => `<option value="${u}" ${u === selectedUser ? "selected" : ""}>${u}</option>`).join("");
       renderAccountSelect(false); renderTransferSelects(); renderKPIs(); renderFeed();
+      if (!document.getElementById("tab-parties").classList.contains("hidden")) renderPartyLedger();
       if (!document.getElementById("tab-monthly").classList.contains("hidden")) renderMonthly();
       if (!document.getElementById("tab-yearly").classList.contains("hidden")) renderYearly();
     }
@@ -1071,14 +1109,48 @@
       const base = getUserEntries();
       const credit = base.filter((e) => e.type === "credit").reduce((s, e) => s + Number(e.amount || 0), 0);
       const debit = base.filter((e) => e.type === "debit").reduce((s, e) => s + Number(e.amount || 0), 0);
+      const computedAccounts = computeAccountsWithBalance();
       const openingSum = selectedUser === "all" ? accounts.reduce((s, a) => s + Number(a.opening || 0), 0) : 0;
       const currentYM = toISO(new Date()).slice(0, 7);
       const monthCount = base.filter((e) => (e.date || "").startsWith(currentYM)).length;
+
+      const partyAccounts = computedAccounts.filter((a) => a.kind === "party");
+      const receivable = partyAccounts.filter((a) => a.current > 0).reduce((s, a) => s + a.current, 0);
+      const payable = partyAccounts.filter((a) => a.current < 0).reduce((s, a) => s + Math.abs(a.current), 0);
+      const partyNet = receivable - payable;
+
       document.getElementById("kpiCredit").textContent = formatBDT(credit);
       document.getElementById("kpiDebit").textContent = formatBDT(debit);
       document.getElementById("kpiBalance").textContent = formatBDT(openingSum + credit - debit);
-      document.getElementById("kpiCount").textContent = `${toBnDigits(monthCount)} টি`;
+      document.getElementById("kpiPartyNet").textContent = `${partyNet >= 0 ? "+" : "-"}${formatBDT(Math.abs(partyNet))}`;
+      document.getElementById("kpiPartySub").textContent = `পাবো: ${formatBDT(receivable)} • দেবো: ${formatBDT(payable)} • ${toBnDigits(monthCount)} টি`;
       document.getElementById("customNamesList").innerHTML = [...new Set(base.map((e) => e.title).filter(Boolean))].map((n) => `<option value="${n}">`).join("");
+    }
+
+    function renderPartyLedger() {
+      const parties = computeAccountsWithBalance().filter((a) => a.kind === "party");
+      const receivable = parties.filter((a) => a.current > 0).reduce((s, a) => s + a.current, 0);
+      const payable = parties.filter((a) => a.current < 0).reduce((s, a) => s + Math.abs(a.current), 0);
+      const net = receivable - payable;
+      document.getElementById("partyReceivableTotal").textContent = formatBDT(receivable);
+      document.getElementById("partyPayableTotal").textContent = formatBDT(payable);
+      document.getElementById("partyNetTotal").textContent = `${net >= 0 ? "+" : "-"}${formatBDT(Math.abs(net))}`;
+
+      document.getElementById("partyLedgerBody").innerHTML = parties.map((p) => {
+        const isRec = p.current > 0;
+        const isPay = p.current < 0;
+        const statusText = isRec ? "পাবো (দেনাদার)" : isPay ? "দেবো (পাওনাদার)" : "সমান / বকেয়া নেই";
+        const badgeClass = isRec ? "bg-emerald-100 text-emerald-700" : isPay ? "bg-rose-100 text-rose-700" : "bg-slate-100 text-slate-600";
+        const amtClass = isRec ? "text-[#0d8a63]" : isPay ? "text-[#e11d48]" : "text-slate-600";
+        return `
+          <tr>
+            <td class="p-3 font-semibold">${p.name}</td>
+            <td class="p-3 text-slate-500">${p.accountNumber || "—"}</td>
+            <td class="p-3"><span class="text-xs px-2 py-0.5 rounded-full ${badgeClass}">${statusText}</span></td>
+            <td class="p-3 text-right font-bold ${amtClass}">${p.current >= 0 ? "+" : "-"}${formatBDT(Math.abs(p.current))}</td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="4" class="p-6 text-center text-slate-400">কোনো দেনাদার / পাওনাদার অ্যাকাউন্ট নেই</td></tr>`;
     }
 
     function renderFeed() {
@@ -1097,17 +1169,11 @@
           ? `${fromAcc?.name || e.fromAccountName || e.accountName || "অ্যাকাউন্ট"} → ${toAcc?.name || e.toAccountName || "অ্যাকাউন্ট"}`
           : `${fromAcc?.name || e.accountName || "ক্যাশ"}${e.accountNumber ? ` • ${e.accountNumber}` : ""}`;
 
-        const badgeClass = isTransfer
-          ? "bg-sky-100 text-sky-700"
-          : isCredit ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700";
+        const badgeClass = isTransfer ? "bg-sky-100 text-sky-700" : isCredit ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700";
         const badgeText = isTransfer ? "ট্রান্সফার" : isCredit ? "ক্রেডিট" : "খরচ";
-        const amtClass = isTransfer
-          ? "text-sky-600 dark:text-sky-400"
-          : isCredit ? "text-[#0d8a63] dark:text-emerald-400" : "text-[#e11d48] dark:text-rose-400";
+        const amtClass = isTransfer ? "text-sky-600 dark:text-sky-400" : isCredit ? "text-[#0d8a63] dark:text-emerald-400" : "text-[#e11d48] dark:text-rose-400";
         const amtPrefix = isTransfer ? "⇄ " : isCredit ? "+" : "-";
-        const boxClass = isTransfer
-          ? "bg-sky-50 border-sky-200/80 dark:bg-sky-500/10"
-          : isCredit ? "bg-emerald-50 border-emerald-200/80 dark:bg-emerald-500/10" : "bg-rose-50 border-rose-200/80 dark:bg-rose-500/10";
+        const boxClass = isTransfer ? "bg-sky-50 border-sky-200/80 dark:bg-sky-500/10" : isCredit ? "bg-emerald-50 border-emerald-200/80 dark:bg-emerald-500/10" : "bg-rose-50 border-rose-200/80 dark:bg-rose-500/10";
 
         return `
           <div class="p-4 flex items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
@@ -1187,15 +1253,8 @@
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
       const rows = [["Date", "Type", "FromAccount", "ToAccount", "AccountNumber", "Title", "Note", "Amount", "AddedBy"]];
       getDateRangeEntries(getUserEntries()).forEach((e) => rows.push([
-        e.date,
-        e.type,
-        e.fromAccountName || e.accountName || e.account || "cash",
-        e.toAccountName || e.toAccount || "",
-        e.accountNumber || "",
-        e.title,
-        e.note || "",
-        e.amount,
-        e.addedBy || ""
+        e.date, e.type, e.fromAccountName || e.accountName || e.account || "cash",
+        e.toAccountName || e.toAccount || "", e.accountNumber || "", e.title, e.note || "", e.amount, e.addedBy || ""
       ]));
       const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
