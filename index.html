@@ -379,7 +379,7 @@
       <div class="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-5 py-3.5 shrink-0 bg-white dark:bg-slate-900">
         <div>
           <h3 class="font-bold text-lg">অ্যাকাউন্ট ব্যালেন্স ও হিসাব নং ম্যানেজার</h3>
-          <p class="text-xs text-slate-500">ড্র্যাগ করে সিরিয়াল সাজান; ১নং অ্যাকাউন্ট ডিফল্ট হিসেবে থাকবে</p>
+          <p class="text-xs text-slate-500">⋮⋮ ধরে ড্র্যাগ করে সিরিয়াল সাজান; ইনপুট বক্সে স্বাভাবিকভাবে সিলেক্ট ও টাইপ করুন</p>
         </div>
         <button id="closeAccountsBtn" type="button" aria-label="বন্ধ করুন"
           class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 dark:bg-slate-800 text-base font-bold flex items-center justify-center shrink-0">✕</button>
@@ -388,7 +388,7 @@
         <div id="accountCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
         <div class="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">অ্যাকাউন্ট তালিকা (⋮⋮ ধরে ড্র্যাগ করে সিরিয়াল বদলান)</span>
+            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">অ্যাকাউন্ট তালিকা (শুধু ⋮⋮ ধরে ড্র্যাগ করুন)</span>
             <button id="addAccountRowBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 font-semibold">+ নতুন ব্যাংক / ওয়ালেট যোগ করুন</button>
           </div>
           <div id="accountEditorsList" class="space-y-2.5"></div>
@@ -869,13 +869,13 @@
       if (action) await action();
     });
 
-    // Accounts Modal + Drag & Drop Serial
+    // Accounts Modal + Handle-only Drag & Drop Serial
     const accountsModal = document.getElementById("accountsModal");
     let draftAccounts = [];
     let draggedAccountIdx = null;
 
     const openAccounts = () => {
-      draftAccounts = structuredClone(accounts);
+      draftAccounts = structuredClone(accounts).map((a) => ({ ...a, openingRaw: String(a.opening ?? 0) }));
       renderAccountsModal();
       accountsModal.classList.remove("hidden");
     };
@@ -888,7 +888,7 @@
     });
 
     document.getElementById("addAccountRowBtn").addEventListener("click", () => {
-      draftAccounts.push({ id: "acc_" + Date.now(), name: "নতুন ব্যাংক", kind: "bank", accountNumber: "", opening: 0 });
+      draftAccounts.push({ id: "acc_" + Date.now(), name: "নতুন ব্যাংক", kind: "bank", accountNumber: "", opening: 0, openingRaw: "0" });
       renderAccountEditors();
     });
 
@@ -907,26 +907,35 @@
       renderAccountEditors();
     }
 
+    const escapeAttr = (v = "") => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
     function renderAccountEditors() {
       const listEl = document.getElementById("accountEditorsList");
       listEl.innerHTML = draftAccounts.map((a, idx) => `
-        <div draggable="true" data-row-idx="${idx}"
-          class="acc-row grid grid-cols-1 sm:grid-cols-12 gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 items-center transition cursor-move">
-          <div class="sm:col-span-1 flex items-center gap-1 text-xs font-semibold text-slate-500 select-none" title="ড্র্যাগ করে সিরিয়াল বদলান">
+        <div data-row-idx="${idx}"
+          class="acc-row grid grid-cols-1 sm:grid-cols-12 gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 items-center transition">
+          <div draggable="true" data-handle-idx="${idx}"
+            class="acc-drag-handle sm:col-span-1 flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-emerald-600 select-none cursor-grab active:cursor-grabbing py-1 px-1 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-700"
+            title="ধরে ড্র্যাগ করে সিরিয়াল বদলান">
             <span>⋮⋮</span>
             <span>${toBnDigits(idx + 1)}</span>
           </div>
-          <input data-idx="${idx}" data-field="name" value="${a.name || ""}" placeholder="নাম" class="acc-field sm:col-span-3 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" />
-          <select data-idx="${idx}" data-field="kind" class="acc-field sm:col-span-2 px-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs">
+          <input data-idx="${idx}" data-field="name" value="${escapeAttr(a.name || "")}" placeholder="নাম"
+            class="acc-field sm:col-span-3 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs select-text" />
+          <select data-idx="${idx}" data-field="kind"
+            class="acc-field sm:col-span-2 px-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs">
             <option value="cash" ${a.kind === "cash" ? "selected" : ""}>ক্যাশ</option>
             <option value="bank" ${a.kind === "bank" ? "selected" : ""}>ব্যাংক</option>
             <option value="bkash" ${a.kind === "bkash" ? "selected" : ""}>বিকাশ</option>
             <option value="nagad" ${a.kind === "nagad" ? "selected" : ""}>নগদ</option>
             <option value="rocket" ${a.kind === "rocket" ? "selected" : ""}>রকেট</option>
           </select>
-          <input data-idx="${idx}" data-field="accountNumber" value="${a.accountNumber || ""}" placeholder="হিসাব নং / মোবাইল" class="acc-field sm:col-span-2 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" />
-          <input data-idx="${idx}" data-field="opening" value="${a.opening || 0}" placeholder="শুরুর ব্যালেন্স" class="acc-field sm:col-span-3 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs" />
-          <button type="button" onclick="removeDraftAccount(${idx})" title="অ্যাকাউন্ট ডিলিট" class="sm:col-span-1 text-xs py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">✕</button>
+          <input data-idx="${idx}" data-field="accountNumber" value="${escapeAttr(a.accountNumber || "")}" placeholder="হিসাব নং / মোবাইল"
+            class="acc-field sm:col-span-2 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs select-text" />
+          <input data-idx="${idx}" data-field="opening" type="text" inputmode="decimal" value="${escapeAttr(a.openingRaw ?? a.opening ?? 0)}" placeholder="শুরুর ব্যালেন্স"
+            class="acc-field sm:col-span-3 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs select-text" />
+          <button type="button" onclick="removeDraftAccount(${idx})" title="অ্যাকাউন্ট ডিলিট"
+            class="sm:col-span-1 text-xs py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">✕</button>
         </div>
       `).join("");
 
@@ -934,17 +943,35 @@
         el.addEventListener("input", (e) => {
           const idx = Number(e.target.dataset.idx);
           const field = e.target.dataset.field;
-          draftAccounts[idx][field] = field === "opening" ? (parseAmount(e.target.value) || 0) : e.target.value.trim();
+          if (field === "opening") {
+            draftAccounts[idx].openingRaw = e.target.value;
+            const parsed = parseAmount(e.target.value);
+            if (!Number.isNaN(parsed)) draftAccounts[idx].opening = parsed;
+          } else {
+            draftAccounts[idx][field] = e.target.value;
+          }
+        });
+      });
+
+      document.querySelectorAll(".acc-drag-handle").forEach((handle) => {
+        handle.addEventListener("dragstart", (e) => {
+          draggedAccountIdx = Number(handle.dataset.handleIdx);
+          const row = handle.closest(".acc-row");
+          if (row) row.classList.add("opacity-60", "ring-2", "ring-emerald-500");
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", String(draggedAccountIdx));
+          }
+        });
+        handle.addEventListener("dragend", () => {
+          draggedAccountIdx = null;
+          document.querySelectorAll(".acc-row").forEach((r) => r.classList.remove("opacity-60", "ring-2", "ring-emerald-500", "border-emerald-500"));
         });
       });
 
       document.querySelectorAll(".acc-row").forEach((row) => {
-        row.addEventListener("dragstart", (e) => {
-          draggedAccountIdx = Number(row.dataset.rowIdx);
-          row.classList.add("opacity-60", "ring-2", "ring-emerald-500");
-          if (e.dataTransfer) e.dataTransfer.effectAllowed = "move";
-        });
         row.addEventListener("dragover", (e) => {
+          if (draggedAccountIdx === null) return;
           e.preventDefault();
           row.classList.add("border-emerald-500");
         });
@@ -952,18 +979,15 @@
           row.classList.remove("border-emerald-500");
         });
         row.addEventListener("drop", (e) => {
+          if (draggedAccountIdx === null) return;
           e.preventDefault();
           const targetIdx = Number(row.dataset.rowIdx);
           row.classList.remove("border-emerald-500");
-          if (draggedAccountIdx === null || draggedAccountIdx === targetIdx) return;
+          if (draggedAccountIdx === targetIdx) return;
           const [moved] = draftAccounts.splice(draggedAccountIdx, 1);
           draftAccounts.splice(targetIdx, 0, moved);
           draggedAccountIdx = null;
           renderAccountEditors();
-        });
-        row.addEventListener("dragend", () => {
-          draggedAccountIdx = null;
-          document.querySelectorAll(".acc-row").forEach((r) => r.classList.remove("opacity-60", "ring-2", "ring-emerald-500", "border-emerald-500"));
         });
       });
     }
@@ -984,16 +1008,22 @@
     };
 
     document.getElementById("saveAccountsBtn").addEventListener("click", async () => {
-      const clean = draftAccounts.filter((a) => a.name).map((a, order) => ({
-        id: a.id || "acc_" + Date.now() + "_" + order,
-        order,
-        name: a.name,
-        kind: a.kind || "bank",
-        accountNumber: a.accountNumber || "",
-        opening: Number(a.opening || 0)
-      }));
+      const clean = draftAccounts
+        .map((a, order) => {
+          const parsedOpening = parseAmount(a.openingRaw ?? a.opening ?? 0);
+          return {
+            id: a.id || "acc_" + Date.now() + "_" + order,
+            order,
+            name: String(a.name || "").trim(),
+            kind: a.kind || "bank",
+            accountNumber: String(a.accountNumber || "").trim(),
+            opening: Number.isNaN(parsedOpening) ? Number(a.opening || 0) : parsedOpening
+          };
+        })
+        .filter((a) => a.name);
       if (!clean.length) return;
       accounts = clean;
+      draftAccounts = structuredClone(accounts).map((a) => ({ ...a, openingRaw: String(a.opening ?? 0) }));
       await setDoc(doc(db, "account_settings", "accounts_v2"), { list: accounts }, { merge: true });
       renderAccountSelect(true);
       renderTransferSelects();
