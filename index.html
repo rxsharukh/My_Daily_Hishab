@@ -171,14 +171,18 @@
 
         <div>
           <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">লেনদেনের ধরণ</label>
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid grid-cols-3 gap-2">
             <button type="button" id="typeCreditBtn"
-              class="py-2.5 rounded-xl text-sm font-semibold bg-[#0d8a63] text-white border border-[#0d8a63]">
-              ক্রেডিট (আয় / লোন)
+              class="py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#0d8a63] text-white border border-[#0d8a63]">
+              ক্রেডিট (আয়)
             </button>
             <button type="button" id="typeDebitBtn"
-              class="py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+              class="py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
               খরচ (ব্যয়)
+            </button>
+            <button type="button" id="typeTransferBtn"
+              class="py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+              ট্রান্সফার
             </button>
           </div>
           <input type="hidden" id="typeInput" value="credit" />
@@ -195,7 +199,7 @@
             </div>
           </div>
 
-          <div>
+          <div id="singleAccountWrap">
             <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">অ্যাকাউন্ট *</label>
             <select id="accountInput"
               class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></select>
@@ -203,10 +207,25 @@
           </div>
         </div>
 
+        <div id="transferAccountsWrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-sky-50/70 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/25">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">কোন অ্যাকাউন্ট থেকে *</label>
+            <select id="fromAccountInput"
+              class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm"></select>
+            <div id="fromAccountHint" class="text-[11px] text-slate-500 mt-1"></div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">কোন অ্যাকাউন্টে যাবে *</label>
+            <select id="toAccountInput"
+              class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm"></select>
+            <div id="toAccountHint" class="text-[11px] text-slate-500 mt-1"></div>
+          </div>
+        </div>
+
         <div>
-          <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">আয়/ব্যয়ের কাস্টম নাম *</label>
+          <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">আয়/ব্যয় বা ট্রান্সফারের নাম *</label>
           <input id="titleInput" list="customNamesList" type="text" required
-            placeholder="যেমন: লোন আদায়, মাছের ঘের, বাজার খরচ"
+            placeholder="যেমন: ব্যাংক থেকে উত্তোলন, ক্যাশে জমা, বাজার খরচ"
             class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
           <datalist id="customNamesList"></datalist>
         </div>
@@ -220,7 +239,7 @@
 
         <div>
           <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">নোট / বিবরণ (ঐচ্ছিক)</label>
-          <textarea id="noteInput" rows="2" placeholder="ব্যাংক হিসাব নং, লোন রেফারেন্স বা বিবরণ..."
+          <textarea id="noteInput" rows="2" placeholder="ব্যাংক হিসাব নং, ট্রান্সফার রেফারেন্স বা বিবরণ..."
             class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
         </div>
 
@@ -479,17 +498,26 @@
     const typeInput = document.getElementById("typeInput");
     const typeCreditBtn = document.getElementById("typeCreditBtn");
     const typeDebitBtn = document.getElementById("typeDebitBtn");
+    const typeTransferBtn = document.getElementById("typeTransferBtn");
+    const singleAccountWrap = document.getElementById("singleAccountWrap");
+    const transferAccountsWrap = document.getElementById("transferAccountsWrap");
+
     const setType = (type) => {
       typeInput.value = type;
-      typeCreditBtn.className = type === "credit"
-        ? "py-2.5 rounded-xl text-sm font-semibold bg-[#0d8a63] text-white border border-[#0d8a63]"
-        : "py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700";
-      typeDebitBtn.className = type === "debit"
-        ? "py-2.5 rounded-xl text-sm font-semibold bg-[#e11d48] text-white border border-[#e11d48]"
-        : "py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700";
+      const idle = "py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700";
+      typeCreditBtn.className = type === "credit" ? "py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#0d8a63] text-white border border-[#0d8a63]" : idle;
+      typeDebitBtn.className = type === "debit" ? "py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#e11d48] text-white border border-[#e11d48]" : idle;
+      typeTransferBtn.className = type === "transfer" ? "py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#0284c7] text-white border border-[#0284c7]" : idle;
+
+      const isTransfer = type === "transfer";
+      singleAccountWrap.classList.toggle("hidden", isTransfer);
+      transferAccountsWrap.classList.toggle("hidden", !isTransfer);
+      if (isTransfer) renderTransferSelects();
     };
+
     typeCreditBtn.addEventListener("click", () => setType("credit"));
     typeDebitBtn.addEventListener("click", () => setType("debit"));
+    typeTransferBtn.addEventListener("click", () => setType("transfer"));
 
     document.getElementById("todayBtn").addEventListener("click", () => (document.getElementById("dateInput").value = toISO(new Date())));
     document.getElementById("yesterdayBtn").addEventListener("click", () => {
@@ -582,6 +610,7 @@
           accounts = snap.data().list;
         }
         renderAccountSelect(true);
+        renderTransferSelects();
         renderKPIs();
         if (!document.getElementById("accountsModal").classList.contains("hidden")) renderAccountsModal();
       });
@@ -592,8 +621,16 @@
       accounts.forEach((a) => (delta[a.id] = 0));
       entries.forEach((e) => {
         if (excludeEntryId && e.id === excludeEntryId) return;
-        const accId = delta[e.account] !== undefined ? e.account : "cash";
-        delta[accId] = (delta[accId] || 0) + (e.type === "credit" ? Number(e.amount || 0) : -Number(e.amount || 0));
+        const amt = Number(e.amount || 0);
+        if (e.type === "transfer") {
+          const fromId = delta[e.fromAccount] !== undefined ? e.fromAccount : e.account;
+          const toId = e.toAccount;
+          if (fromId && delta[fromId] !== undefined) delta[fromId] -= amt;
+          if (toId && delta[toId] !== undefined) delta[toId] += amt;
+        } else {
+          const accId = delta[e.account] !== undefined ? e.account : (accounts[0]?.id || "cash");
+          delta[accId] = (delta[accId] || 0) + (e.type === "credit" ? amt : -amt);
+        }
       });
       return accounts.map((a) => ({
         ...a,
@@ -618,6 +655,22 @@
       updateAccountHint();
     }
 
+    function renderTransferSelects() {
+      const fromEl = document.getElementById("fromAccountInput");
+      const toEl = document.getElementById("toAccountInput");
+      const list = computeAccountsWithBalance(editingEntryId);
+      const prevFrom = fromEl.value;
+      const prevTo = toEl.value;
+      const optionsHtml = list.map((a, i) => `<option value="${a.id}">${toBnDigits(i + 1)}. ${a.name} — ${formatBDT(a.current)}</option>`).join("");
+      fromEl.innerHTML = optionsHtml;
+      toEl.innerHTML = optionsHtml;
+      if (prevFrom && list.some((a) => a.id === prevFrom)) fromEl.value = prevFrom;
+      else if (list.length) fromEl.value = list[0].id;
+      if (prevTo && list.some((a) => a.id === prevTo)) toEl.value = prevTo;
+      else if (list.length > 1) toEl.value = list[1].id;
+      updateTransferHints();
+    }
+
     function updateAccountHint() {
       const accId = document.getElementById("accountInput").value;
       const acc = computeAccountsWithBalance(editingEntryId).find((a) => a.id === accId);
@@ -625,7 +678,18 @@
         ? `বর্তমান ব্যালেন্স: ${formatBDT(acc.current)}${acc.accountNumber ? ` • হিসাব নং: ${acc.accountNumber}` : ""}`
         : "";
     }
+
+    function updateTransferHints() {
+      const list = computeAccountsWithBalance(editingEntryId);
+      const fromAcc = list.find((a) => a.id === document.getElementById("fromAccountInput").value);
+      const toAcc = list.find((a) => a.id === document.getElementById("toAccountInput").value);
+      document.getElementById("fromAccountHint").textContent = fromAcc ? `ব্যালেন্স: ${formatBDT(fromAcc.current)}` : "";
+      document.getElementById("toAccountHint").textContent = toAcc ? `ব্যালেন্স: ${formatBDT(toAcc.current)}` : "";
+    }
+
     document.getElementById("accountInput").addEventListener("change", updateAccountHint);
+    document.getElementById("fromAccountInput").addEventListener("change", updateTransferHints);
+    document.getElementById("toAccountInput").addEventListener("change", updateTransferHints);
 
     document.getElementById("entryForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -635,7 +699,6 @@
       if (!user) return;
 
       const type = typeInput.value;
-      const accId = document.getElementById("accountInput").value;
       const amount = parseAmount(document.getElementById("amountInput").value);
       if (Number.isNaN(amount) || amount <= 0) {
         formError.textContent = "সঠিক টাকার পরিমাণ লিখুন।";
@@ -643,29 +706,65 @@
         return;
       }
 
-      if (type === "debit") {
-        const acc = computeAccountsWithBalance(editingEntryId).find((a) => a.id === accId);
-        const available = acc ? acc.current : 0;
-        if (amount > available) {
-          formError.textContent = `অপর্যাপ্ত ব্যালেন্স! "${acc?.name || "অ্যাকাউন্ট"}"-এ বর্তমানে ${formatBDT(available)} আছে।`;
-          formError.classList.remove("hidden");
-          return;
-        }
-      }
-
-      const accObj = accounts.find((a) => a.id === accId) || { name: "ক্যাশ", accountNumber: "" };
-      const payload = {
+      const listWithBal = computeAccountsWithBalance(editingEntryId);
+      let payload = {
         type,
         date: document.getElementById("dateInput").value,
-        account: accId,
-        accountName: accObj.name,
-        accountNumber: accObj.accountNumber || "",
         title: document.getElementById("titleInput").value.trim(),
         note: document.getElementById("noteInput").value.trim(),
         amount,
         addedBy: user.email,
         updatedAt: Date.now()
       };
+
+      if (type === "transfer") {
+        const fromId = document.getElementById("fromAccountInput").value;
+        const toId = document.getElementById("toAccountInput").value;
+        if (!fromId || !toId || fromId === toId) {
+          formError.textContent = "ট্রান্সফারের জন্য দুটি ভিন্ন অ্যাকাউন্ট সিলেক্ট করুন।";
+          formError.classList.remove("hidden");
+          return;
+        }
+        const fromAcc = listWithBal.find((a) => a.id === fromId);
+        const toAcc = listWithBal.find((a) => a.id === toId);
+        if (amount > (fromAcc?.current || 0)) {
+          formError.textContent = `অপর্যাপ্ত ব্যালেন্স! "${fromAcc?.name || "অ্যাকাউন্ট"}"-এ বর্তমানে ${formatBDT(fromAcc?.current || 0)} আছে।`;
+          formError.classList.remove("hidden");
+          return;
+        }
+        payload = {
+          ...payload,
+          account: fromId,
+          accountName: fromAcc?.name || "",
+          accountNumber: fromAcc?.accountNumber || "",
+          fromAccount: fromId,
+          fromAccountName: fromAcc?.name || "",
+          toAccount: toId,
+          toAccountName: toAcc?.name || ""
+        };
+      } else {
+        const accId = document.getElementById("accountInput").value;
+        if (type === "debit") {
+          const acc = listWithBal.find((a) => a.id === accId);
+          const available = acc ? acc.current : 0;
+          if (amount > available) {
+            formError.textContent = `অপর্যাপ্ত ব্যালেন্স! "${acc?.name || "অ্যাকাউন্ট"}"-এ বর্তমানে ${formatBDT(available)} আছে।`;
+            formError.classList.remove("hidden");
+            return;
+          }
+        }
+        const accObj = accounts.find((a) => a.id === accId) || { name: "ক্যাশ", accountNumber: "" };
+        payload = {
+          ...payload,
+          account: accId,
+          accountName: accObj.name,
+          accountNumber: accObj.accountNumber || "",
+          fromAccount: "",
+          fromAccountName: "",
+          toAccount: "",
+          toAccountName: ""
+        };
+      }
 
       if (editingEntryId) {
         await updateDoc(doc(db, "hisab_entries", editingEntryId), payload);
@@ -674,6 +773,7 @@
         payload.createdAt = Date.now();
         await addDoc(collection(db, "hisab_entries"), payload);
         renderAccountSelect(true);
+        renderTransferSelects();
       }
       document.getElementById("titleInput").value = "";
       document.getElementById("amountInput").value = "";
@@ -687,8 +787,15 @@
       setType(item.type || "credit");
       document.getElementById("dateInput").value = item.date || toISO(new Date());
       renderAccountSelect(false);
-      document.getElementById("accountInput").value = item.account || (accounts[0]?.id || "cash");
-      updateAccountHint();
+      renderTransferSelects();
+      if (item.type === "transfer") {
+        document.getElementById("fromAccountInput").value = item.fromAccount || item.account || (accounts[0]?.id || "cash");
+        document.getElementById("toAccountInput").value = item.toAccount || (accounts[1]?.id || "cash");
+        updateTransferHints();
+      } else {
+        document.getElementById("accountInput").value = item.account || (accounts[0]?.id || "cash");
+        updateAccountHint();
+      }
       document.getElementById("titleInput").value = item.title || "";
       document.getElementById("amountInput").value = item.amount || "";
       document.getElementById("noteInput").value = item.note || "";
@@ -700,10 +807,12 @@
 
     function resetEditState() {
       editingEntryId = null;
+      setType("credit");
       document.getElementById("formHeading").textContent = "নতুন হিসাব এন্ট্রি";
       document.getElementById("submitEntryBtn").textContent = "সেভ করুন";
       document.getElementById("cancelEditBtn").classList.add("hidden");
       renderAccountSelect(true);
+      renderTransferSelects();
     }
     document.getElementById("cancelEditBtn").addEventListener("click", () => {
       resetEditState();
@@ -737,7 +846,7 @@
     window.deleteEntry = (id) => {
       const item = entries.find((e) => e.id === id);
       if (!item) return;
-      const sign = item.type === "credit" ? "+" : "-";
+      const sign = item.type === "credit" ? "+" : item.type === "debit" ? "-" : "⇄ ";
       openConfirmModal({
         title: "এন্ট্রি ডিলিট করবেন?",
         details: `${item.title || "হিসাব"} • ${item.date || ""} • ${sign}${formatBDT(item.amount)}`,
@@ -887,6 +996,7 @@
       accounts = clean;
       await setDoc(doc(db, "account_settings", "accounts_v2"), { list: accounts }, { merge: true });
       renderAccountSelect(true);
+      renderTransferSelects();
       renderKPIs();
       renderAccountsModal();
     });
@@ -922,7 +1032,7 @@
       const users = [...new Set(entries.map((e) => e.addedBy).filter(Boolean))].sort();
       if (selectedUser !== "all" && !users.includes(selectedUser)) selectedUser = "all";
       userFilterSelect.innerHTML = `<option value="all">সকল ইউজার (মোট হিসাব)</option>` + users.map((u) => `<option value="${u}" ${u === selectedUser ? "selected" : ""}>${u}</option>`).join("");
-      renderAccountSelect(false); renderKPIs(); renderFeed();
+      renderAccountSelect(false); renderTransferSelects(); renderKPIs(); renderFeed();
       if (!document.getElementById("tab-monthly").classList.contains("hidden")) renderMonthly();
       if (!document.getElementById("tab-yearly").classList.contains("hidden")) renderYearly();
     }
@@ -943,27 +1053,44 @@
 
     function renderFeed() {
       const q = toEnDigits(document.getElementById("searchInput").value).toLowerCase();
-      const list = getDateRangeEntries(getUserEntries()).filter((e) => `${e.title || ""} ${e.note || ""} ${e.date || ""} ${e.accountName || ""} ${e.accountNumber || ""} ${e.addedBy || ""}`.toLowerCase().includes(q));
+      const list = getDateRangeEntries(getUserEntries()).filter((e) => `${e.title || ""} ${e.note || ""} ${e.date || ""} ${e.accountName || ""} ${e.fromAccountName || ""} ${e.toAccountName || ""} ${e.accountNumber || ""} ${e.addedBy || ""}`.toLowerCase().includes(q));
       document.getElementById("entriesFeed").innerHTML = list.map((e) => {
         const [y, m, d] = (e.date || "--").split("-");
         const dateObj = new Date(Number(y), Number(m) - 1, Number(d));
         const dayName = Number.isNaN(dateObj.getTime()) ? "" : BN_DAYS[dateObj.getDay()];
         const monthName = BN_MONTHS_SHORT[Number(m) - 1] || "";
+        const isTransfer = e.type === "transfer";
         const isCredit = e.type === "credit";
-        const accObj = accounts.find((a) => a.id === e.account);
-        const accText = `${accObj?.name || e.accountName || "ক্যাশ"}${e.accountNumber ? ` • ${e.accountNumber}` : ""}`;
+        const fromAcc = accounts.find((a) => a.id === (e.fromAccount || e.account));
+        const toAcc = accounts.find((a) => a.id === e.toAccount);
+        const accText = isTransfer
+          ? `${fromAcc?.name || e.fromAccountName || e.accountName || "অ্যাকাউন্ট"} → ${toAcc?.name || e.toAccountName || "অ্যাকাউন্ট"}`
+          : `${fromAcc?.name || e.accountName || "ক্যাশ"}${e.accountNumber ? ` • ${e.accountNumber}` : ""}`;
+
+        const badgeClass = isTransfer
+          ? "bg-sky-100 text-sky-700"
+          : isCredit ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700";
+        const badgeText = isTransfer ? "ট্রান্সফার" : isCredit ? "ক্রেডিট" : "খরচ";
+        const amtClass = isTransfer
+          ? "text-sky-600 dark:text-sky-400"
+          : isCredit ? "text-[#0d8a63] dark:text-emerald-400" : "text-[#e11d48] dark:text-rose-400";
+        const amtPrefix = isTransfer ? "⇄ " : isCredit ? "+" : "-";
+        const boxClass = isTransfer
+          ? "bg-sky-50 border-sky-200/80 dark:bg-sky-500/10"
+          : isCredit ? "bg-emerald-50 border-emerald-200/80 dark:bg-emerald-500/10" : "bg-rose-50 border-rose-200/80 dark:bg-rose-500/10";
+
         return `
           <div class="p-4 flex items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
             <div class="flex items-start gap-3.5 min-w-0">
-              <div class="w-14 rounded-xl ${isCredit ? "bg-emerald-50 border-emerald-200/80 dark:bg-emerald-500/10" : "bg-rose-50 border-rose-200/80 dark:bg-rose-500/10"} border flex flex-col items-center justify-center py-1.5 shrink-0">
-                <span class="text-[10px] font-semibold ${isCredit ? "text-[#0d8a63]" : "text-[#e11d48]"} leading-none">${monthName}</span>
-                <span class="text-sm font-bold ${isCredit ? "text-[#0d8a63]" : "text-[#e11d48]"} leading-tight">${toBnDigits(d || "--")}</span>
+              <div class="w-14 rounded-xl ${boxClass} border flex flex-col items-center justify-center py-1.5 shrink-0">
+                <span class="text-[10px] font-semibold ${amtClass} leading-none">${monthName}</span>
+                <span class="text-sm font-bold ${amtClass} leading-tight">${toBnDigits(d || "--")}</span>
                 <span class="text-[10px] text-slate-500 leading-none">${dayName}</span>
               </div>
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="font-semibold truncate">${e.title}</span>
-                  <span class="text-[11px] px-2 py-0.5 rounded-full ${isCredit ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">${isCredit ? "ক্রেডিট" : "খরচ"}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full ${badgeClass}">${badgeText}</span>
                   <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">${accText}</span>
                 </div>
                 ${e.note ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 break-words">${e.note}</p>` : ""}
@@ -971,7 +1098,7 @@
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <div class="text-right font-bold mr-1 ${isCredit ? "text-[#0d8a63] dark:text-emerald-400" : "text-[#e11d48] dark:text-rose-400"}">${isCredit ? "+" : "-"}${formatBDT(e.amount)}</div>
+              <div class="text-right font-bold mr-1 ${amtClass}">${amtPrefix}${formatBDT(e.amount)}</div>
               <button onclick="startEditEntry('${e.id}')" title="এডিট" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✎</button>
               <button onclick="deleteEntry('${e.id}')" title="ডিলিট" class="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/15 text-rose-600">🗑</button>
             </div>
@@ -993,11 +1120,11 @@
       document.getElementById("mNet").textContent = formatBDT(credit - debit);
       const daysInMonth = new Date(Number(y), Number(m), 0).getDate();
       const dayCredit = Array(daysInMonth).fill(0), dayDebit = Array(daysInMonth).fill(0);
-      list.forEach((e) => { const idx = Number((e.date || "").slice(8, 10)) - 1; if (idx >= 0 && idx < daysInMonth) { if (e.type === "credit") dayCredit[idx] += Number(e.amount || 0); else dayDebit[idx] += Number(e.amount || 0); } });
+      list.forEach((e) => { const idx = Number((e.date || "").slice(8, 10)) - 1; if (idx >= 0 && idx < daysInMonth) { if (e.type === "credit") dayCredit[idx] += Number(e.amount || 0); else if (e.type === "debit") dayDebit[idx] += Number(e.amount || 0); } });
       if (dailyChart) dailyChart.destroy();
       dailyChart = new Chart(document.getElementById("dailyInMonthChart"), { type: "bar", data: { labels: Array.from({ length: daysInMonth }, (_, i) => toBnDigits(i + 1)), datasets: [{ label: "আয়", data: dayCredit, backgroundColor: "#0d8a63" }, { label: "ব্যয়", data: dayDebit, backgroundColor: "#e11d48" }] }, options: { responsive: true, scales: { y: { beginAtZero: true } } } });
       const catMap = {};
-      list.forEach((e) => { const key = `${e.title || "অন্যান্য"}__${e.type}`; if (!catMap[key]) catMap[key] = { title: e.title || "অন্যান্য", type: e.type, count: 0, total: 0 }; catMap[key].count += 1; catMap[key].total += Number(e.amount || 0); });
+      list.filter((e) => e.type !== "transfer").forEach((e) => { const key = `${e.title || "অন্যান্য"}__${e.type}`; if (!catMap[key]) catMap[key] = { title: e.title || "অন্যান্য", type: e.type, count: 0, total: 0 }; catMap[key].count += 1; catMap[key].total += Number(e.amount || 0); });
       const cats = Object.values(catMap).sort((a, b) => b.total - a.total);
       const debitCats = cats.filter((c) => c.type === "debit");
       if (donutChart) donutChart.destroy();
@@ -1016,7 +1143,7 @@
       document.getElementById("yDebit").textContent = formatBDT(yDebit);
       document.getElementById("yNet").textContent = formatBDT(yCredit - yDebit);
       const mCredit = Array(12).fill(0), mDebit = Array(12).fill(0);
-      list.forEach((e) => { const idx = Number((e.date || "").slice(5, 7)) - 1; if (idx >= 0 && idx < 12) { if (e.type === "credit") mCredit[idx] += Number(e.amount || 0); else mDebit[idx] += Number(e.amount || 0); } });
+      list.forEach((e) => { const idx = Number((e.date || "").slice(5, 7)) - 1; if (idx >= 0 && idx < 12) { if (e.type === "credit") mCredit[idx] += Number(e.amount || 0); else if (e.type === "debit") mDebit[idx] += Number(e.amount || 0); } });
       if (yearlyChart) yearlyChart.destroy();
       yearlyChart = new Chart(document.getElementById("yearlyChart"), { type: "bar", data: { labels: MONTH_NAMES, datasets: [{ label: "মোট আয়", data: mCredit, backgroundColor: "#0d8a63" }, { label: "মোট ব্যয়", data: mDebit, backgroundColor: "#e11d48" }] }, options: { responsive: true, scales: { y: { beginAtZero: true } } } });
       document.getElementById("yearlyBody").innerHTML = MONTH_NAMES.map((name, i) => {
@@ -1028,8 +1155,18 @@
     window.openMonthSummary = (year, month) => { document.getElementById("monthYearSelect").value = year; document.getElementById("monthSelect").value = month; switchTab("monthly"); };
 
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      const rows = [["Date", "Type", "Account", "AccountNumber", "Title", "Note", "Amount", "AddedBy"]];
-      getDateRangeEntries(getUserEntries()).forEach((e) => rows.push([e.date, e.type, e.accountName || e.account || "cash", e.accountNumber || "", e.title, e.note || "", e.amount, e.addedBy || ""]));
+      const rows = [["Date", "Type", "FromAccount", "ToAccount", "AccountNumber", "Title", "Note", "Amount", "AddedBy"]];
+      getDateRangeEntries(getUserEntries()).forEach((e) => rows.push([
+        e.date,
+        e.type,
+        e.fromAccountName || e.accountName || e.account || "cash",
+        e.toAccountName || e.toAccount || "",
+        e.accountNumber || "",
+        e.title,
+        e.note || "",
+        e.amount,
+        e.addedBy || ""
+      ]));
       const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url;
