@@ -644,17 +644,14 @@
     document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
     document.getElementById("loginThemeBtn").addEventListener("click", toggleTheme);
 
-    // State
     let entries = [], accounts = structuredClone(DEFAULT_ACCOUNTS), auditLogs = [];
     let editingEntryId = null, selectedUser = "all", feedPage = "recent", selectedIds = new Set();
     let undoTimer = null, lastUndoFn = null;
     let unsubEntries = null, unsubAccounts = null, unsubAudit = null;
     let dailyChart = null, donutChart = null, yearlyChart = null;
 
-    // Categories
     document.getElementById("categoryInput").innerHTML = DEFAULT_CATEGORIES.map((c) => `<option value="${c}">${c}</option>`).join("");
 
-    // Dates
     const now = new Date();
     const todayISO = toISO(now);
     const curMonth = String(now.getMonth() + 1).padStart(2, "0");
@@ -668,7 +665,6 @@
     ["trialYearSelect", "monthYearSelect", "yearSelect"].forEach((id) => (document.getElementById(id).innerHTML = yearOpts));
     ["trialMonthSelect", "monthSelect"].forEach((id) => (document.getElementById(id).value = curMonth));
 
-    // Type selector
     const typeInput = document.getElementById("typeInput");
     const typeCreditBtn = document.getElementById("typeCreditBtn");
     const typeDebitBtn = document.getElementById("typeDebitBtn");
@@ -696,7 +692,6 @@
     document.getElementById("todayBtn").addEventListener("click", () => (document.getElementById("dateInput").value = toISO(new Date())));
     document.getElementById("yesterdayBtn").addEventListener("click", () => { const d = new Date(); d.setDate(d.getDate() - 1); document.getElementById("dateInput").value = toISO(d); });
 
-    // Tabs
     const switchTab = (tabName) => {
       document.querySelectorAll(".tab-btn").forEach((b) => {
         b.className = b.dataset.tab === tabName
@@ -713,7 +708,6 @@
     document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
     document.getElementById("openAccountsFromPartiesBtn").addEventListener("click", () => openAccounts("party"));
 
-    // Quick Overdue button
     document.getElementById("quickOverdueBtn").addEventListener("click", () => {
       switchTab("daily");
       setFeedPage("all");
@@ -722,7 +716,6 @@
       renderFeed();
     });
 
-    // Auth
     const loginScreen = document.getElementById("loginScreen"), appScreen = document.getElementById("appScreen");
     const loginError = document.getElementById("loginError"), loginInfo = document.getElementById("loginInfo"), syncBadge = document.getElementById("syncBadge");
     const passInput = document.getElementById("loginPassword");
@@ -765,7 +758,6 @@
       });
     }
 
-    // Audit & Undo Helpers
     async function logAudit(action, summary, snapshotData, originalEntryId = null) {
       const ref = await addDoc(collection(db, "hisab_audit_logs"), {
         action,
@@ -796,7 +788,6 @@
       }
     });
 
-    // Helper: Entry direction
     const getEffectiveType = (e) => (e.type === "adjust" ? (e.adjustDir || "credit") : e.type);
 
     function computeAccountsWithBalance(excludeEntryId = null) {
@@ -853,7 +844,6 @@
     document.getElementById("fromAccountInput").addEventListener("change", updateTransferHints);
     document.getElementById("toAccountInput").addEventListener("change", updateTransferHints);
 
-    // Save Entry
     document.getElementById("entryForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const formError = document.getElementById("formError"); formError.classList.add("hidden");
@@ -879,7 +869,6 @@
         const fromId = document.getElementById("fromAccountInput").value, toId = document.getElementById("toAccountInput").value;
         if (!fromId || !toId || fromId === toId) { formError.textContent = "ট্রান্সফারের জন্য দুটি ভিন্ন অ্যাকাউন্ট সিলেক্ট করুন।"; formError.classList.remove("hidden"); return; }
         const fromAcc = listWithBal.find((a) => a.id === fromId), toAcc = listWithBal.find((a) => a.id === toId);
-        // Allow overdraft/credit card & party accounts to go negative
         if (fromAcc?.kind !== "party" && fromAcc?.kind !== "credit" && toAcc?.kind !== "party" && amount > (fromAcc?.current || 0)) {
           formError.textContent = `অপর্যাপ্ত ব্যালেন্স! "${fromAcc?.name}"-এ ${formatBDT(fromAcc?.current || 0)} আছে।`; formError.classList.remove("hidden"); return;
         }
@@ -936,7 +925,6 @@
     }
     document.getElementById("cancelEditBtn").addEventListener("click", () => { resetEditState(); document.getElementById("titleInput").value = ""; document.getElementById("amountInput").value = ""; document.getElementById("noteInput").value = ""; document.getElementById("dueDateInput").value = ""; });
 
-    // Confirm Modal
     const deleteConfirmModal = document.getElementById("deleteConfirmModal");
     let pendingConfirmAction = null;
     const closeDeleteModal = () => { pendingConfirmAction = null; deleteConfirmModal.classList.add("hidden"); };
@@ -969,7 +957,6 @@
     deleteConfirmModal.addEventListener("click", (e) => { if (e.target === deleteConfirmModal) closeDeleteModal(); });
     document.getElementById("confirmDeleteBtn").addEventListener("click", async () => { const fn = pendingConfirmAction; closeDeleteModal(); if (fn) await fn(); });
 
-    // Audit / History Modal & Restore (deletes from history when restored!)
     document.getElementById("openAuditBtn").addEventListener("click", () => { renderAuditLogs(); document.getElementById("auditModal").classList.remove("hidden"); });
     document.getElementById("closeAuditBtn").addEventListener("click", () => document.getElementById("auditModal").classList.add("hidden"));
     document.getElementById("auditModal").addEventListener("click", (e) => { if (e.target.id === "auditModal") e.target.classList.add("hidden"); });
@@ -996,11 +983,9 @@
       } else {
         await addDoc(collection(db, "hisab_entries"), log.data);
       }
-      // Remove from audit history after restoring to main entries
       await deleteDoc(doc(db, "hisab_audit_logs", auditId));
     };
 
-    // Bulk Select & Delete
     const selectAllChk = document.getElementById("selectAllEntriesChk");
     const bulkDeleteBtn = document.getElementById("bulkDeleteBtn");
     const updateBulkUI = () => {
@@ -1041,7 +1026,6 @@
       });
     });
 
-    // Feed Page Switcher (Last 7 days vs Rest/All)
     const setFeedPage = (mode) => {
       feedPage = mode;
       const recentBtn = document.getElementById("pageRecentBtn"), allBtn = document.getElementById("pageAllBtn");
@@ -1068,9 +1052,8 @@
     });
     document.getElementById("searchInput").addEventListener("input", renderFeed);
 
-    // Accounts Modal
     const accountsModal = document.getElementById("accountsModal");
-    let draftAccounts = [], draggedAccountIdx = null;
+    let draftAccounts = [];
     const openAccounts = (presetKind = null) => {
       draftAccounts = structuredClone(accounts).map((a) => ({ ...a, openingRaw: String(a.opening ?? 0) }));
       if (presetKind === "party") draftAccounts.push({ id: "party_" + Date.now(), name: "নতুন দেনাদার / পাওনাদার", kind: "party", accountNumber: "", opening: 0, openingRaw: "0", dueDate: "" });
@@ -1133,7 +1116,6 @@
       renderAccountSelect(true); renderTransferSelects(); renderKPIs(); renderPartyLedger(); renderTrialBalance(); renderAccountsModal();
     });
 
-    // Account Ledger Modal
     const ledgerModal = document.getElementById("ledgerModal");
     document.getElementById("closeLedgerBtn").addEventListener("click", () => ledgerModal.classList.add("hidden"));
     ledgerModal.addEventListener("click", (e) => { if (e.target === ledgerModal) ledgerModal.classList.add("hidden"); });
@@ -1157,7 +1139,6 @@
       ledgerModal.classList.remove("hidden");
     };
 
-    // Filters
     const userFilterSelect = document.getElementById("userFilterSelect");
     userFilterSelect.addEventListener("change", (e) => { selectedUser = e.target.value; renderAll(); });
     const getUserEntries = () => (selectedUser === "all" ? entries : entries.filter((e) => (e.addedBy || "") === selectedUser));
@@ -1192,7 +1173,6 @@
       const credit = base.filter((e) => getEffectiveType(e) === "credit").reduce((s, e) => s + Number(e.amount || 0), 0);
       const debit = base.filter((e) => getEffectiveType(e) === "debit").reduce((s, e) => s + Number(e.amount || 0), 0);
       const computed = computeAccountsWithBalance();
-      // Always include opening balance sum so user filter never hides opening balance unexpectedly
       const openingSum = accounts.reduce((s, a) => s + Number(a.opening || 0), 0);
       const partyAccounts = computed.filter((a) => a.kind === "party");
       const rec = partyAccounts.filter((a) => a.current > 0).reduce((s, a) => s + a.current, 0);
@@ -1203,11 +1183,9 @@
       document.getElementById("kpiBalance").textContent = formatBDT(openingSum + credit - debit);
       document.getElementById("kpiPartyNet").textContent = `${net >= 0 ? "+" : "-"}${formatBDT(Math.abs(net))}`;
       document.getElementById("kpiPartySub").textContent = `পাবো: ${formatBDT(rec)} • দেবো: ${formatBDT(pay)}`;
-      // Auto-suggest all previously entered titles across entries
       document.getElementById("customNamesList").innerHTML = [...new Set(entries.map((e) => e.title).filter(Boolean))].map((n) => `<option value="${escapeAttr(n)}">`).join("");
     }
 
-    // Parties & Partial Settlement
     document.getElementById("partyFilterSelect").addEventListener("change", renderPartyLedger);
     function renderPartyLedger() {
       const f = document.getElementById("partyFilterSelect").value;
@@ -1285,7 +1263,6 @@
       document.getElementById("settleModal").classList.add("hidden");
     });
 
-    // Trial Balance (Month OR Date Range)
     const trialModeSelect = document.getElementById("trialModeSelect");
     trialModeSelect.addEventListener("change", () => {
       const isRange = trialModeSelect.value === "range";
@@ -1357,7 +1334,6 @@
       document.getElementById("trialFoot").innerHTML = `<tr><td class="p-3" colspan="2">মোট</td><td class="p-3 text-right">${formatBDT(sumOpen)}</td><td class="p-3 text-right text-[#0d8a63]">${formatBDT(sumIn)}</td><td class="p-3 text-right text-[#e11d48]">${formatBDT(sumOut)}</td><td class="p-3 text-right">${formatBDT(sumClose)}</td><td></td></tr>`;
     }
 
-    // General Ledger Tab (Account OR Exact Category)
     document.getElementById("glTypeSelect").addEventListener("change", () => { populateGLTargets(); renderGeneralLedgerTab(); });
     document.getElementById("glTargetSelect").addEventListener("change", renderGeneralLedgerTab);
     function populateGLTargets() {
@@ -1384,7 +1360,6 @@
           if (e.type === "transfer") { const fromId = e.fromAccount || e.account; if (e.toAccount === target) inAmt = amt; if (fromId === target) outAmt = amt; }
           else if ((e.account || "cash") === target) { if (getEffectiveType(e) === "credit") inAmt = amt; else outAmt = amt; }
         } else {
-          // Exact category matching (no substring includes)
           if ((e.category || "অন্যান্য") === target && e.type !== "transfer") {
             if (getEffectiveType(e) === "credit") inAmt = amt; else outAmt = amt;
           }
@@ -1396,7 +1371,6 @@
       document.getElementById("glTableBody").innerHTML = rows.join("") || `<tr><td colspan="6" class="p-6 text-center text-slate-400">কোনো লেনদেন পাওয়া যায়নি</td></tr>`;
     }
 
-    // Feed
     function renderFeed() {
       const q = toEnDigits(document.getElementById("searchInput").value).toLowerCase();
       const list = getDateRangeEntries(getUserEntries()).filter((e) => `${e.title || ""} ${e.category || ""} ${e.note || ""} ${e.date || ""} ${e.accountName || ""} ${e.fromAccountName || ""} ${e.toAccountName || ""} ${e.accountNumber || ""} ${e.addedBy || ""}`.toLowerCase().includes(q));
@@ -1439,7 +1413,6 @@
       }).join("") || `<div class="p-8 text-center text-sm text-slate-500">${feedPage === "recent" ? "শেষ ৭ দিনে কোনো এন্ট্রি নেই — 'বাকি / সব হিসাব' বাটনে ক্লিক করে পুরোনো হিসাব দেখুন" : "কোনো হিসাব এন্ট্রি পাওয়া যায়নি"}</div>`;
     }
 
-    // Monthly Summary (Exact Category Matching)
     document.getElementById("monthSelect").addEventListener("change", renderMonthly);
     document.getElementById("monthYearSelect").addEventListener("change", renderMonthly);
     function renderMonthly() {
@@ -1466,7 +1439,6 @@
       document.getElementById("categoryTableBody").innerHTML = cats.map((c) => `<tr><td class="p-3 font-medium">${c.title}</td><td class="p-3"><span class="text-xs px-2 py-0.5 rounded-full ${c.type === "credit" ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">${c.type === "credit" ? "আয়" : "ব্যয়"}</span></td><td class="p-3 text-center">${toBnDigits(c.count)} বার</td><td class="p-3 text-right font-semibold ${c.type === "credit" ? "text-[#0d8a63]" : "text-[#e11d48]"}">${formatBDT(c.total)}</td></tr>`).join("") || `<tr><td colspan="4" class="p-6 text-center text-slate-400">এই মাসে কোনো এন্ট্রি নেই</td></tr>`;
     }
 
-    // Yearly Summary
     document.getElementById("yearSelect").addEventListener("change", renderYearly);
     function renderYearly() {
       const y = document.getElementById("yearSelect").value, list = getUserEntries().filter((e) => (e.date || "").startsWith(y + "-"));
@@ -1481,12 +1453,10 @@
     }
     window.openMonthSummary = (year, month) => { document.getElementById("monthYearSelect").value = year; document.getElementById("monthSelect").value = month; switchTab("monthly"); };
 
-    // CSV Export
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
       const rows = [["Date", "Type", "Category", "FromAccount", "ToAccount", "Title", "Note", "Amount", "DueDate", "AddedBy"]];
       getUserEntries().forEach((e) => rows.push([e.date, e.type, e.category || "", e.fromAccountName || e.accountName || e.account || "cash", e.toAccountName || e.toAccount || "", e.title, e.note || "", e.amount, e.dueDate || "", e.addedBy || ""]));
-      const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("
-");
+      const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" }), url = URL.createObjectURL(blob), a = document.createElement("a");
       a.href = url; a.download = `hisab-backup-${selectedUser === "all" ? "all" : selectedUser}.csv`; a.click(); URL.revokeObjectURL(url);
     });
